@@ -210,7 +210,8 @@ dialog.menu[open]{display:flex;animation:slide .25s ease-out}
 .m-sub i{width:9px;height:9px;border-radius:50%}
 .m-foot{padding:14px 20px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px;font-size:.9rem;color:var(--muted)}
 .m-foot a{font-weight:600}
-@media(max-width:520px){.top-r small{display:none}}
+.top-r .back{color:var(--cream);font-size:.9rem;opacity:.9}
+@media(max-width:400px){.top-r .back{font-size:.82rem}}
 @media(prefers-reduced-motion:reduce){dialog.menu[open]{animation:none}}
 /* frase */
 .quoteband{background:var(--bg);border-bottom:1px solid var(--line)}
@@ -451,8 +452,8 @@ dialog::backdrop{background:rgba(11,28,33,.6);backdrop-filter:blur(2px)}
 </head>
 <body>
 <header class="top"><div class="w">
-  <a class="brand" href="https://entre-nosotros-web.vercel.app/" target="_blank"><svg viewBox="-200 -200 400 400" aria-hidden="true"><rect x="-200" y="-200" width="400" height="400" rx="88" fill="#163842"/><g transform="scale(1.12)"><path fill="#F2EBDB" d="M-12-135.94A136 136 0 1 0-12 135.94L-12 122.2A128.3 128.3 0 0 1-12-122.2Z"/><path fill="#D9906F" d="M12-135.94A136 136 0 1 1 12 135.94L12 122.2A128.3 128.3 0 0 0 12-122.2Z"/><circle r="26" fill="#E3B866"/></g></svg>Entre Nosotros</a>
-  <div class="top-r"><small>Material psicoeducativo</small><button class="burger" type="button" id="menu-btn" aria-label="Abrir el mapa del sitio" aria-haspopup="dialog"><span></span><span></span><span></span></button></div>
+  <a class="brand" href="/"><svg viewBox="-200 -200 400 400" aria-hidden="true"><rect x="-200" y="-200" width="400" height="400" rx="88" fill="#163842"/><g transform="scale(1.12)"><path fill="#F2EBDB" d="M-12-135.94A136 136 0 1 0-12 135.94L-12 122.2A128.3 128.3 0 0 1-12-122.2Z"/><path fill="#D9906F" d="M12-135.94A136 136 0 1 1 12 135.94L12 122.2A128.3 128.3 0 0 0 12-122.2Z"/><circle r="26" fill="#E3B866"/></g></svg>Entre Nosotros</a>
+  <div class="top-r"><a class="back" href="/#psicoeducacion">Ver todos los recursos</a><button class="burger" type="button" id="menu-btn" aria-label="Abrir el mapa del sitio" aria-haspopup="dialog"><span></span><span></span><span></span></button></div>
 </div></header>
 <dialog class="menu" id="menu" aria-label="Mapa del sitio">
   <div class="m-head"><b>Mapa del sitio</b><button type="button" class="m-x" id="menu-x" aria-label="Cerrar">×</button></div>
@@ -470,7 +471,7 @@ dialog::backdrop{background:rgba(11,28,33,.6);backdrop-filter:blur(2px)}
     <li><a href="#lecturas"><b class="nl">J</b>Lecturas<small>Libros para profundizar</small></a></li>
     <li><a href="#app"><b class="nl">K</b>La app de registro<small>Descárgala en tu celular</small></a></li>
   </ol></nav>
-  <div class="m-foot"><a href="https://entre-nosotros-web.vercel.app/" rel="noopener" target="_blank">Ir a Entre Nosotros</a><span>WhatsApp 341 660-1847</span></div>
+  <div class="m-foot"><a href="/">Ir a Entre Nosotros</a><span>WhatsApp 341 660-1847</span></div>
 </dialog>
 
 <section class="hero"><div class="w">
@@ -711,7 +712,7 @@ dialog::backdrop{background:rgba(11,28,33,.6);backdrop-filter:blur(2px)}
             <label>E · ¿Cómo me siento ahora?<input id="a-e" placeholder="Emoción e intensidad"></label>
           </div>
           <div class="row-btns"><button class="btn" type="button" id="a-copy">Copiar mi ABC</button><button class="btn" type="button" id="a-nb">Pasarlo a mi cuaderno</button></div>
-          <p class="note">Para trabajarlo en profundidad, está la guía <a href="https://entre-nosotros-web.vercel.app/guia/registro-de-pensamientos/" rel="noopener" target="_blank">Registro de pensamientos</a> en Entre Nosotros.</p>
+          <p class="note">Para trabajarlo en profundidad, está la guía <a href="/guia/registro-de-pensamientos/">Registro de pensamientos</a> en Entre Nosotros.</p>
         </div>
       </details>
 
@@ -831,7 +832,7 @@ dialog::backdrop{background:rgba(11,28,33,.6);backdrop-filter:blur(2px)}
       <b class="mv">Importante</b><div class="q q1"><b>Hazlo ahora</b><span>Urgente e importante</span></div><div class="q q2"><b>Planifícalo</b><span>Importante, no urgente</span></div>
       <b class="mv">No importante</b><div class="q q3"><b>Delégalo o pide ayuda</b><span>Urgente, no importante</span></div><div class="q q4"><b>Déjalo o postérgalo</b><span>Ni urgente ni importante</span></div>
     </div>
-    <p class="note">Si el estrés se sostiene por meses, afecta tu salud o sientes un agotamiento que no se va con el descanso, consulta también con tu médico/a y háblalo en sesión. Hay una guía completa de <a href="https://entre-nosotros-web.vercel.app/guia/gestion-del-estres/" rel="noopener" target="_blank">Gestión del estrés</a> en Entre Nosotros.</p>
+    <p class="note">Si el estrés se sostiene por meses, afecta tu salud o sientes un agotamiento que no se va con el descanso, consulta también con tu médico/a y háblalo en sesión. Hay una guía completa de <a href="/guia/gestion-del-estres/">Gestión del estrés</a> en Entre Nosotros.</p>
   </div>
 </section>
 
@@ -862,7 +863,7 @@ dialog::backdrop{background:rgba(11,28,33,.6);backdrop-filter:blur(2px)}
       </svg>
       <p>Los cambios rara vez van en línea recta: avanzamos, retrocedemos un poco y volvemos a avanzar. Lo que sostiene el proceso es la constancia: pequeñas acciones repetidas en el tiempo. Un retroceso no borra lo avanzado.</p>
     </div>
-    <p class="note">Para trabajarlo con un cambio concreto, está la guía <a href="https://entre-nosotros-web.vercel.app/guia/camino-del-cambio/" rel="noopener" target="_blank">El camino del cambio</a> en Entre Nosotros.</p>
+    <p class="note">Para trabajarlo con un cambio concreto, está la guía <a href="/guia/camino-del-cambio/">El camino del cambio</a> en Entre Nosotros.</p>
   </div>
 </section>
 
@@ -959,7 +960,7 @@ dialog::backdrop{background:rgba(11,28,33,.6);backdrop-filter:blur(2px)}
 </section>
 
 <footer><div class="w">
-  <span>Entre Nosotros · Lic. Eric Terlecki · Psicólogo · Mat. N.º 4331</span>
+  <span><a href="/">Entre Nosotros</a> · Lic. Eric Terlecki · Psicólogo · Mat. N.º 4331</span>
   <span>WhatsApp 341 660-1847 · ericterlecki@gmail.com · @entrenosotros.psicoterapia</span>
   <span>Contenido informativo: no reemplaza una consulta profesional.</span>
 </div></footer>
