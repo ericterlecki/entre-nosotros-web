@@ -262,6 +262,16 @@ section.block + section.block{border-top:1px solid var(--line)}
 .pe-index{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .pe-index a{display:inline-block;font-size:.88rem;padding:7px 14px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--fg)}
 .pe-index a:hover{border-color:var(--accent);color:var(--accent)}
+.re-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;margin:26px 0 8px;padding:20px 22px;border-radius:20px;background:var(--petrol);color:#F2EBDB;text-decoration:none;box-shadow:0 18px 40px -26px rgba(22,56,66,.7)}
+.re-card:hover{transform:translateY(-2px)}
+.re-ico{width:58px;height:58px;background:rgba(255,255,255,.1);border-radius:16px;padding:6px}
+.re-txt{display:flex;flex-direction:column;gap:4px}
+.re-tag{font-size:.78rem;font-weight:600;color:#E3B866}
+.re-txt strong{font-family:Gloock,serif;font-weight:400;font-size:1.35rem;line-height:1.15}
+.re-txt span:last-child{font-size:.92rem;opacity:.85}
+.re-go{font-weight:600;background:#B35A33;color:#fff;border-radius:999px;padding:10px 18px;white-space:nowrap}
+@media(max-width:700px){.re-card{grid-template-columns:auto minmax(0,1fr)}.re-go{grid-column:1/-1;text-align:center}}
+
 
 /* Invitación */
 .invite{position:relative;overflow:hidden;background:var(--petrol-deep);color:var(--cream);border-top:1px solid rgba(242,235,219,.1)}
@@ -1016,6 +1026,11 @@ footer .wrap{padding-bottom:calc(22px + 64px)}
         <li><a href="#fatiga-por-compasion">Fatiga por compasión</a></li>
         <li><a href="#vivir-con-sentido">Vivir con sentido</a></li>
       </ul>
+      <a class="re-card" href="guia/herramientas-de-regulacion/">
+        <svg class="re-ico" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 34 C14 34 16 12 24 12 C32 12 34 34 42 34" fill="none" stroke="#F2EBDB" stroke-width="3" stroke-linecap="round"/><circle cx="14" cy="28" r="4" fill="#E3B866"/></svg>
+        <span class="re-txt"><span class="re-tag">Nuevo · recurso interactivo</span><strong>Herramientas para regular tus emociones</strong><span>40 herramientas con explicación, pasos y ejemplos, un registro breve, un cuaderno diario, gestión del estrés y las etapas del cambio.</span></span>
+        <span class="re-go">Abrir la caja de herramientas →</span>
+      </a>
       <div class="pe-grid" id="emocion-y-reaccion">
         <div>
           <div class="pe-piece">

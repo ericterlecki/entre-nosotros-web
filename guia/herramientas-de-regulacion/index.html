@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herramientas para regular emociones · Entre Nosotros</title>
+<meta name="description" content="Caja de herramientas para regular emociones: pausa, respiración, volver al presente, pensar distinto, bajar la activación y cuidarte. Con explicación, pasos y ejemplos.">
+<meta name="theme-color" content="#1F4955">
+<link rel="canonical" href="https://entre-nosotros-web.vercel.app/guia/herramientas-de-regulacion/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: cálida, serena, clínica sin frialdad; trato de tú, lenguaje o/a.
+   IDEA: una caja de herramientas de consultorio: fichas que se abren de a una.
+   PICTURE: la ola emocional (sube, pico, baja) con las herramientas como puntos de apoyo.
+   COLOUR and TYPE: marca Entre Nosotros: azul petróleo, crema, terracota, oro; Gloock + Figtree.
+   LAYOUT: banda petróleo con ola; filtros; grilla de botones-ícono; ficha en diálogo. */
+:root{color-scheme:light dark;
+--bg:light-dark(#FBF7F0,#10262D);--ink:light-dark(#1D2F33,#F2EBDB);--muted:light-dark(#56686B,#B7C4C2);
+--petrol:#1F4955;--petrol2:light-dark(#163842,#0B1C21);--accent:light-dark(#B35A33,#E39A74);--terra:#D9906F;--gold:#E3B866;--cream:#F2EBDB;
+--line:light-dark(#E2D8C6,#2A4A53);--surface:light-dark(#F3EADB,#173640);--card:light-dark(#FFFDF8,#14313A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--accent)}
+.w{max-width:1100px;margin:0 auto;padding-inline:max(5vw,16px)}
+h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+.top{background:var(--petrol);color:var(--cream)}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Gloock,serif;font-size:1.25rem;color:var(--cream);text-decoration:none}
+.brand svg{width:34px;height:34px}
+.top small{opacity:.8;font-size:.88rem}
+.hero{background:var(--petrol);color:var(--cream);padding-bottom:28px}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center;padding-block:18px 8px}
+.hero h1{font-size:clamp(2.1rem,5vw,3.2rem);margin:6px 0 14px}
+.hero p{margin:0 0 12px;color:rgba(242,235,219,.86);max-width:36em}
+.kick{font-weight:600;color:var(--gold);margin:0}
+.wave{width:100%;height:auto;display:block}
+.wave text{font:600 13px Figtree,sans-serif;fill:var(--cream)}
+.wave .lab{font-weight:500;fill:rgba(242,235,219,.75)}
+.wave .hint{font-size:15px;font-weight:700;fill:#E3B866}
+.wave .alt{font-size:12.5px;font-weight:500;fill:#F6D9A0}
+.quote{font-family:Gloock,serif;font-size:1.15rem;color:var(--cream);border-left:3px solid var(--terra);padding-left:14px;margin-top:16px}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-block:12px;scrollbar-width:none}
+.chip{flex:none;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:.95rem;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip[aria-pressed=true]{background:var(--petrol);border-color:var(--petrol);color:var(--cream)}
+.chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.chip:focus-visible,.tool:focus-visible,.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main .w{padding-block:28px 48px}
+.intro{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px;margin-bottom:18px}
+.intro h2{font-size:clamp(1.6rem,3.4vw,2.1rem)}
+.intro p{margin:0;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.grid .tool:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 7px)}
+@media(min-width:700px){.grid .tool:last-child:nth-child(odd){width:auto}.grid{display:flex;flex-wrap:wrap;justify-content:center}.grid .tool{flex:0 0 calc((100% - 28px)/3)}}
+@media(min-width:1000px){.grid .tool{flex-basis:calc((100% - 42px)/4)}}
+.tool{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:20px 12px 16px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.tool:hover{transform:translateY(-3px);box-shadow:0 16px 30px -20px rgba(22,56,66,.55)}
+.ico{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:var(--c)}
+.ico svg{width:42px;height:42px;stroke:var(--cream);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tool b{font-weight:600;font-size:1rem;line-height:1.25}
+.tool span{font-size:.84rem;color:var(--muted);line-height:1.35}
+.tool .fav{position:absolute;top:10px;right:12px;color:var(--accent);font-size:1rem}
+.empty{color:var(--muted);padding:24px 0}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:36px}
+.how div{background:var(--surface);border-radius:18px;padding:18px 20px}
+.how h3{font-size:1.15rem;margin-bottom:6px}.how p{margin:0;color:var(--ink)}
+.help{margin-top:18px;border:1.5px solid var(--accent);border-radius:18px;padding:16px 20px}
+.help p{margin:0}
+footer{background:var(--petrol);color:rgba(242,235,219,.78);font-size:.88rem}
+footer .w{padding-block:22px;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+footer a{color:var(--cream)}
+/* timón y CAPO */
+.helm{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;align-items:start;background:var(--card);border-radius:16px;padding:16px;margin:12px 0}
+.helm svg{width:100%;height:auto;color:#6B7F4E}
+.helm h4{margin:0 0 6px}.helm p{margin:0 0 8px}
+.capo-hero{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin:4px 0 28px}
+.capo-q{width:100%;height:auto;display:block}
+.capo-big{font-family:Gloock,serif;font-size:clamp(1.4rem,3vw,1.9rem);line-height:1.2;margin:0 0 10px}
+.capo-hero p{margin:0 0 10px;max-width:36em}
+@media(max-width:700px){.capo-hero{grid-template-columns:1fr}.capo-q{max-width:300px;margin:0 auto}}
+.capo-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center}
+.scale{width:100%;height:auto;color:var(--ink)}
+.signs h3{font-family:Figtree,sans-serif;font-weight:700;font-size:1.05rem;margin:0 0 10px}
+.sg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.sg div{background:var(--card);border-radius:12px;padding:10px}
+.sg b{display:block;font-size:.92rem;color:var(--accent)}.sg span{font-size:.86rem;color:var(--muted);line-height:1.4}
+.capo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.capo article{background:var(--surface);border-radius:18px;padding:16px;border-top:5px solid var(--c)}
+.capo .lt{font-family:Gloock,serif;font-size:2.6rem;line-height:1;color:var(--c)}
+.capo h4{margin:4px 0 8px;font-size:1.05rem;letter-spacing:.02em}
+.capo ul{margin:0;padding-left:18px;font-size:.92rem}.capo li{margin-bottom:4px}
+.mycapo .ca{display:grid;grid-template-columns:150px minmax(0,1fr) minmax(0,1.4fr);gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.mycapo .ca b{display:flex;align-items:center;gap:10px}
+.mycapo .ca b i{font-style:normal;width:36px;height:36px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-family:Gloock,serif;font-size:1.2rem}
+.rate{display:flex;gap:6px}
+.rate button{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.rate button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.matrix{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto repeat(2,minmax(110px,1fr));gap:8px;max-width:720px}
+.matrix .mh{text-align:center;font-size:.9rem;color:var(--muted)}
+.matrix .mv{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;font-size:.9rem;color:var(--muted)}
+.q{border-radius:16px;padding:14px;height:100%;display:flex;flex-direction:column;justify-content:center}
+.q b{font-size:1.02rem}.q span{font-size:.86rem;opacity:.85}
+.q1{background:#B35A33;color:#fff}.q2{background:#2E6A78;color:#fff}.q3{background:#E3B866;color:#1D2F33}.q4{background:var(--surface)}
+@media(max-width:860px){.capo-top{grid-template-columns:1fr}.capo{grid-template-columns:repeat(2,minmax(0,1fr))}.mycapo .ca{grid-template-columns:1fr}}
+@media(max-width:480px){.capo,.sg{grid-template-columns:1fr}.helm{grid-template-columns:1fr}.helm svg{width:80px}}
+/* app */
+.appband{background:var(--petrol);color:var(--cream)}
+.appin{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(24px,5vw,56px);align-items:center;padding-block:clamp(36px,5vw,64px)}
+.appband h2{font-size:clamp(1.8rem,4vw,2.5rem);margin:4px 0 12px}
+.appband p{color:rgba(242,235,219,.88);margin:0 0 16px;max-width:36em}
+.btn.big{min-height:52px;padding:12px 26px;font-size:1.05rem}
+.applink{font-size:.9rem;margin-top:12px!important}.applink b{color:var(--gold);white-space:nowrap}
+.btn.sm{min-height:40px;padding:6px 14px;font-size:.88rem;border-color:var(--cream);color:var(--cream);margin-left:6px;vertical-align:middle}
+.inst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}
+.inst div{background:rgba(255,255,255,.08);border-radius:14px;padding:12px 14px}
+.inst b{display:block;color:var(--gold)}.inst span{font-size:.9rem;color:rgba(242,235,219,.85)}
+.phone{width:min(240px,70vw);aspect-ratio:9/18;background:#0B1C21;border-radius:34px;padding:10px;box-shadow:0 30px 60px -24px rgba(0,0,0,.6);margin:0 auto;transform:rotate(-4deg)}
+.ph-scr{height:100%;background:#FBF7F0;border-radius:26px;padding:16px 14px;color:#1D2F33;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.ph-top{display:flex;align-items:center;gap:8px;font-family:Gloock,serif;font-size:1.05rem}
+.ph-top svg{width:26px;height:26px;background:#1F4955;border-radius:7px}
+.ph-l{margin:0!important;font-size:.78rem;color:#56686B!important;font-weight:600}
+.ph-dots{display:flex;gap:8px}.ph-dots i{width:26px;height:26px;border-radius:50%}
+.ph-card{background:#F3EADB;border-radius:12px;padding:8px 10px;font-size:.78rem;line-height:1.3}
+.ph-card small{display:block;color:#B35A33;font-weight:700;font-size:.68rem}
+.ph-bar{height:10px;background:#F3EADB;border-radius:6px;overflow:hidden;margin-top:auto}.ph-bar span{display:block;height:100%;background:#B35A33}
+@media(max-width:700px){.appin{grid-template-columns:1fr}.phone{width:180px}.inst{grid-template-columns:1fr}}
+/* letras y números */
+.lh{display:flex;align-items:center;gap:12px}
+.sl{flex:none;width:1.45em;height:1.45em;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:Gloock,serif;font-size:.8em;line-height:1}
+.calm .sl,.appband .sl{background:var(--gold);color:#1D2F33}
+.nl{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(242,235,219,.18);font-size:.78rem;margin-right:7px;font-weight:700}
+.m-list .nl{background:var(--accent);color:#fff;vertical-align:1px}
+.tool .num{position:absolute;top:10px;left:12px;min-width:26px;height:26px;padding:0 6px;border-radius:999px;background:var(--surface);color:var(--accent);font-weight:700;font-size:.82rem;display:grid;place-items:center}
+/* escalera */
+.stairs-wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:center}
+.stairs{width:100%;height:auto;color:var(--ink)}
+.stairs .st{cursor:pointer}
+.stairs .st:hover rect{filter:brightness(1.08)}
+.stairs .st:focus{outline:none}.stairs .st:focus-visible rect{stroke:var(--gold);stroke-width:4}
+.stairs .st.on rect{stroke:#1D2F33;stroke-width:3}
+#walker{transition:transform .5s ease}
+.stage h3{font-family:Gloock,serif;font-weight:400;font-size:1.5rem;margin:2px 0 4px}
+.stage .sq{font-style:italic;color:var(--accent);margin:0 0 8px}
+.stage p{margin:0 0 8px}
+.stage .shelp{background:var(--card);border-radius:12px;padding:10px 12px}
+.stage .shelp b{color:var(--accent)}
+.st-leg{display:none;flex-wrap:wrap;gap:6px}
+.st-leg button{min-height:40px;padding:4px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:.88rem;cursor:pointer}
+.st-leg button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+@media(max-width:600px){.stairs .stn{display:none}.st-leg{display:flex}.stairs text[font-size="24"]{font-size:34px}}
+.lines{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center;margin-top:20px}
+.lines svg{width:100%;height:auto;color:var(--ink)}
+.lines p{margin:0}
+@media(max-width:860px){.stairs-wrap,.lines{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){#walker{transition:none}}
+.panel.appcta{margin-top:16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;background:var(--petrol);color:var(--cream)}
+.appcta b{display:block;font-size:1.05rem}.appcta span{font-size:.92rem;opacity:.85}
+.appcta .btn:not(.p){border-color:var(--cream);color:var(--cream)}
+.appcta .row-btns{margin-top:0}
+/* plegables */
+.fold-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:999px;border:1.5px solid var(--accent);background:none;color:var(--accent);font:inherit;font-weight:600;cursor:pointer;margin-top:-6px}
+.fold-btn i{font-style:normal;transition:transform .2s}
+.fold-btn[aria-expanded=true] i{transform:rotate(180deg)}
+.fold-btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.fold-body{margin-top:22px}
+.intro0 .fold-btn{margin-top:4px}
+.band{padding:clamp(28px,4vw,48px) 0}
+/* tonos variados */
+.tint>*:nth-child(6n+1){--c:#B35A33}.tint>*:nth-child(6n+2){--c:#2E6A78}.tint>*:nth-child(6n+3){--c:#6B7F4E}
+.tint>*:nth-child(6n+4){--c:#9C7A3C}.tint>*:nth-child(6n+5){--c:#1F4955}.tint>*:nth-child(6n+6){--c:#A2683A}
+.dist.tint>*:nth-child(7){--c:#D9906F}.dist.tint>*:nth-child(8){--c:#5E8A8C}.dist.tint>*:nth-child(9){--c:#8A9A5B}.dist.tint>*:nth-child(10){--c:#C99A4A}
+.tint>*{background:var(--card)!important;background:color-mix(in srgb,var(--c) 14%,var(--card))!important;border-left:5px solid var(--c)!important}
+.tint>* b{color:var(--c)}
+.dist.tint span::before{color:var(--c)}
+.abc.tint em{color:var(--c)}
+.difs.tint>*{border-top:0}
+.myth{margin:8px 0 0;padding-left:18px;font-size:.88rem;color:var(--ink)}.myth li{margin-bottom:5px}.myth i{color:var(--c);font-style:italic;font-weight:600}
+.ab{display:grid;gap:8px}.ab>div{border-radius:12px;padding:10px 12px}.ab b{display:block}.ab span{font-size:.92rem;color:var(--muted)}
+.pick.tint>*:nth-child(1){--c:#A2683A}.pick.tint>*:nth-child(2){--c:#B35A33}.pick.tint>*:nth-child(3){--c:#6B7F4E}.pick.tint>*:nth-child(4){--c:#9C7A3C}.pick.tint>*:nth-child(5){--c:#1F4955}
+.pick.tint>*{border:1px solid color-mix(in srgb,var(--c) 30%,transparent)}
+.pick.tint small{color:var(--c)}
+.how.tint>*:nth-child(1){--c:#6B7F4E}.how.tint>*:nth-child(2){--c:#9C7A3C}.how.tint>*:nth-child(3){--c:#2E6A78}
+.how.tint h3{color:var(--c)}
+:root[data-theme=dark] .tint>* b,:root[data-theme=dark] .how.tint h3{filter:brightness(1.6)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tint>* b,:root:not([data-theme=light]) .how.tint h3{filter:brightness(1.6)}}
+/* menú */
+.top-r{display:flex;align-items:center;gap:14px}
+.burger{width:46px;height:46px;border-radius:12px;border:1px solid rgba(242,235,219,.35);background:none;cursor:pointer;display:grid;place-content:center;gap:5px;padding:0}
+.burger span{display:block;width:22px;height:2px;border-radius:2px;background:var(--cream)}
+.burger:focus-visible,.m-x:focus-visible,.m-list a:focus-visible,.m-sub button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+dialog.menu{margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(380px,88vw);border-radius:24px 0 0 24px;padding:0;display:none;flex-direction:column}
+dialog.menu[open]{display:flex;animation:slide .25s ease-out}
+@keyframes slide{from{transform:translateX(40px);opacity:0}}
+.m-head{display:flex;justify-content:space-between;align-items:center;background:var(--petrol);color:var(--cream);padding:16px 18px;font-family:Gloock,serif;font-size:1.3rem}
+.m-head b{font-weight:400}
+.m-x{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:1.5rem;cursor:pointer}
+.menu nav{overflow-y:auto;flex:1}
+.m-list{list-style:none;margin:0;padding:8px 10px;counter-reset:m}
+.m-list li{border-bottom:1px solid var(--line)}
+.m-list a{display:block;padding:12px 10px;color:var(--ink);text-decoration:none;font-weight:600;border-radius:12px}
+.m-list a:hover{background:var(--surface)}
+.m-list small{display:block;font-weight:400;font-size:.84rem;color:var(--muted);margin-top:2px}
+.m-sub{display:flex;flex-wrap:wrap;gap:6px;padding:0 10px 12px}
+.m-sub button{min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:.85rem;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.m-sub i{width:9px;height:9px;border-radius:50%}
+.m-foot{padding:14px 20px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px;font-size:.9rem;color:var(--muted)}
+.m-foot a{font-weight:600}
+@media(max-width:520px){.top-r small{display:none}}
+@media(prefers-reduced-motion:reduce){dialog.menu[open]{animation:none}}
+/* frase */
+.quoteband{background:var(--bg);border-bottom:1px solid var(--line)}
+.qb{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;padding-block:clamp(28px,5vw,56px)}
+.qb-ill{width:100%;height:auto;display:block}
+.qb-txt{margin:0}
+.qb-txt blockquote{margin:0;font-family:Gloock,serif;font-size:clamp(1.6rem,3.6vw,2.4rem);line-height:1.2;text-wrap:balance;color:var(--ink)}
+.qb-txt figcaption{margin-top:12px;font-weight:600;color:var(--accent)}
+.qb-txt figcaption::before{content:"— "}
+.qb-txt p{margin:14px 0 0;color:var(--muted);max-width:34em}
+.leaf{animation:leaf 7s ease-in-out infinite;transform-origin:166px 116px}
+@keyframes leaf{0%{transform:translate(-20px,-40px) rotate(-30deg);opacity:0}10%{opacity:1}55%{transform:translate(24px,130px) rotate(16deg)}100%{transform:translate(26px,132px) rotate(10deg);opacity:1}}
+.rip{transform-origin:190px 252px;opacity:0;animation:ripq 7s ease-out infinite}
+.r2{animation-delay:.6s}.r3{animation-delay:1.2s}
+@keyframes ripq{0%,52%{transform:scale(.2);opacity:0}56%{opacity:.8}100%{transform:scale(4.6);opacity:0}}
+@media(max-width:640px){.qb{grid-template-columns:1fr}.qb-ill{max-width:240px;margin:0 auto}}
+@media(prefers-reduced-motion:reduce){.leaf{animation:none;transform:translate(26px,132px) rotate(10deg)}.rip{animation:none;opacity:.5}.r1{transform:scale(1.5)}.r2{transform:scale(2.8)}.r3{transform:scale(4)}}
+/* introducción */
+.intro0 .w{padding-block:40px 36px}
+.i-head{max-width:46em}
+.i-head h2{font-size:clamp(1.7rem,3.8vw,2.4rem);margin-bottom:14px}
+.i-head p{margin:0 0 12px}
+.i-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:22px 0 8px}
+.i-card{background:var(--surface);border-radius:18px;padding:18px 20px}
+.i-card h3,.i-sub{font-size:1.25rem;margin:0 0 10px}
+.i-sub{margin-top:30px;font-size:clamp(1.3rem,2.6vw,1.6rem)}
+.i-lead{margin:0 0 14px;max-width:46em;color:var(--muted)}
+.tri{list-style:none;padding:0;margin:0 0 10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tri li{position:relative;width:100%;aspect-ratio:1/1;border-radius:50%;background:var(--c);color:#fff;box-shadow:0 10px 22px -14px rgba(0,0,0,.5)}
+.tri li>div{position:absolute;inset:0;padding:10%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:4px;overflow:hidden}
+.tri b{color:#fff;font-size:1.05rem;line-height:1.15}.tri span{font-size:.82rem;color:rgba(255,255,255,.85);line-height:1.3}
+.small{font-size:.92rem;color:var(--muted);margin:0}
+.dots{margin:0;padding-left:20px}.dots li{margin-bottom:4px}.dots li::marker{color:var(--accent)}
+.flow{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.flow li{position:relative}
+.flow li:not(:last-child)::after{content:"→";position:absolute;right:-11px;top:38px;color:var(--accent);font-weight:700;z-index:1}
+.flow button,.pick button{width:100%;height:100%;text-align:left;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;cursor:pointer;display:flex;flex-direction:column;gap:3px;transition:border-color .2s,transform .2s}
+.flow button:hover,.pick button:hover{border-color:var(--accent);transform:translateY(-2px)}
+.flow button:focus-visible,.pick button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.flow em{font-style:normal;width:32px;height:32px;border-radius:50%;background:var(--petrol);color:var(--cream);display:grid;place-items:center;font-weight:700;margin-bottom:4px}
+.flow b,.pick b{font-size:1.02rem}
+.flow span,.pick span{font-size:.88rem;color:var(--muted);line-height:1.35}
+.flow small,.pick small{margin-top:auto;padding-top:6px;color:var(--accent);font-weight:600;font-size:.86rem}
+.flow button{background:var(--c);border-color:var(--c);color:#fff}
+.flow button:hover{border-color:var(--gold)}
+.flow em{background:#fff;color:var(--c)}
+.flow span{color:rgba(255,255,255,.88)}
+.flow small{color:#F6D9A0}
+.flow li:nth-child(3) small{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.flow li:not(:last-child)::after{color:var(--c)}
+.gross{margin-top:22px}
+.gross h3{font-size:clamp(1.3rem,2.6vw,1.6rem);margin:2px 0 10px}
+.gross-head p{margin:0 0 10px;max-width:52em}
+.gross-time{display:grid;grid-template-columns:4fr 1fr;gap:8px;margin:8px 0;font-size:.82rem;font-weight:600;color:var(--muted)}
+.gross-time span{border-top:3px solid var(--line);padding-top:6px}
+.gross-time span:last-child{border-color:var(--accent);color:var(--accent)}
+.gross-list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.gross-list button{width:100%;height:100%;text-align:left;display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:14px;padding:12px;font:inherit;color:var(--ink);cursor:pointer}
+.gross-list button:hover{border-color:var(--c)}
+.gross-list button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.gross-list em{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:700}
+.gross-list b{display:block;font-size:.95rem;margin-bottom:2px}
+.gross-list span{font-size:.85rem;color:var(--muted);line-height:1.4}
+@media(max-width:860px){.gross-list{grid-template-columns:1fr}.gross-list button{flex-direction:row;align-items:flex-start}.gross-list em{flex:none}.gross-time{display:none}}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.i-note{margin:22px 0 0;font-family:Gloock,serif;font-size:1.15rem;border-left:3px solid var(--terra);padding-left:14px;max-width:40em}
+@media(max-width:760px){.i-grid{grid-template-columns:1fr}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.flow li::after{display:none}}
+@media(max-width:420px){.tri{gap:8px}.tri li>div{padding:8%}.tri b{font-size:.92rem}.tri span{font-size:.74rem}}
+/* secciones nuevas */
+.secnav{padding-block:6px 0}
+.secnav .scroll{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.secnav a{flex:none;color:var(--cream);text-decoration:none;font-size:.92rem;padding:8px 14px;border-radius:999px;border:1px solid rgba(242,235,219,.3);min-height:40px;display:inline-flex;align-items:center}
+.secnav a:hover{background:rgba(242,235,219,.12)}
+.band{padding:clamp(36px,5vw,64px) 0}
+.band.alt{background:var(--surface)}
+.band.alt .panel{background:var(--card)}
+.kick2{font-weight:600;color:var(--accent);margin:0 0 4px}
+.sec-h{font-size:clamp(1.8rem,4vw,2.5rem);margin-bottom:10px}
+.sec-lead{color:var(--muted);max-width:46em;margin:0 0 22px}
+.panel{background:var(--surface);border-radius:20px;padding:20px}
+.note{font-size:.86rem;color:var(--muted);margin:8px 0 0}
+.small2{font-size:.95rem;opacity:.85;margin:0}
+.lb{display:block;font-weight:600;font-size:.95rem;margin-bottom:6px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;min-height:44px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,.pill:focus-visible,.lnk:focus-visible,summary:focus-visible,.mus-btn:focus-visible,.secnav a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--accent);min-height:36px}
+textarea{resize:vertical;line-height:1.6}
+.fld{margin-bottom:14px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.pill{min-height:40px;padding:6px 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:.9rem;cursor:pointer}
+.pill[aria-pressed=true]{background:var(--petrol);border-color:var(--petrol);color:var(--cream)}
+.row-btns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.btn.sq{width:44px;padding:0}
+.lnk{background:none;border:0;color:var(--accent);font:inherit;font-weight:600;cursor:pointer;padding:6px 0;text-decoration:underline}
+/* calma */
+.calm{background:#163842;color:var(--cream);padding:0}
+.calm-in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:center;padding-block:32px}
+.scene{width:100%;height:auto;display:block;border-radius:22px}
+.calm h2{font-size:clamp(1.8rem,4vw,2.5rem);margin:4px 0 12px}
+.card-txt{font-family:Gloock,serif;font-size:1.25rem;line-height:1.45;margin:0 0 14px}
+.sunglow{transform-origin:400px 232px;animation:sun 10s ease-in-out infinite}
+.ripples{animation:rip 7s ease-in-out infinite alternate}
+@keyframes sun{0%,100%{transform:scale(.75);opacity:.7}40%{transform:scale(1.15);opacity:1}}
+@keyframes rip{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+/* registro */
+.reg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;align-items:start}
+.sum h3,.co-grid h3,.urg h3,.cta h3{font-family:Figtree,sans-serif;font-weight:700;font-size:1.05rem;margin:0 0 10px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stat{background:var(--card);border-radius:14px;padding:10px 12px}
+.stat b{display:block;font-family:Gloock,serif;font-weight:400;font-size:1.4rem;line-height:1.2}
+.stat span{font-size:.82rem;color:var(--muted)}
+.log{list-style:none;padding:0;margin:0;display:grid;gap:8px;max-height:340px;overflow-y:auto}
+.log li{background:var(--card);border-radius:14px;padding:10px 12px;font-size:.92rem;display:flex;justify-content:space-between;gap:8px}
+.log li small{display:block;color:var(--muted)}
+.log button{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--muted);cursor:pointer}
+/* cuaderno */
+.nb{max-width:820px;background:var(--card)}
+.nb-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;text-align:center}
+.nb-top b{display:block;font-family:Gloock,serif;font-weight:400;font-size:1.3rem}
+.nb-q{background:var(--surface);border-radius:16px;padding:14px 16px;margin-bottom:14px;border-left:4px solid var(--terra)}
+.nb-q p{margin:0;font-family:Gloock,serif;font-size:1.2rem;line-height:1.35}
+.nb textarea{background:repeating-linear-gradient(transparent 0 1.55em,var(--line) 1.55em calc(1.55em + 1px)),var(--bg);line-height:1.6em;background-attachment:local}
+.grat{display:grid;gap:8px}
+/* entender */
+.acc{display:grid;gap:12px}
+.topic{background:var(--surface);border-radius:20px;overflow:hidden}
+.topic summary{list-style:none;display:flex;align-items:center;gap:14px;padding:14px 18px;cursor:pointer;min-height:76px}
+.topic summary::-webkit-details-marker{display:none}
+.topic summary::after{content:"+";margin-left:auto;font-size:1.6rem;color:var(--accent);flex:none}
+.topic[open] summary::after{content:"–"}
+.topic summary .ico{flex:none;width:56px;height:56px}
+.topic summary .ico svg{width:30px;height:30px}
+.topic summary b{display:block;font-size:1.08rem}
+.topic summary small{color:var(--muted);font-size:.9rem}
+.t-body{padding:4px 20px 20px}
+.t-body h4{margin:16px 0 8px;font-size:1rem;color:var(--accent)}
+.t-ill{width:100%;max-width:560px;height:auto;display:block;margin:4px 0 12px;color:var(--ink)}
+.abc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0}
+.abc div{background:var(--card);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.abc em{font-style:normal;font-family:Gloock,serif;font-size:1.6rem;color:var(--accent);line-height:1}
+.abc b{font-size:.92rem}.abc span{font-size:.86rem;color:var(--muted);line-height:1.4}
+.abc-try{display:grid;gap:8px}
+.abc-try label{font-weight:600;font-size:.92rem;display:grid;gap:4px}
+.dist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+@media(max-width:600px){.dist{grid-template-columns:1fr}}
+.dist div{background:var(--card);border-radius:14px;padding:12px 14px}
+.dist b{display:block;font-size:.98rem}
+.dist i{display:block;font-family:Gloock,serif;font-style:normal;margin:4px 0;font-size:1rem}
+.dist span{display:block;font-size:.86rem;color:var(--muted)}
+.dist span::before{content:"Pregunta: ";font-weight:600;color:var(--accent)}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.cmp div{background:var(--card);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.cmp span{font-size:.92rem}
+.cmp div:last-child b{color:var(--accent)}
+.bat{background:var(--card);border-radius:16px;padding:14px;margin:12px 0}
+.bat-vis{height:26px;border:3px solid currentColor;border-radius:8px;padding:3px;position:relative;margin-top:4px}
+.bat-vis::after{content:"";position:absolute;right:-9px;top:5px;width:5px;height:10px;background:currentColor;border-radius:2px}
+#b-fill{height:100%;border-radius:4px;transition:width .3s,background .3s}
+.bat-txt{margin:10px 0 0;font-size:.95rem}
+.difs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:12px 0}
+.difs div{background:var(--card);border-radius:14px;padding:12px 14px;border-top:4px solid var(--c)}
+.difs b{display:block}.difs span{font-size:.88rem;color:var(--muted)}
+/* consultar */
+.co-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ab{margin:0}.ab dt{font-weight:700;margin-top:10px}.ab dt:first-child{margin-top:0}.ab dd{margin:2px 0 0;font-size:.95rem;color:var(--muted)}
+.urg{margin-top:16px;border:2px solid var(--accent);border-radius:20px;padding:18px 20px;background:var(--card)}
+.urg p{margin:0 0 10px}
+.tels{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tels li{background:var(--surface);border-radius:14px;padding:10px 12px}
+.tels b{display:block;font-size:1.25rem;color:var(--accent);white-space:nowrap}
+.tels span{font-size:.86rem;color:var(--muted)}
+.cta{margin-top:16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.cta p{margin:0}
+/* libros */
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.book{display:flex;gap:14px;background:var(--surface);border-radius:18px;padding:14px}
+.spine{flex:none;width:54px;height:80px;border-radius:4px 8px 8px 4px;background:var(--c);box-shadow:inset 6px 0 0 rgba(0,0,0,.18);display:grid;place-items:center}
+.spine i{width:22px;height:2px;background:rgba(242,235,219,.8);box-shadow:0 6px 0 rgba(242,235,219,.5)}
+.book b{display:block;line-height:1.25}
+.book em{display:block;font-style:normal;font-size:.88rem;color:var(--accent);margin:2px 0 4px}
+.book span{font-size:.88rem;color:var(--muted);line-height:1.4}
+/* música */
+.music{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:20;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.mus-btn{min-height:50px;padding:0 18px 0 14px;border-radius:999px;border:0;background:var(--petrol);color:var(--cream);font:inherit;font-weight:600;display:flex;align-items:center;gap:8px;cursor:pointer;box-shadow:0 10px 26px -10px rgba(0,0,0,.5)}
+.mus-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2}
+.mus-btn[aria-pressed=true]{background:var(--accent)}
+.mus-btn[aria-pressed=true] svg{animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.mus-pop{width:min(290px,86vw);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 18px 40px -18px rgba(0,0,0,.45)}
+.mus-pop{position:relative}.mus-pop p{margin:0 0 8px;font-size:.92rem;padding-right:24px}.mus-x{position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;background:none;color:var(--muted);font-size:1.3rem;cursor:pointer}
+footer{padding-bottom:70px}
+@media(max-width:860px){.reg,.co-grid,.calm-in{grid-template-columns:1fr}.abc{grid-template-columns:1fr 1fr}.tels{grid-template-columns:1fr}}
+@media(max-width:480px){.two,.cmp{grid-template-columns:1fr}.abc{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.sunglow,.ripples,.mus-btn svg{animation:none!important}}
+
+/* ficha */
+dialog{border:0;padding:0;border-radius:24px;width:min(720px,94vw);max-height:92vh;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+dialog::backdrop{background:rgba(11,28,33,.6);backdrop-filter:blur(2px)}
+.dh{position:relative;background:var(--c);color:var(--cream);padding:18px 22px 0;border-radius:24px 24px 0 0}
+.dh .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:1.5rem;cursor:pointer}
+.dh .cat{font-weight:600;font-size:.88rem;opacity:.9;margin:0;padding-right:52px}
+.dh h2{font-size:clamp(1.7rem,4vw,2.3rem);margin:4px 50px 4px 0}
+.dh .tag{margin:0 0 12px;opacity:.92}
+.ill{display:block;width:100%;height:auto;max-height:240px}
+.ill text{font-family:Figtree,sans-serif}
+.db{padding:20px 22px 8px}
+.db h3{font-family:Figtree,sans-serif;font-weight:700;font-size:1rem;margin:18px 0 6px;color:var(--accent)}
+.db h3:first-child{margin-top:0}
+.db p{margin:0 0 8px}
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:4px 0 8px 42px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:30px;height:30px;border-radius:50%;background:var(--surface);color:var(--accent);font-weight:700;display:grid;place-items:center;font-size:.9rem}
+.net{display:grid;gap:8px}
+.ex{background:var(--surface);border-radius:16px;padding:14px 18px;margin:8px 0}
+.ex p:last-child{margin:0}
+.ex .who{font-weight:600}
+.tip{display:flex;gap:10px;align-items:flex-start;border-top:1px solid var(--line);padding-top:12px;margin-top:14px;color:var(--muted);font-size:.95rem}
+.tip svg{flex:none;width:22px;height:22px;stroke:var(--accent);fill:none;stroke-width:2}
+.df{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;padding:14px 22px 20px;border-top:1px solid var(--line)}
+.btn{min-height:44px;padding:8px 18px;border-radius:999px;font:inherit;font-weight:600;cursor:pointer;border:1.5px solid var(--accent);background:none;color:var(--accent)}
+.btn.p{background:var(--accent);color:#fff}
+.nav{display:flex;gap:8px}
+/* respiración guiada */
+.breath{display:grid;justify-items:center;gap:6px;padding:6px 0 14px}
+.orb{width:170px;height:170px;position:relative;display:grid;place-items:center}
+.orb .ring{position:absolute;inset:0;border-radius:50%;border:2px dashed rgba(242,235,219,.45)}
+.orb .ball{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F6D9A0,var(--terra) 70%);transform:scale(.45);box-shadow:0 0 40px rgba(227,184,102,.45)}
+.orb .lbl{position:absolute;text-align:center;color:#1D2F33;font-weight:700;line-height:1.1}
+.orb .lbl small{display:block;font-weight:500;font-size:.8rem}
+.breath .btn{border-color:var(--cream);color:var(--cream)}
+.breath .cyc{font-size:.88rem;opacity:.85;margin:0}
+@media(max-width:760px){.hero .w{grid-template-columns:1fr}.how{grid-template-columns:1fr}}
+@media(max-width:420px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ico{width:62px;height:62px}.ico svg{width:34px;height:34px}.tool{padding:16px 8px 12px}}
+@media(prefers-reduced-motion:reduce){.tool{transition:none}.orb .ball{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="w">
+  <a class="brand" href="https://entre-nosotros-web.vercel.app/" target="_blank"><svg viewBox="-200 -200 400 400" aria-hidden="true"><rect x="-200" y="-200" width="400" height="400" rx="88" fill="#163842"/><g transform="scale(1.12)"><path fill="#F2EBDB" d="M-12-135.94A136 136 0 1 0-12 135.94L-12 122.2A128.3 128.3 0 0 1-12-122.2Z"/><path fill="#D9906F" d="M12-135.94A136 136 0 1 1 12 135.94L12 122.2A128.3 128.3 0 0 0 12-122.2Z"/><circle r="26" fill="#E3B866"/></g></svg>Entre Nosotros</a>
+  <div class="top-r"><small>Material psicoeducativo</small><button class="burger" type="button" id="menu-btn" aria-label="Abrir el mapa del sitio" aria-haspopup="dialog"><span></span><span></span><span></span></button></div>
+</div></header>
+<dialog class="menu" id="menu" aria-label="Mapa del sitio">
+  <div class="m-head"><b>Mapa del sitio</b><button type="button" class="m-x" id="menu-x" aria-label="Cerrar">×</button></div>
+  <nav><ol class="m-list">
+    <li><a href="#introduccion"><b class="nl">A</b>Antes de empezar<small>Qué es regular una emoción · cómo nace · por dónde empiezo</small></a></li>
+    <li><a href="#herramientas"><b class="nl">B</b>Herramientas<small>40 fichas numeradas, con pasos y ejemplos</small></a>
+      <div class="m-sub" id="m-cats"></div></li>
+    <li><a href="#calma"><b class="nl">C</b>Un momento de calma<small>Imagen para respirar</small></a></li>
+    <li><a href="#registro"><b class="nl">D</b>Mi registro<small>Registro breve y acceso a la app</small></a></li>
+    <li><a href="#cuaderno"><b class="nl">E</b>Mi cuaderno diario<small>Una pregunta por día para escribir</small></a></li>
+    <li><a href="#entender"><b class="nl">F</b>Para entender más<small>ABC · distorsiones · flexibilidad · batería social · diferencias</small></a></li>
+    <li><a href="#estres"><b class="nl">G</b>Gestión del estrés<small>El C.A.P.O.: Cantidad, Actitud, Palabra, Oxígeno</small></a></li>
+    <li><a href="#cambio"><b class="nl">H</b>El camino del cambio<small>Las etapas de Prochaska y DiClemente</small></a></li>
+    <li><a href="#consultar"><b class="nl">I</b>¿Cuándo consultar?<small>Indicadores, otros abordajes y ayuda en crisis</small></a></li>
+    <li><a href="#lecturas"><b class="nl">J</b>Lecturas<small>Libros para profundizar</small></a></li>
+    <li><a href="#app"><b class="nl">K</b>La app de registro<small>Descárgala en tu celular</small></a></li>
+  </ol></nav>
+  <div class="m-foot"><a href="https://entre-nosotros-web.vercel.app/" rel="noopener" target="_blank">Ir a Entre Nosotros</a><span>WhatsApp 341 660-1847</span></div>
+</dialog>
+
+<section class="hero"><div class="w">
+  <div>
+    <p class="kick">Caja de herramientas</p>
+    <h1>Herramientas para regular tus emociones</h1>
+    <p>Regular una emoción no es dejar de sentir: es poder influir en cuánto sientes y qué haces con eso. Toca cada herramienta para ver para qué sirve, cómo se hace y un ejemplo.</p>
+    <p class="quote">Ahora, ahora… ¿cómo estás?</p>
+  </div>
+  <svg class="wave" viewBox="0 0 520 300" role="img" aria-label="La ola emocional: la intensidad sube, llega a un pico y baja si la dejas pasar">
+    <defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9906F" stop-opacity=".55"/><stop offset="1" stop-color="#D9906F" stop-opacity="0"/></linearGradient></defs>
+    <line x1="40" y1="250" x2="500" y2="250" stroke="rgba(242,235,219,.35)"/>
+    <line x1="40" y1="40" x2="40" y2="250" stroke="rgba(242,235,219,.35)"/>
+    <path d="M40 240 C120 236 160 70 240 62 C320 56 360 225 500 236 L500 250 L40 250Z" fill="url(#wg)"/>
+    <path d="M40 240 C120 236 160 70 240 62 C320 56 360 225 500 236" fill="none" stroke="#F2EBDB" stroke-width="3"/>
+    <path d="M250 70 C300 70 330 40 400 46 C450 50 480 60 500 62" fill="none" stroke="#E3B866" stroke-width="2.5" stroke-dasharray="6 7"/>
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#E3B866"/></marker></defs>
+    <path d="M120 205 C170 190 195 150 240 148 C290 146 320 222 430 238" fill="none" stroke="#E3B866" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>
+    <text x="240" y="188" text-anchor="middle" class="alt">Con una herramienta,</text><text x="240" y="204" text-anchor="middle" class="alt">el pico es más bajo</text>
+    <path d="M66 108 C64 150 84 182 106 197" fill="none" stroke="#E3B866" stroke-width="2.5" marker-end="url(#ah)"/>
+    <text x="48" y="62" class="hint">Intervenir aquí,</text><text x="48" y="80" class="hint">al inicio, es</text><text x="48" y="98" class="hint">lo más eficaz</text>
+    <circle cx="120" cy="205" r="15" fill="none" stroke="#E3B866" stroke-width="2" opacity=".6"/>
+    <circle cx="120" cy="205" r="9" fill="#E3B866"/><circle cx="240" cy="62" r="9" fill="#E3B866"/><circle cx="380" cy="200" r="9" fill="#E3B866"/>
+    <text x="134" y="228">Me doy cuenta</text>
+    <text x="214" y="42">Pico</text>
+    <text x="350" y="182">Baja</text>
+    <text x="380" y="34" class="lab">Si la alimento, sigue alta</text>
+    <text x="44" y="272" class="lab">Antes</text><text x="200" y="272" class="lab">Durante</text><text x="440" y="272" class="lab">Después</text>
+    <text x="46" y="32" class="lab">Intensidad</text>
+  </svg>
+</div>
+<nav class="w secnav" aria-label="Secciones"><div class="scroll">
+  <a href="#introduccion"><b class="nl">A</b>Introducción</a><a href="#herramientas"><b class="nl">B</b>Herramientas</a><a href="#calma"><b class="nl">C</b>Un momento de calma</a><a href="#registro"><b class="nl">D</b>Mi registro</a><a href="#cuaderno"><b class="nl">E</b>Mi cuaderno</a><a href="#entender"><b class="nl">F</b>Para entender más</a><a href="#estres"><b class="nl">G</b>Gestión del estrés</a><a href="#cambio"><b class="nl">H</b>El camino del cambio</a><a href="#consultar"><b class="nl">I</b>¿Cuándo consultar?</a><a href="#lecturas"><b class="nl">J</b>Lecturas</a><a href="#app"><b class="nl">K</b>La app</a>
+</div></nav>
+</section>
+
+<section class="quoteband" aria-label="Frase para empezar"><div class="w qb">
+  <svg class="qb-ill" viewBox="0 0 360 300" role="img" aria-label="Una hoja cae de una rama sobre el agua y forma ondas">
+    <circle cx="210" cy="120" r="110" fill="var(--surface)"/>
+    <circle cx="270" cy="70" r="26" fill="#E3B866" opacity=".85"/>
+    <path d="M10 40 C80 46 140 30 210 52" fill="none" stroke="#6B5A48" stroke-width="7" stroke-linecap="round"/>
+    <path d="M120 40 C130 22 150 18 160 14" fill="none" stroke="#6B5A48" stroke-width="4" stroke-linecap="round"/>
+    <g fill="#6B7F4E"><path d="M60 44c-6 14-2 26 8 30 4-12 0-24-8-30z"/><path d="M98 38c4 14 14 20 24 16-2-12-12-18-24-16z"/><path d="M150 18c10 8 22 8 28 0-8-8-20-8-28 0z"/><path d="M182 50c-4 12 0 22 10 26 4-12-2-22-10-26z"/></g>
+    <g class="leaf"><path d="M170 100c-14 6-18 20-10 30 12-4 18-18 10-30z" fill="#D9906F"/><path d="M168 104l-6 22" stroke="#B35A33" stroke-width="1.5"/></g>
+    
+    <ellipse cx="190" cy="252" rx="160" ry="30" fill="#5E8A8C" opacity=".35"/>
+    <ellipse cx="190" cy="252" rx="160" ry="30" fill="none" stroke="#2E6A78" stroke-width="2" opacity=".5"/>
+    <g fill="none" stroke="#1F4955" stroke-width="1.6">
+      <ellipse class="rip r1" vector-effect="non-scaling-stroke" cx="190" cy="252" rx="30" ry="6"/><ellipse class="rip r2" vector-effect="non-scaling-stroke" cx="190" cy="252" rx="30" ry="6"/><ellipse class="rip r3" vector-effect="non-scaling-stroke" cx="190" cy="252" rx="30" ry="6"/>
+    </g>
+</svg>
+  <figure class="qb-txt">
+    <blockquote>«La experiencia no es lo que te sucede, sino lo que haces con lo que te sucede.»</blockquote>
+    <figcaption>Aldous Huxley</figcaption>
+    <p>No siempre elegimos lo que nos pasa ni lo que sentimos. Pero sí podemos aprender a elegir qué hacer con eso. De eso se trata esta caja de herramientas.</p>
+  </figure>
+</div></section>
+
+<section class="intro0" id="introduccion"><div class="w">
+  <div class="i-head">
+    <h2 class="lh"><span class="sl" aria-hidden="true">A</span><span>Antes de empezar: ¿qué es regular una emoción?</span></h2>
+    <p>Las emociones son una respuesta natural del organismo cuando algo que nos importa está en juego. Duran poco, nos informan de lo que pasa, nos preparan para actuar y les comunican a otros/as lo que necesitamos. No hay emociones buenas o malas: algunas son agradables y otras incómodas, pero ninguna es peligrosa en sí misma.</p>
+    <p>Regular no es dejar de sentir ni «controlar» lo que sientes. Es poder influir en cuánto sientes, cuánto dura y, sobre todo, qué haces con eso. Es una habilidad: se aprende y se entrena, como andar en bicicleta.</p>
+  </div>
+
+  <div class="i-grid">
+    <div class="i-card">
+      <h3>Toda emoción tiene tres partes</h3>
+      <ul class="tri">
+        <li style="--c:#B35A33"><div><b>Lo que siento</b><span>Emociones</span></div></li>
+        <li style="--c:#2E6A78"><div><b>Mi cuerpo</b><span>Sensaciones</span></div></li>
+        <li style="--c:#6B7F4E"><div><b>Lo que hago</b><span>Conductas</span></div></li>
+      </ul>
+      <p class="small">Lo que siento (tristeza, miedo, enojo, alegría), lo que pasa en mi cuerpo (latidos, respiración, tensión) y lo que hago (gestos, tono de voz, impulsos). Por eso hay herramientas que trabajan con el cuerpo, otras con los pensamientos y otras con lo que haces.</p>
+    </div>
+    <div class="i-card">
+      <h3>Cada persona lo vive a su manera</h3>
+      <p class="small" style="color:var(--ink)">No todos/as sentimos con la misma intensidad ni nos calmamos de la misma forma. Por eso aquí hay muchas herramientas: la idea es que pruebes y te quedes con las que te sirven a ti.</p>
+      <p class="small" style="margin-top:10px">Si sientes que con esto no alcanza, mira <a href="#consultar">¿Cuándo consultar a un/a profesional?</a></p>
+    </div>
+  </div>
+
+  <h3 class="i-sub">Cómo nace una emoción y dónde puedes intervenir</h3>
+  <p class="i-lead">Según el psicólogo James Gross (Universidad de Stanford), una emoción avanza en pasos: algo pasa, le prestas atención, le das un significado y aparece una respuesta. Como avanza en pasos, puedes intervenir en cada uno. Toca un paso para ver sus herramientas.</p>
+  <ol class="flow">
+    <li style="--c:#1F4955"><button type="button" data-go="cuidar"><em>1</em><b>Situación</b><span>Algo ocurre, afuera o en mi mente</span><small>Elegir o cambiar la situación</small></button></li>
+    <li style="--c:#6B7F4E"><button type="button" data-go="presente"><em>2</em><b>Atención</b><span>En qué me fijo de lo que pasa</span><small>Volver al presente</small></button></li>
+    <li style="--c:#9C7A3C"><button type="button" data-go="pensar"><em>3</em><b>Significado</b><span>Qué significa para mí</span><small>Pensar distinto</small></button></li>
+    <li style="--c:#B35A33"><button type="button" data-go="frenar"><em>4</em><b>Respuesta</b><span>Lo que siento, mi cuerpo y lo que hago</span><small>Frenar, respirar, bajar la activación</small></button></li>
+  </ol>
+
+  <div class="gross panel">
+    <div class="gross-head">
+      <div><p class="kick2">El modelo de James Gross</p><h3>Cinco momentos para regular</h3>
+      <p>James J. Gross, psicólogo de la Universidad de Stanford, es uno de los investigadores que más estudió la regulación emocional. Su <b>modelo de proceso</b> muestra que podemos intervenir antes de que la emoción crezca o cuando ya apareció, y describe cinco familias de estrategias. Sus estudios también muestran que <b>reevaluar</b> (cambiar el significado) ayuda más que <b>esconder</b> lo que sentimos, y que lo que más se asocia al bienestar es la <b>flexibilidad</b>: tener varias estrategias y elegir según la situación.</p></div>
+    </div>
+    <div class="gross-time"><span>Antes de que la emoción crezca</span><span>Cuando ya apareció</span></div>
+    <ol class="gross-list"><li style="--c:#1F4955"><button type="button" data-go="cuidar"><em>1</em><span><b>Elegir la situación</b>Acercarme o alejarme de personas, lugares o actividades según cómo me hacen sentir.</span></button></li><li style="--c:#1F4955"><button type="button" data-go="cuidar"><em>2</em><span><b>Modificar la situación</b>Cambiar algo de lo que pasa: pedir, poner un límite, cambiar el lugar o el momento.</span></button></li><li style="--c:#6B7F4E"><button type="button" data-go="presente"><em>3</em><span><b>Dirigir la atención</b>Llevar la atención a otra parte de la situación o al presente.</span></button></li><li style="--c:#9C7A3C"><button type="button" data-go="pensar"><em>4</em><span><b>Cambiar el significado</b>Reevaluar: ver lo que pasó desde otro lugar, con otra interpretación.</span></button></li><li style="--c:#B35A33"><button type="button" data-go="frenar"><em>5</em><span><b>Modular la respuesta</b>Actuar sobre la emoción ya iniciada: respirar, moverme, expresarla.</span></button></li></ol>
+    <p class="note">Toca un momento para ver sus herramientas. Regular no es dejar de sentir, sino influir en qué sentimos, cuándo y cuánto.</p>
+  </div>
+
+  <h3 class="i-sub">¿Por dónde empiezo?</h3>
+  <p class="i-lead">Primero frena un momento y pregúntate: «¿qué estoy sintiendo y cuánto, del 0 al 10?». Después elige según lo que te pasa:</p>
+  <div class="pick tint">
+    <button type="button" data-go="cuerpo"><b>Estoy muy activado/a</b><span>8 a 10: el cuerpo manda y no puedo pensar</span><small>Bajar la activación · Respirar</small></button>
+    <button type="button" data-go="frenar"><b>Siento que voy a reaccionar</b><span>Tengo el impulso de contestar, gritar o irme</span><small>Frenar</small></button>
+    <button type="button" data-go="presente"><b>La cabeza no para</b><span>Doy vueltas a lo que pasó o a lo que podría pasar</span><small>Volver al presente</small></button>
+    <button type="button" data-go="pensar"><b>Me lo tomo muy a pecho</b><span>Mi interpretación me hace sufrir de más</span><small>Pensar distinto</small></button>
+    <button type="button" data-go="cuidar"><b>Me juzgo por lo que siento</b><span>O es algo que no puedo cambiar</span><small>Aceptar y cuidarme</small></button>
+  </div>
+  <p class="i-note">Todas las emociones son pasajeras: si no las alimentamos, suben, llegan a un pico y bajan. Estas herramientas te ayudan a atravesar la ola, no a evitarla.</p>
+</div></section>
+
+
+
+<main id="herramientas"><div class="bar"><div class="w"><div class="chips" id="chips" role="toolbar" aria-label="¿Qué necesitas ahora?"></div></div></div><div class="w">
+  <div class="intro"><h2 class="lh"><span class="sl" aria-hidden="true">B</span><span id="ttl">Todas las herramientas</span></h2><p id="cnt"></p></div>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>Todavía no marcaste herramientas como tuyas. Abre una ficha y toca «Es de las mías».</p>
+
+  <div class="how tint">
+    <div><h3>Practica en calma</h3><p>Una herramienta se aprende cuando estás tranquilo/a. Así va a estar disponible cuando la emoción suba.</p></div>
+    <div><h3>Arma tu combinación</h3><p>Ninguna sirve siempre. Elige dos o tres que te resulten y márcalas como tuyas para tenerlas a mano.</p></div>
+    <div><h3>Registra y lo vemos</h3><p>Anota qué usaste, en qué situación y cuánto bajó la intensidad (0 a 10). Lo revisamos juntos/as en sesión.</p></div>
+  </div>
+</div></main>
+
+<section class="band calm" id="calma" aria-labelledby="calma-t">
+  <div class="w calm-in">
+    <svg class="scene" viewBox="0 0 800 420" role="img" aria-label="Un lago al amanecer, con montañas y un sol suave reflejado en el agua">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F4955"/><stop offset=".55" stop-color="#5E8A8C"/><stop offset=".85" stop-color="#E8B98F"/><stop offset="1" stop-color="#F2D4A8"/></linearGradient>
+        <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E6B88E"/><stop offset=".25" stop-color="#7FA2A0"/><stop offset="1" stop-color="#1F4955"/></linearGradient>
+        <radialGradient id="glow"><stop offset="0" stop-color="#F6D9A0" stop-opacity=".9"/><stop offset="1" stop-color="#F6D9A0" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="800" height="250" fill="url(#sky)"/>
+      <circle class="sunglow" cx="400" cy="232" r="120" fill="url(#glow)"/>
+      <circle cx="400" cy="236" r="42" fill="#F6D9A0"/>
+      <path d="M0 250 L90 170 L160 214 L250 140 L330 206 L400 176 L470 214 L560 132 L650 200 L720 160 L800 214 V250Z" fill="#3E6E76" opacity=".75"/>
+      <path d="M0 250 L70 210 L150 234 L240 196 L330 238 L430 210 L520 240 L610 204 L700 236 L800 216 V250Z" fill="#2B5A64"/>
+      <rect y="250" width="800" height="170" fill="url(#lake)"/>
+      <ellipse cx="400" cy="262" rx="40" ry="6" fill="#F6D9A0" opacity=".8"/>
+      <g class="ripples" stroke="#F6D9A0" stroke-linecap="round" opacity=".7">
+        <path d="M360 280h80M330 300h140M370 322h60M300 346h200M380 372h40" stroke-width="3"/>
+      </g>
+      <g stroke="#F2EBDB" stroke-width="1.6" opacity=".35"><path d="M60 300h90M600 320h120M120 360h70M640 380h60"/></g>
+      <g fill="none" stroke="#1D2F33" stroke-width="2" stroke-linecap="round" opacity=".55"><path d="M210 92q8-8 16 0q8-8 16 0"/><path d="M262 70q6-6 12 0q6-6 12 0"/></g>
+      <g stroke="#163842" stroke-width="3" stroke-linecap="round"><path d="M40 420V330M52 420V350M64 420V320M740 420V336M752 420V316M764 420V346"/></g>
+    </svg>
+    <div class="calm-txt">
+      <p class="kick">Un momento de calma</p>
+      <h2 class="lh" id="calma-t"><span class="sl" aria-hidden="true">C</span><span>Detente aquí un minuto</span></h2>
+      <p class="card-txt">Respiro despacio. Siento mi cuerpo. Dejo estar mis emociones: vienen y pasan. Doy un paso a la vez. Estoy acá. Estoy en paz.</p>
+      <p class="small2">Mira el sol subir y bajar con tu respiración: inhala cuando se agranda, exhala cuando se achica. Si quieres, enciende la música con el botón de abajo.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="registro" aria-labelledby="reg-t">
+  <div class="w">
+    <p class="kick2">Autorregistro</p>
+    <h2 class="sec-h lh" id="reg-t"><span class="sl" aria-hidden="true">D</span><span>Mi registro</span></h2>
+    <p class="sec-lead">Un registro breve para anotar, después de una situación intensa, qué sentiste y qué te ayudó. Para el registro diario y semanal completo, usa la app de Entre Nosotros.</p>
+    <div class="reg">
+      <form id="regf" class="panel" autocomplete="off">
+        <div class="fld"><span class="lb">¿Qué sentí?</span><div class="pills" id="r-emo" role="group" aria-label="Emoción"></div></div>
+        <div class="fld"><label class="lb" for="r-sit">¿Qué pasó?</label><input id="r-sit" placeholder="En pocas palabras"></div>
+        <div class="fld"><label class="lb" for="r-th">¿Qué pensé?</label><input id="r-th" placeholder="Ej.: «nunca me escuchan»"></div>
+        <div class="fld"><label class="lb" for="r-i1">¿Cuánto lo sentí? Intensidad: <b id="r-i1v">7</b>/10</label><input type="range" id="r-i1" min="0" max="10" value="7"></div>
+        <div class="fld"><label class="lb" for="r-tool">¿Qué herramienta usé?</label><select id="r-tool"></select></div>
+        <div class="fld"><label class="lb" for="r-i2">Después de usarla, intensidad: <b id="r-i2v">4</b>/10</label><input type="range" id="r-i2" min="0" max="10" value="4"></div>
+        <button class="btn p" type="submit">Guardar</button>
+        <p class="note" id="r-msg" role="status"></p>
+      </form>
+      <div class="panel sum">
+        <h3>Mi semana</h3>
+        <div id="r-sum"></div>
+        <ul class="log" id="r-log"></ul>
+        <div class="row-btns"><button class="btn" type="button" id="r-copy">Copiar</button><a class="btn wa" id="r-wa" href="https://wa.me/5493416601847" rel="noopener" target="_blank">Enviar por WhatsApp</a></div>
+        <p class="note">Se guarda sólo en este dispositivo.</p>
+      </div>
+    </div>
+    <div class="appcta panel">
+      <div><b>¿Quieres un registro más completo?</b><span>La app de Entre Nosotros tiene registro diario y semanal, con resumen para llevar a la sesión, y se instala en el celular.</span></div>
+      <div class="row-btns"><a class="btn p" href="https://entrenos-gwfs.vercel.app" rel="noopener" target="_blank">Abrir la app</a><a class="btn" href="#app">Cómo instalarla</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="cuaderno" aria-labelledby="cu-t">
+  <div class="w">
+    <p class="kick2">Expresión personal</p>
+    <h2 class="sec-h lh" id="cu-t"><span class="sl" aria-hidden="true">E</span><span>Mi cuaderno diario</span></h2>
+    <p class="sec-lead">Escribir lo que sientes ayuda a ordenarlo y a tomar distancia. No hay forma correcta de hacerlo: escribe sin corregir, unos minutos por día. Cada día te espera una pregunta distinta, pero puedes escribir sobre lo que quieras.</p>
+    <div class="nb panel">
+      <div class="nb-top">
+        <button class="btn sq" type="button" id="n-prev" aria-label="Día anterior">←</button>
+        <div><b id="n-date"></b><span id="n-saved" class="note"></span></div>
+        <button class="btn sq" type="button" id="n-next" aria-label="Día siguiente">→</button>
+      </div>
+      <div class="nb-q"><p id="n-q"></p><button class="lnk" type="button" id="n-other">Otra pregunta</button></div>
+      <div class="fld"><span class="lb">Hoy me siento…</span><div class="pills" id="n-mood" role="group" aria-label="Cómo me siento hoy"></div></div>
+      <label class="lb" for="n-txt">Lo que quiero escribir</label>
+      <textarea id="n-txt" rows="8" placeholder="Escribe aquí, sin corregir…"></textarea>
+      <span class="lb" style="margin-top:12px">Hoy agradezco…</span>
+      <div class="grat"><input id="n-g1" aria-label="Agradezco 1" placeholder="1."><input id="n-g2" aria-label="Agradezco 2" placeholder="2."><input id="n-g3" aria-label="Agradezco 3" placeholder="3."></div>
+      <div class="row-btns"><button class="btn" type="button" id="n-copy">Copiar este día</button><span class="note">Se guarda solo, en este dispositivo. Es tuyo: compártelo sólo si quieres.</span></div>
+      <p class="note" id="n-count"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="entender" aria-labelledby="en-t">
+  <div class="w">
+    <p class="kick2">Para entender más</p>
+    <h2 class="sec-h lh" id="en-t"><span class="sl" aria-hidden="true">F</span><span>Ideas que ayudan a regular</span></h2>
+    <p class="sec-lead">Cinco ideas para conocerte mejor. Toca cada una para desplegarla.</p>
+    <div class="acc">
+
+      <details class="topic" style="--c:#9C7A3C">
+        <summary><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 38 13 10h2l7 28M9 28h10"/><path d="M27 10v28M27 10h6a6 6 0 0 1 0 12h-6M27 22h7a8 8 0 0 1 0 16h-7"/></svg></span><span><b>El modelo ABC</b><small>No es lo que pasa, sino cómo lo interpreto</small></span></summary>
+        <div class="t-body">
+          <p>Según Albert Ellis y Aaron Beck, lo que sentimos no depende sólo de lo que pasa, sino de lo que pensamos sobre eso. La misma situación puede generar emociones muy distintas en dos personas según cómo la interpreten.</p>
+          <div class="abc tint">
+            <div><em>A</em><b>Acontecimiento</b><span>Lo que pasa: «Mi pareja no contesta mis mensajes en toda la tarde.»</span></div>
+            <div><em>B</em><b>Creencia o pensamiento</b><span>Lo que me digo: «No le importo. Seguro está con otra persona.»</span></div>
+            <div><em>C</em><b>Consecuencia</b><span>Lo que siento y hago: tristeza y enojo 8/10, le escribo reproches.</span></div>
+            <div><em>D</em><b>Debatir</b><span>«¿Qué pruebas tengo? ¿Qué otra explicación hay? Hoy tenía una reunión larga.»</span></div>
+            <div><em>E</em><b>Efecto nuevo</b><span>Preocupación 3/10. Espero y, a la noche, le pregunto cómo le fue.</span></div>
+          </div>
+          <p>Casi nunca podemos cambiar la A, pero sí podemos revisar la B. No se trata de pensar «en positivo», sino de pensar de forma más completa y realista.</p>
+          <h4>Pruébalo con una situación tuya</h4>
+          <div class="abc-try">
+            <label>A · ¿Qué pasó?<input id="a-a" placeholder="Describe sólo los hechos"></label>
+            <label>B · ¿Qué pensé?<input id="a-b" placeholder="Lo que me dije en ese momento"></label>
+            <label>C · ¿Qué sentí e hice?<input id="a-c" placeholder="Emoción, intensidad 0-10, conducta"></label>
+            <label>D · ¿Hay otra forma de verlo?<input id="a-d" placeholder="Pruebas, otras explicaciones"></label>
+            <label>E · ¿Cómo me siento ahora?<input id="a-e" placeholder="Emoción e intensidad"></label>
+          </div>
+          <div class="row-btns"><button class="btn" type="button" id="a-copy">Copiar mi ABC</button><button class="btn" type="button" id="a-nb">Pasarlo a mi cuaderno</button></div>
+          <p class="note">Para trabajarlo en profundidad, está la guía <a href="https://entre-nosotros-web.vercel.app/guia/registro-de-pensamientos/" rel="noopener" target="_blank">Registro de pensamientos</a> en Entre Nosotros.</p>
+        </div>
+      </details>
+
+      <details class="topic" style="--c:#B35A33">
+        <summary><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24c4-8 8-8 12 0s8 8 12 0 8-8 12 0"/><circle cx="24" cy="24" r="19"/></svg></span><span><b>Las distorsiones cognitivas</b><small>Los «atajos» de la mente que agrandan el malestar</small></span></summary>
+        <div class="t-body">
+          <p>Son formas habituales y automáticas de interpretar lo que pasa que distorsionan la realidad, casi siempre hacia lo negativo. Todos/as las usamos. David Burns describió diez muy frecuentes: reconocerlas es el primer paso para no creerles todo.</p>
+          <div class="dist tint" id="dist"></div>
+          <p class="note">Cuando detectes una, ponle nombre («esto es un “debería”») y prueba la pregunta. Ver también las fichas <b>Mirar desde otro lugar</b> y <b>Verificar los hechos</b>.</p>
+        </div>
+      </details>
+
+      <details class="topic" style="--c:#2E6A78">
+        <summary><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24h14M20 24c6 0 8-12 16-12h6M20 24h22M20 24c6 0 8 12 16 12h6"/></svg></span><span><b>Flexibilidad cognitiva</b><small>Poder mirar desde más de un lugar</small></span></summary>
+        <div class="t-body">
+          <svg class="t-ill" viewBox="0 0 560 150" style="overflow:visible" role="img" aria-label="Un camino que se abre en tres opciones"><path d="M30 75h160" stroke="#2E6A78" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M190 75C260 75 270 25 340 25h180M190 75h330M190 75C260 75 270 125 340 125h180" stroke="#2E6A78" stroke-width="6" stroke-linecap="round" fill="none" opacity=".55"/><circle cx="190" cy="75" r="14" fill="#E3B866"/><text x="30" y="55" font-size="20" font-weight="600" fill="currentColor">Lo que pasó</text><text x="352" y="17" font-size="19" fill="currentColor">Otra explicación</text><text x="352" y="67" font-size="19" fill="currentColor">Otra mirada</text><text x="352" y="117" font-size="19" fill="currentColor">Otra respuesta</text></svg>
+          <p>Es la capacidad de cambiar de perspectiva, adaptarte cuando las cosas no salen como esperabas y encontrar más de una salida. Lo contrario es la rigidez: «es así y punto», «tiene que ser de esta manera», «sólo hay una forma».</p>
+          <p>Las investigaciones sobre regulación emocional muestran que lo que más se asocia al bienestar no es una estrategia en particular, sino la flexibilidad: tener varias herramientas y elegir según la situación.</p>
+          <div class="cmp"><div><b>Rígido</b><span>«Si cambian los planes, se arruina el día.»</span><span>«O lo hago perfecto o no lo hago.»</span></div><div><b>Flexible</b><span>«No era lo que esperaba. ¿Qué puedo hacer con esto?»</span><span>«Hecho es mejor que perfecto.»</span></div></div>
+          <h4>Para entrenarla</h4>
+          <ul class="dots"><li>Ante algo que te molestó, busca tres explicaciones posibles.</li><li>Cambia el «sí, pero…» por «sí, y también…».</li><li>Haz algo de otra forma: otro camino, otra receta, otro horario.</li><li>Pregúntate: ¿cómo lo vería otra persona que quiero?</li></ul>
+        </div>
+      </details>
+
+      <details class="topic" style="--c:#A2683A">
+        <summary><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="15" width="32" height="18" rx="4"/><path d="M41 21v6M11 20v8M17 20v8"/></svg></span><span><b>La batería social</b><small>Cuánta energía te dan y te piden los demás</small></span></summary>
+        <div class="t-body">
+          <svg class="t-ill" viewBox="0 0 560 140" role="img" aria-label="Tres baterías: llena, a mitad y baja">
+            <g><rect x="30" y="30" width="130" height="64" rx="12" fill="none" stroke="currentColor" stroke-width="4"/><rect x="160" y="50" width="10" height="24" rx="3" fill="currentColor"/><rect x="40" y="40" width="110" height="44" rx="6" fill="#6FA56B"/><text x="95" y="124" text-anchor="middle" font-size="18" fill="currentColor">Con energía</text></g>
+            <g><rect x="215" y="30" width="130" height="64" rx="12" fill="none" stroke="currentColor" stroke-width="4"/><rect x="345" y="50" width="10" height="24" rx="3" fill="currentColor"/><rect x="225" y="40" width="56" height="44" rx="6" fill="#E3B866"/><text x="280" y="124" text-anchor="middle" font-size="18" fill="currentColor">Me voy gastando</text></g>
+            <g><rect x="400" y="30" width="130" height="64" rx="12" fill="none" stroke="currentColor" stroke-width="4"/><rect x="530" y="50" width="10" height="24" rx="3" fill="currentColor"/><rect x="410" y="40" width="20" height="44" rx="6" fill="#D2553A"/><text x="465" y="124" text-anchor="middle" font-size="18" fill="currentColor">Necesito recargar</text></g>
+          </svg>
+          <p>Es una forma de imaginar la energía que tienes para estar con otros/as. A algunas personas los encuentros las recargan; a otras, aunque los disfruten, las gastan y necesitan tiempo a solas para recuperarse. Ninguna forma es mejor: es parte de cómo eres.</p>
+          <p>Con la batería baja todo cuesta más: hay más irritabilidad, cansancio, ganas de aislarte, menos paciencia y las emociones se sienten más fuertes.</p>
+          <div class="bat">
+            <span class="lb">¿Cómo está tu batería social hoy?</span>
+            <input type="range" id="b-lvl" min="0" max="100" step="10" value="60" aria-label="Nivel de batería social">
+            <div class="bat-vis"><div id="b-fill"></div></div>
+            <p id="b-txt" class="bat-txt"></p>
+          </div>
+          <h4>Para cuidarla</h4>
+          <ul class="dots"><li>Conoce qué te recarga (silencio, naturaleza, música, un encuentro uno a uno) y qué te descarga.</li><li>Después de días muy sociales, reserva un rato para ti.</li><li>Avisa sin culpa: «hoy estoy con poca energía, ¿lo dejamos para otro día?».</li><li>Ojo: si te alejas de todos por miedo o tristeza, no es batería baja, es algo para hablar en terapia.</li></ul>
+        </div>
+      </details>
+
+      <details class="topic" style="--c:#6B7F4E">
+        <summary><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="12" cy="18" r="5"/><circle cx="24" cy="14" r="7"/><circle cx="37" cy="19" r="4"/><path d="M4 38c1-6 5-9 8-9s7 3 8 9M14 38c2-9 6-13 10-13s8 4 10 13M30 38c1-5 4-8 7-8s6 3 7 8"/></svg></span><span><b>Cada persona lo vive distinto</b><small>Diferencias individuales en cómo sentimos</small></span></summary>
+        <div class="t-body">
+          <p>No hay una sola forma «correcta» de sentir. Ante la misma situación, dos personas pueden reaccionar con intensidades, tiempos y formas muy distintas. Compararte con otros/as suele sumar exigencia y culpa. Influyen, entre otras cosas:</p>
+          <div class="difs tint">
+            <div><b>Temperamento</b><span>Con qué intensidad y rapidez reaccionamos desde chicos/as.</span></div>
+            <div><b>Sensibilidad</b><span>Algunas personas registran más los estímulos, los detalles y las emociones propias y ajenas.</span></div>
+            <div><b>Historia y vínculos</b><span>Cómo nos calmaron y acompañaron de chicos/as, y lo que vivimos después.</span></div>
+            <div><b>Familia y cultura</b><span>Qué emociones estaban permitidas, cuáles se escondían y cómo se expresaban.</span></div>
+            <div><b>El cuerpo</b><span>Sueño, alimentación, dolor, hormonas, enfermedades y medicación cambian cómo sentimos.</span></div>
+            <div><b>El momento de la vida</b><span>Un duelo, una mudanza o una etapa de mucho estrés nos dejan más vulnerables.</span></div>
+            <div><b>Forma de procesar</b><span>Introversión o extraversión, ritmos propios, neurodivergencias.</span></div>
+            <div><b>Valores y sentido</b><span>Lo que nos importa da forma a lo que nos duele y a lo que nos sostiene.</span></div>
+          </div>
+          <div class="helm">
+            <svg viewBox="0 0 120 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-linecap="round"><circle cx="60" cy="60" r="32" stroke-width="7"/><circle cx="60" cy="60" r="9" stroke-width="5"/><g stroke-width="4"><path d="M60 28v-0M60 51V28M60 69v23M51 60H28M69 60h23M54 54 37 37M66 66l17 17M66 54l17-17M54 66 37 83"/></g><g stroke-width="8"><path d="M60 26V10M60 94v16M26 60H10M94 60h16M36 36 25 25M84 84l11 11M84 36l11-11M36 84 25 95"/></g></g></svg>
+            <div><h4>Tu propia caja de herramientas</h4>
+            <p>Cada uno/a va armando, con el tiempo, su propia caja: las herramientas que le sirven, en los momentos en que le sirven. Algunas se suman, otras se dejan, otras se ajustan. No se trata de usarlas todas, sino de conocer las tuyas.</p>
+            <p>Tener tus herramientas a mano es tener <b>el timón del barco en tus manos</b>: no decides cómo viene el mar, pero sí hacia dónde llevas el barco.</p>
+            <button class="btn" type="button" id="go-mias">Ver mis herramientas</button></div>
+          </div>
+          <p>Por eso esta caja tiene muchas herramientas: no todas le sirven a todos/as. Conocer tu forma de sentir te permite tratarte con más comprensión y elegir lo que te ayuda a ti. Abre las fichas y toca «Es de las mías» en las que te sirvan.</p>
+        </div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<section class="band" id="estres" aria-labelledby="es-t">
+  <div class="w">
+    <p class="kick2">Gestión del estrés</p>
+    <h2 class="sec-h lh" id="es-t"><span class="sl" aria-hidden="true">G</span><span>El C.A.P.O.: recuperar el timón del barco</span></h2>
+    <p class="sec-lead">El estrés aparece cuando sentimos que las demandas superan los recursos con los que contamos. Un poco de estrés ayuda a concentrarnos; cuando se sostiene en el tiempo, desgasta el cuerpo, el ánimo, el sueño y los vínculos, y hace que las emociones se sientan más intensas. La clave no es eliminarlo, sino reconocerlo a tiempo y equilibrar la balanza.</p>
+<div class="capo-hero">
+      <svg class="capo-q" viewBox="0 0 410 410" role="img" aria-label="El C.A.P.O. en cuatro cuadrantes: Cantidad, Actitud, Palabra y Oxígeno, con un timón en el centro"><g><rect x="20" y="20" width="180" height="180" rx="26" fill="#B35A33"/><text x="110" y="124" text-anchor="middle" font-family="Gloock,serif" font-size="92" fill="#fff">C</text><text x="110" y="168" text-anchor="middle" font-size="19" font-weight="700" fill="#fff" opacity=".92">Cantidad</text></g><g><rect x="210" y="20" width="180" height="180" rx="26" fill="#9C7A3C"/><text x="300" y="124" text-anchor="middle" font-family="Gloock,serif" font-size="92" fill="#fff">A</text><text x="300" y="168" text-anchor="middle" font-size="19" font-weight="700" fill="#fff" opacity=".92">Actitud</text></g><g><rect x="20" y="210" width="180" height="180" rx="26" fill="#2E6A78"/><text x="110" y="314" text-anchor="middle" font-family="Gloock,serif" font-size="92" fill="#fff">P</text><text x="110" y="358" text-anchor="middle" font-size="19" font-weight="700" fill="#fff" opacity=".92">Palabra</text></g><g><rect x="210" y="210" width="180" height="180" rx="26" fill="#6B7F4E"/><text x="300" y="314" text-anchor="middle" font-family="Gloock,serif" font-size="92" fill="#fff">O</text><text x="300" y="358" text-anchor="middle" font-size="19" font-weight="700" fill="#fff" opacity=".92">Oxígeno</text></g>
+        <circle cx="205" cy="205" r="46" fill="var(--bg)"/>
+        <g transform="translate(205 205)" fill="none" stroke="#1F4955" stroke-linecap="round"><circle r="22" stroke-width="5"/><circle r="6" stroke-width="4"/><path d="M0-6v-16M0 6v16M-6 0h-16M6 0h16" stroke-width="3"/><path d="M0-22v-12M0 22v12M-22 0h-12M22 0h12M-16-16l-8-8M16 16l8 8M16-16l8-8M-16 16l-8 8" stroke-width="6"/></g>
+      </svg>
+      <div><p class="capo-big">Cuatro áreas para recuperar el timón</p><p>Cuando el estrés aprieta, puedes revisar estas cuatro áreas de tu vida y hacer un cambio pequeño en alguna de ellas: <b style="color:#B35A33">Cantidad</b> de tareas y roles, <b style="color:#9C7A3C">Actitud</b> ante la realidad, <b style="color:#2E6A78">Palabra</b> para expresar lo que vives y <b style="color:#6B7F4E">Oxígeno</b> para recargarte.</p></div>
+    </div>
+    <div class="capo-top">
+      <svg class="scale" viewBox="0 0 520 230" role="img" aria-label="Una balanza inclinada: de un lado las demandas pesan más que los recursos del otro">
+        <path d="M260 40v150M200 206h120" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+        <g transform="rotate(-10 260 46)"><path d="M90 46h340" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+          <path d="M90 46 50 120M90 46l40 74M430 46l-40 74M430 46l40 74" stroke="currentColor" stroke-width="2" opacity=".6"/>
+          <path d="M40 120h100a50 22 0 0 1-100 0z" fill="#B35A33"/><path d="M380 120h100a50 22 0 0 1-100 0z" fill="#6B7F4E"/>
+        </g>
+        <circle cx="260" cy="46" r="10" fill="#E3B866"/>
+        <text x="94" y="198" text-anchor="middle" font-size="17" font-weight="700" fill="#B35A33">Demandas</text>
+        <text x="94" y="218" text-anchor="middle" font-size="14" fill="currentColor" opacity=".75">trabajo, tareas, exigencias</text>
+        <text x="420" y="140" text-anchor="middle" font-size="17" font-weight="700" fill="#6B7F4E">Recursos</text>
+        <text x="420" y="160" text-anchor="middle" font-size="14" fill="currentColor" opacity=".75">descanso, apoyo, ocio</text>
+      </svg>
+      <div class="panel signs"><h3>Señales de que la balanza se inclinó</h3>
+        <div class="sg tint"><div><b>En el cuerpo</b><span>Tensión en cuello y espalda, dolores de cabeza, cansancio constante, problemas de sueño.</span></div>
+        <div><b>En las emociones</b><span>Irritabilidad, ansiedad, sentirte desbordado/a, desgano.</span></div>
+        <div><b>En los pensamientos</b><span>Dificultad para concentrarte, preocupación constante, «no llego con todo».</span></div>
+        <div><b>En la conducta</b><span>Comer de más o de menos, aislarte, no poder desconectarte, postergar.</span></div></div>
+      </div>
+    </div>
+    <h3 class="i-sub">Cuatro áreas para revisar</h3>
+    <p class="i-lead">Buscando volver a sentir el «timón del barco en tus manos», puedes revisar cada área y ver dónde hacer cambios, aunque sean pequeños.</p>
+    <div class="capo" id="capo"></div>
+    <h3 class="i-sub">Mi C.A.P.O. de esta semana</h3>
+    <p class="i-lead">Para cada área, marca cómo estás hoy (1 muy mal, 5 muy bien) y anota un cambio pequeño y posible para esta semana.</p>
+    <div class="panel mycapo"><div id="mycapo"></div>
+      <div class="row-btns"><button class="btn" type="button" id="capo-copy">Copiar mi C.A.P.O.</button><span class="note">Se guarda solo, en este dispositivo.</span></div></div>
+    <h3 class="i-sub">Para la Cantidad: ordenar prioridades</h3>
+    <div class="matrix">
+      <span></span><b class="mh">Urgente</b><b class="mh">No urgente</b>
+      <b class="mv">Importante</b><div class="q q1"><b>Hazlo ahora</b><span>Urgente e importante</span></div><div class="q q2"><b>Planifícalo</b><span>Importante, no urgente</span></div>
+      <b class="mv">No importante</b><div class="q q3"><b>Delégalo o pide ayuda</b><span>Urgente, no importante</span></div><div class="q q4"><b>Déjalo o postérgalo</b><span>Ni urgente ni importante</span></div>
+    </div>
+    <p class="note">Si el estrés se sostiene por meses, afecta tu salud o sientes un agotamiento que no se va con el descanso, consulta también con tu médico/a y háblalo en sesión. Hay una guía completa de <a href="https://entre-nosotros-web.vercel.app/guia/gestion-del-estres/" rel="noopener" target="_blank">Gestión del estrés</a> en Entre Nosotros.</p>
+  </div>
+</section>
+
+<section class="band alt" id="cambio" aria-labelledby="ca-t">
+  <div class="w">
+    <p class="kick2">Etapas del cambio</p>
+    <h2 class="sec-h lh" id="ca-t"><span class="sl" aria-hidden="true">H</span><span>El camino del cambio, escalón por escalón</span></h2>
+    <p class="sec-lead">Aprender a regular las emociones es un cambio, y los cambios no ocurren de golpe. James Prochaska y Carlo DiClemente describieron que pasamos por etapas, y que cada una necesita algo distinto. Saber en qué escalón estás ayuda a elegir el próximo paso. Toca un escalón.</p>
+    <div class="stairs-wrap">
+      <svg class="stairs" viewBox="0 0 640 380" role="img" aria-label="Una escalera de cinco escalones: precontemplación, contemplación, preparación, acción y mantenimiento. Una flecha punteada indica que a veces hay recaídas y se baja algún escalón.">
+        <defs><marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B35A33"/></marker></defs>
+        <g id="steps"></g>
+        <path d="M540 50 C480 0 330 10 300 150" fill="none" stroke="#B35A33" stroke-width="2.5" stroke-dasharray="6 6" marker-end="url(#ah2)"/>
+        <text x="200" y="40" text-anchor="middle" font-size="16" font-weight="700" fill="#B35A33">Recaída</text>
+        <text x="200" y="60" text-anchor="middle" font-size="13" fill="currentColor" opacity=".75">parte del camino,</text>
+        <text x="200" y="76" text-anchor="middle" font-size="13" fill="currentColor" opacity=".75">no un fracaso</text>
+        <g id="walker" transform="translate(0 0)"><circle cx="0" cy="-46" r="9" fill="#1F4955"/><path d="M0-36v22M0-30l-9 10M0-30l10 8M0-14l-8 14M0-14l7 14" stroke="#1F4955" stroke-width="4" stroke-linecap="round" fill="none"/></g>
+      </svg>
+      <div class="st-leg" id="st-leg"></div>
+      <div class="panel stage" id="stage" aria-live="polite"></div>
+    </div>
+    <div class="lines">
+      <svg viewBox="0 0 560 150" role="img" aria-label="Dos gráficos: el cambio lineal que imaginamos y el cambio real, con avances y retrocesos">
+        <text x="20" y="22" font-size="15" font-weight="700" fill="currentColor">Lo que imaginamos</text>
+        <path d="M20 130 L250 40" stroke="#56686B" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M243 36l9 3-6 7" stroke="#56686B" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="300" y="22" font-size="15" font-weight="700" fill="#B35A33">Lo que suele pasar</text>
+        <path d="M300 140 C325 120 350 92 372 95 C398 99 388 144 358 138 C332 132 348 102 398 90 C420 85 436 62 448 66 C466 72 456 112 428 106 C404 100 418 74 462 62 C484 56 498 34 510 38 C526 44 516 80 494 74 C474 69 494 44 545 34" stroke="#B35A33" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M533 32l9 3-6 7" stroke="#B35A33" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <p>Los cambios rara vez van en línea recta: avanzamos, retrocedemos un poco y volvemos a avanzar. Lo que sostiene el proceso es la constancia: pequeñas acciones repetidas en el tiempo. Un retroceso no borra lo avanzado.</p>
+    </div>
+    <p class="note">Para trabajarlo con un cambio concreto, está la guía <a href="https://entre-nosotros-web.vercel.app/guia/camino-del-cambio/" rel="noopener" target="_blank">El camino del cambio</a> en Entre Nosotros.</p>
+  </div>
+</section>
+
+<section class="band" id="consultar" aria-labelledby="co-t">
+  <div class="w">
+    <p class="kick2">Pedir ayuda también es regular</p>
+    <h2 class="sec-h lh" id="co-t"><span class="sl" aria-hidden="true">I</span><span>¿Cuándo consultar a un/a profesional?</span></h2>
+    <p class="sec-lead">Estas herramientas ayudan, pero no reemplazan un proceso terapéutico. Consultar no es un signo de debilidad: es una forma de cuidarte.</p>
+    <div class="co-grid">
+      <div class="panel">
+        <h3>Indicadores para iniciar psicoterapia</h3>
+        <ul class="dots">
+          <li>El malestar dura más de dos semanas o vuelve una y otra vez.</li>
+          <li>Las emociones son mucho más intensas que lo que pasó.</li>
+          <li>Te cuesta trabajar, estudiar, dormir o sostener tus vínculos.</li>
+          <li>Actúas de formas que después lamentas (gritos, impulsos, conflictos).</li>
+          <li>Evitas cada vez más lugares, personas o actividades.</li>
+          <li>Usas alcohol, comida, pantallas, compras o apuestas para no sentir.</li>
+          <li>Atraviesas un duelo, una separación, una enfermedad o un cambio difícil.</li>
+          <li>Las herramientas de esta caja no alcanzan, o no logras usarlas.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Otros abordajes que pueden sumar</h3>
+        <div class="ab tint"><div><b>Consulta médica</b><span>Ante síntomas físicos nuevos o persistentes, para descartar causas orgánicas (por ejemplo, de la tiroides o del sueño).</span></div><div><b>Psiquiatría</b><span>Cuando la intensidad es muy alta, hay insomnio persistente, ánimo muy bajo o crisis frecuentes. La medicación, cuando hace falta, suele funcionar mejor junto con la psicoterapia.</span>
+<ul class="myth">
+<li><i>«Tomar medicación es de débiles.»</i> Es una herramienta más de cuidado, como cualquier tratamiento médico.</li>
+<li><i>«Me va a cambiar la personalidad.»</i> Bien indicada y controlada, ayuda a que vuelvas a sentirte tú, no a ser otra persona.</li>
+<li><i>«Es para toda la vida.»</i> Muchos tratamientos son por un tiempo y se retiran de a poco, siempre con indicación médica.</li>
+<li><i>«Si me siento mejor, la dejo.»</i> Suspenderla por cuenta propia puede traer malestar o recaídas: cualquier cambio se habla con el/la psiquiatra.</li>
+<li><i>«Me la recomendó un conocido.»</i> No conviene automedicarse: algunos fármacos pueden generar dependencia si no se usan con control.</li>
+</ul></div><div><b>Terapia de pareja o de familia</b><span>Cuando lo que más duele aparece en los vínculos y se repite en la convivencia.</span></div><div><b>Grupos terapéuticos</b><span>Por ejemplo, grupos de entrenamiento en habilidades DBT o grupos de duelo.</span></div><div><b>Acompañamiento espiritual</b><span>Si la fe o la búsqueda de sentido son importantes para ti, puede complementar el proceso.</span></div><div><b>Hábitos de cuidado</b><span>Actividad física, nutrición, sueño y descanso sostienen cualquier tratamiento.</span></div></div>
+      </div>
+    </div>
+    <div class="urg">
+      <h3>Si estás en crisis o piensas en hacerte daño</h3>
+      <p>No esperes a la próxima sesión. Habla ahora con alguien de confianza y comunícate con:</p>
+      <ul class="tels">
+        <li><b>0800-999-0091</b><span>Línea Nacional de Salud Mental · gratuita, las 24 h, todo el país</span></li>
+        <li><b>135</b><span>Prevención del suicidio · gratuita desde CABA y GBA · desde todo el país (011) 5275-1135</span></li>
+        <li><b>107 / 911</b><span>Emergencias médicas · o acércate a la guardia más cercana</span></li>
+      </ul>
+    </div>
+    <div class="cta panel">
+      <div><h3>¿Quieres consultar?</h3><p>Psicoterapia individual, de pareja y de familia, presencial en Rosario o virtual por Meet.</p></div>
+      <div class="row-btns"><a class="btn p" href="https://wa.me/5493416601847?text=Hola%20Eric%2C%20quisiera%20consultar%20por%20un%20turno." rel="noopener" target="_blank">WhatsApp 341 660-1847</a><span class="note">ericterlecki@gmail.com</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="lecturas" aria-labelledby="le-t">
+  <div class="w">
+    <p class="kick2">Lecturas</p>
+    <h2 class="sec-h lh" id="le-t"><span class="sl" aria-hidden="true">J</span><span>Libros para profundizar</span></h2>
+    <p class="sec-lead">Una selección para seguir aprendiendo sobre las emociones y cómo acompañarlas. Las lecturas acompañan, pero no reemplazan, un proceso terapéutico.</p>
+    <div class="books" id="books"></div>
+  </div>
+</section>
+
+<div class="music">
+  <div class="mus-pop" id="m-pop" hidden>
+    <button type="button" class="mus-x" id="m-x" aria-label="Cerrar">×</button>
+    <p><b>Música para acompañarte</b><br>Chelo y cuerdas suaves, para leer con calma.</p>
+    <label class="lb" for="m-vol">Volumen</label><span class="note" style="display:block;margin:-4px 0 6px">En iPhone, usa los botones de volumen del teléfono.</span><input type="range" id="m-vol" min="0" max="100" value="55">
+    <p class="note">¿Prefieres a Yiruma? <a href="https://open.spotify.com/artist/0fauHpmSHwodVYIjTqOGHz" rel="noopener" target="_blank">Escúchalo en Spotify</a>.</p>
+  </div>
+  <button class="mus-btn" type="button" id="m-btn" aria-pressed="false" aria-label="Encender música instrumental"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span id="m-lbl">Música</span></button>
+</div>
+
+<section class="appband" id="app" aria-labelledby="app-t">
+  <div class="w appin">
+    <div class="phone" aria-hidden="true"><div class="ph-scr">
+      <div class="ph-top"><svg viewBox="-200 -200 400 400"><g transform="scale(1.12)"><path fill="#F2EBDB" d="M-12-135.94A136 136 0 1 0-12 135.94L-12 122.2A128.3 128.3 0 0 1-12-122.2Z"/><path fill="#D9906F" d="M12-135.94A136 136 0 1 1 12 135.94L12 122.2A128.3 128.3 0 0 0 12-122.2Z"/><circle r="26" fill="#E3B866"/></g></svg>Mi registro</div>
+      <p class="ph-l">Hoy · ¿Cómo me siento?</p>
+      <div class="ph-dots"><i style="background:#E3B866"></i><i style="background:#6B7F4E"></i><i style="background:#2E6A78"></i><i style="background:#B35A33"></i><i style="background:#9C7A3C"></i></div>
+      <div class="ph-card"><small>Situación</small>Charla difícil en el trabajo</div>
+      <div class="ph-card"><small>Qué me ayudó</small>Caminar y respirar antes de responder</div>
+      <div class="ph-card"><small>Intensidad</small>Antes 7/10 · Después 4/10</div>
+      <div class="ph-card"><small>Herramienta</small>Respiración 4-6</div>
+      <div class="ph-bar"><span style="width:62%"></span></div><p class="ph-l">Resumen semanal</p>
+    </div></div>
+    <div>
+      <p class="kick">Para llevar en el celular</p>
+      <h2 class="lh" id="app-t"><span class="sl" aria-hidden="true">K</span><span>La app de registro de Entre Nosotros</span></h2>
+      <p>Una app sencilla para anotar, durante la semana, cómo te sentiste, qué pasó y qué te ayudó, y llevar un resumen a la sesión. Se instala en el celular como cualquier aplicación, sin pasar por ninguna tienda.</p>
+      <a class="btn p big" href="https://entrenos-gwfs.vercel.app" rel="noopener" target="_blank">Abrir y descargar la app</a>
+      <p class="applink">Si el botón no se abre, copia esta dirección y pégala en el navegador de tu celular: <b>entrenos-gwfs.vercel.app</b> <button class="btn sm" type="button" id="app-copy">Copiar dirección</button></p>
+      <div class="inst">
+        <div><b>En Android</b><span>Abre la app en Chrome, toca el menú ⋮ y elige «Instalar app» o «Agregar a la pantalla principal».</span></div>
+        <div><b>En iPhone</b><span>Ábrela en Safari, toca el botón Compartir y elige «Agregar a inicio».</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="w">
+  <span>Entre Nosotros · Lic. Eric Terlecki · Psicólogo · Mat. N.º 4331</span>
+  <span>WhatsApp 341 660-1847 · ericterlecki@gmail.com · @entrenosotros.psicoterapia</span>
+  <span>Contenido informativo: no reemplaza una consulta profesional.</span>
+</div></footer>
+
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="dh" id="dh">
+    <button class="x" type="button" id="close" aria-label="Cerrar">×</button>
+    <p class="cat" id="dc"></p>
+    <h2 id="dt"></h2>
+    <p class="tag" id="dg"></p>
+    <div id="dill"></div>
+  </div>
+  <div class="db" id="db"></div>
+  <div class="df">
+    <button class="btn" type="button" id="fav">Es de las mías</button>
+    <div class="nav"><button class="btn" type="button" id="prev" aria-label="Herramienta anterior">←</button><button class="btn p" type="button" id="next">Siguiente →</button></div>
+  </div>
+</dialog>
+
+<script>
+{
+const CATS={
+  frenar:{n:"Frenar",c:"#B35A33"},
+  respirar:{n:"Respirar",c:"#2E6A78"},
+  presente:{n:"Volver al presente",c:"#6B7F4E"},
+  pensar:{n:"Pensar distinto",c:"#9C7A3C"},
+  cuerpo:{n:"Bajar la activación",c:"#A2683A"},
+  cuidar:{n:"Aceptar y cuidarme",c:"#1F4955"}
+};
+const I={
+pausa:'<circle cx="24" cy="24" r="17"/><path d="M19 17v14M29 17v14"/>',
+stop:'<path d="M17 6h14l11 11v14L31 42H17L6 31V17z"/><path d="M18 24h12"/>',
+nombre:'<path d="M8 10h18l14 14-14 14H8z"/><circle cx="16" cy="18" r="2.5"/>',
+aire:'<path d="M6 18h22a5 5 0 1 0-5-5M6 26h30a5 5 0 1 1-5 5M6 34h14"/>',
+panza:'<path d="M14 8c-3 6-3 12 0 18M34 8c3 6 3 12 0 18"/><ellipse cx="24" cy="33" rx="12" ry="9"/><path d="M24 29v8M20 33h8"/>',
+cuadro:'<rect x="9" y="9" width="30" height="30" rx="3"/><path d="M9 4h12M17 1l4 3-4 3"/>',
+luna:'<path d="M32 8a16 16 0 1 0 8 26A13 13 0 0 1 32 8z"/><path d="M36 14l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/>',
+suspiro:'<path d="M10 34V18M10 18l-4 4M10 18l4 4M20 34V24M20 24l-4 4M20 24l4 4"/><path d="M28 14c6 0 10 6 10 12s-4 10-10 10"/><path d="M28 36l4-3M28 36l4 3"/>',
+cinco:'<path d="M4 24s7-11 20-11 20 11 20 11-7 11-20 11S4 24 4 24z"/><circle cx="24" cy="24" r="5"/>',
+lente:'<circle cx="14" cy="28" r="7"/><circle cx="34" cy="28" r="7"/><path d="M21 28h6M7 28 10 14h4M41 28l-3-14h-4"/>',
+lupa:'<circle cx="20" cy="20" r="12"/><path d="M29 29l12 12M15 20l4 4 6-8"/>',
+opuesta:'<path d="M6 16h30M30 10l6 6-6 6M42 32H12M18 26l-6 6 6 6"/>',
+gota:'<path d="M24 5c7 10 12 16 12 23a12 12 0 0 1-24 0c0-7 5-13 12-23z"/><path d="M19 30a5 5 0 0 0 5 5"/>',
+mano:'<path d="M16 26V11a3 3 0 0 1 6 0v12M22 22V8a3 3 0 0 1 6 0v14M28 22V11a3 3 0 0 1 6 0v15c0 9-5 15-12 15-5 0-8-3-11-8l-4-7a3 3 0 0 1 5-3l2 3"/>',
+flor:'<circle cx="24" cy="20" r="4"/><path d="M24 16c-3-9 3-9 0 0M28 20c9-3 9 3 0 0M24 24c3 9-3 9 0 0M20 20c-9 3-9-3 0 0"/><path d="M24 26v16M24 36c-4-4-8-4-10-3M24 33c4-4 8-4 10-3"/>',
+semaforo:'<rect x="15" y="4" width="18" height="40" rx="6"/><circle cx="24" cy="13" r="4"/><circle cx="24" cy="24" r="4"/><circle cx="24" cy="35" r="4"/>',
+contar:'<rect x="6" y="10" width="36" height="28" rx="6"/><path d="M14 20a3 3 0 0 1 6 0c0 3-6 6-6 9h6M27 20a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0z"/>',
+puerta:'<path d="M10 42V6h20v36M30 6l8 4v32l-8 0"/><circle cx="25" cy="25" r="1.5"/><path d="M4 42h40"/>',
+diana:'<circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="3"/><path d="M24 24 40 8M34 8h6v6"/>',
+manos:'<path d="M4 26c4 0 8 2 11 6l5 6M44 26c-4 0-8 2-11 6l-5 6M15 32c0-6 4-10 9-10s9 4 9 10"/><path d="M24 6v6M14 10l3 4M34 10l-3 4"/>',
+corazon:'<path d="M24 40S7 30 7 18a8 8 0 0 1 17-4 8 8 0 0 1 17 4c0 12-17 22-17 22z"/><path d="M17 22l5 5 9-9"/>',
+mate:'<path d="M12 18h22l-2 18a8 8 0 0 1-8 7h-2a8 8 0 0 1-8-7z"/><path d="M27 18 35 4"/><path d="M16 18c0-4 4-6 7-6s7 2 7 6"/>',
+globo:'<path d="M8 10h32v20H22l-9 8v-8H8z"/><path d="M15 18h18M15 23h11"/>',
+hoja:'<path d="M10 38C10 18 22 8 40 8c0 18-10 30-30 30z"/><path d="M10 38 28 20"/>',
+cartel:'<path d="M24 4v40M24 10h14l4 5-4 5H24M24 24H10l-4 5 4 5h14"/>',
+cama:'<path d="M4 36V12M4 28h40v8M44 28v-4a6 6 0 0 0-6-6H22v10"/><circle cx="13" cy="22" r="4"/>',
+pluma:'<path d="M10 8h22l6 6v26H10z"/><path d="M16 18h14M16 24h14M16 30h8"/><path d="M40 22 26 36l-4 1 1-4 14-14z"/>',
+vozamable:'<path d="M8 10h32v22H22l-9 8v-8H8z"/><path d="M24 27s-7-4-7-9a3.5 3.5 0 0 1 7-1 3.5 3.5 0 0 1 7 1c0 5-7 9-7 9z"/>',
+accion:'<path d="M6 36h10v-8h10v-8h10v-8h6"/><path d="M36 6l6 6-6 6"/>',
+arbol:'<path d="M24 44V26M24 32l-7-5M24 29l6-4"/><path d="M24 4c-8 0-13 6-13 12 0 4 2 7 5 9h16c3-2 5-5 5-9 0-6-5-12-13-12z"/><path d="M8 44h32"/>',
+mente:'<circle cx="18" cy="24" r="12"/><circle cx="30" cy="24" r="12"/>',
+brujula:'<circle cx="24" cy="24" r="17"/><path d="M30 18l-4 10-8 2 4-10z"/>',
+llave:'<circle cx="16" cy="24" r="8"/><path d="M24 24h18M36 24v6M41 24v5"/>',
+ducha:'<path d="M10 42V12a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/><path d="M18 18h16l-2-4H20z"/><path d="M21 24v3M26 24v5M31 24v3M23 33v3M29 33v3"/>',
+nota:'<path d="M18 36V10l20-4v26"/><circle cx="13" cy="36" r="5"/><circle cx="33" cy="32" r="5"/>',
+paleta:'<path d="M24 6C13 6 6 14 6 23c0 9 7 15 14 15 3 0 4-2 4-4s-2-3-2-5 2-3 4-3h6c6 0 10-4 10-9C42 11 34 6 24 6z"/><circle cx="15" cy="21" r="2.5"/><circle cx="22" cy="14" r="2.5"/><circle cx="31" cy="15" r="2.5"/>',
+ancla:'<circle cx="24" cy="9" r="4"/><path d="M24 13v29M16 20h16M8 28c0 8 7 14 16 14s16-6 16-14"/><path d="M8 28l-3 4M8 28l4 3M40 28l3 4M40 28l-4 3"/>',
+vela:'<path d="M18 22h12v20H18z"/><path d="M24 22v-4"/><path d="M24 6c-3 4-4 6-4 8a4 4 0 0 0 8 0c0-2-1-4-4-8z"/><path d="M12 42h24"/>',
+firma:'<path d="M6 34c6-14 10-20 13-18s-4 14 0 14 6-10 9-10-1 8 2 8 5-4 8-4"/><path d="M6 42h36"/>',
+manoab:'<path d="M14 26V12a3 3 0 0 1 6 0v10M20 22V9a3 3 0 0 1 6 0v13M26 22V11a3 3 0 0 1 6 0v12M32 24v-6a3 3 0 0 1 6 0v8c0 9-6 16-14 16-6 0-9-3-12-8l-5-8a3 3 0 0 1 5-3l2 3"/>',
+escaneo:'<circle cx="24" cy="9" r="5"/><path d="M24 14v14M14 20l10 3 10-3M24 28l-7 14M24 28l7 14"/><path d="M6 30h36" stroke-dasharray="3 4"/>'
+};
+const T=[
+{id:"pausa",cat:"frenar",ico:"pausa",n:"La pausa",s:"Frena, respira, elige",
+tag:"Para cuando sientes que la emoción sube rápido.",ill:{t:"letters",l:[["1","Frena"],["2","Respira"],["3","Elige"]]},
+why:"Entre lo que pasa y lo que hacemos hay un espacio muy corto. Cuando una emoción sube rápido, el impulso empuja a actuar ya: contestar, gritar, irte. La pausa estira ese espacio unos segundos para que la parte de ti que piensa alcance a la que siente.",
+steps:["Frena: no actúes todavía, no contestes, no mandes ese mensaje.","Respira: tres respiraciones lentas, con la exhalación más larga.","Elige: pregúntate «¿qué me conviene hacer ahora?» y recién ahí actúa."],
+ex:["Laura","Su hermano le escribe algo hiriente en el grupo familiar. Ya tiene el celular en la mano para responder. Lo apoya boca abajo, respira tres veces y decide contestarle al día siguiente, por privado."],
+tip:"Una pausa de 10 segundos ya cuenta. No se trata de no responder nunca, sino de responder tú y no el impulso."},
+{id:"stop",cat:"frenar",ico:"stop",n:"STOP",s:"Frenar antes de actuar",
+tag:"Una habilidad de la terapia DBT para no empeorar una situación difícil.",ill:{t:"letters",l:[["S","Para"],["T","Distancia"],["O","Observa"],["P","Procede"]]},
+why:"En medio de una emoción intensa, la mente emocional toma el control y es fácil hacer algo que después lamentamos. STOP es una secuencia corta y fácil de recordar para volver a la «mente sabia», la que integra lo que sientes con lo que sabes.",
+steps:["S · Stop: para. Quédate quieto/a, no actúes todavía.","T · Toma distancia: respira hondo y da un paso atrás, también físicamente si puedes.","O · Observa: ¿qué siento? ¿qué pienso? ¿qué está pasando de verdad?","P · Procede con cuidado: actúa pensando en lo que quieres lograr."],
+ex:["Martín","En una reunión, un compañero critica su proyecto. Siente calor en la cara y ganas de interrumpirlo. Para, se echa hacia atrás en la silla, nota «estoy enojado y me siento expuesto», y pide la palabra al final para responder con datos."],
+tip:"Escribe S-T-O-P en un papel o en el fondo de pantalla: en crisis cuesta recordar, y una señal visible ayuda."},
+{id:"semaforo",cat:"frenar",ico:"semaforo",n:"El semáforo",s:"Saber en qué color estoy",
+tag:"Para reconocer a tiempo cuando el enojo empieza a subir.",ill:{t:"semaforo"},
+why:"El enojo (y otras emociones intensas) no aparece de golpe: sube por etapas. En verde puedes hablar y resolver; en amarillo aparecen señales en el cuerpo y es el mejor momento para frenar; en rojo ya no pensamos con claridad. Reconocer tu color te permite actuar antes de llegar al rojo.",
+steps:["Conoce tus señales de amarillo: corazón acelerado, calor en la cara, mandíbula apretada, puños cerrados, voz más fuerte.","En verde: hablo, escucho y busco resolver.","En amarillo: freno. Respiro, cuento hasta 20, cambio el foco.","En rojo: me retiro antes de hacer daño y vuelvo cuando baje."],
+ex:["Sofía","Discutiendo con su pareja nota que aprieta los dientes y habla más fuerte: está en amarillo. Dice «estoy subiendo de tono, dame un minuto», toma agua y retoman la charla en verde."],
+tip:"Frenar no es callarte: es elegir el momento y la forma de decir lo que te pasa."},
+{id:"contar",cat:"frenar",ico:"contar",n:"Contar hasta 20",s:"Dejar pasar el pico",
+tag:"Para cuando el enojo o la ansiedad están en amarillo.",ill:{t:"icon"},
+why:"Las emociones son como una ola: suben, llegan a un pico y bajan. Contar despacio, respirando con cada número, te da algo concreto que hacer mientras el pico pasa. Al llegar a 20 la intensidad ya empezó a bajar y puedes pensar con más claridad.",
+steps:["Cuenta mentalmente del 1 al 20, despacio.","Respira con cada número: inhala, «uno»; exhala, «dos».","Si al llegar a 20 sigues muy activado/a, vuelve a empezar o suma otra herramienta."],
+ex:["Diego","Su hijo derrama la leche por tercera vez en la mañana. Antes de levantar la voz, cuenta hasta 20 mientras junta el trapo. Al terminar puede decirle con calma que la próxima vez use las dos manos."],
+tip:"Si contar te aburre o te enoja más, prueba contar hacia atrás de 20 a 1, o de 3 en 3: exige más atención."},
+{id:"tiempo",cat:"frenar",ico:"puerta",n:"Tiempo fuera",s:"Salir un rato para volver mejor",
+tag:"Para discusiones que se están por ir de las manos.",ill:{t:"icon"},
+why:"Cuando la activación es muy alta, seguir hablando suele empeorar las cosas. Tomarte un tiempo fuera no es huir ni castigar al otro con silencio: es avisar que necesitas bajar la intensidad y comprometerte a volver.",
+steps:["Avisa con una frase acordada: «Necesito un momento, después lo hablamos».","Sal del lugar unos 20 a 30 minutos.","Usa ese tiempo para calmarte (caminar, respirar), no para seguir discutiendo en tu cabeza.","Vuelve a la conversación cuando estés en verde."],
+ex:["Ana y Pablo","Acordaron que cualquiera de los dos puede decir «tiempo fuera». En una discusión por plata, Ana lo usa, sale a caminar a la plaza y a la media hora vuelven a hablar sentados en la cocina."],
+tip:"Funciona mejor si lo acuerdas antes, en un momento tranquilo, con la otra persona."},
+{id:"resp46",cat:"respirar",ico:"aire",n:"Respiración 4-6",s:"Para cualquier momento",
+tag:"La más simple y la que puedes hacer en cualquier lugar sin que nadie lo note.",ill:{t:"breath",p:[["Inhala",4],["Exhala",6]],cy:6},
+why:"Cuando exhalamos más lento de lo que inhalamos se activa el sistema nervioso parasimpático, el que nos calma. El corazón baja el ritmo y el cuerpo recibe la señal de que no hay peligro. Por eso la respiración es el puente más directo entre el cuerpo y la mente.",
+steps:["Inhala por la nariz contando hasta 4.","Exhala suave contando hasta 6.","Repite durante 3 a 5 minutos."],
+ex:["Valentina","Antes de entrar a una entrevista de trabajo siente el corazón acelerado. En la sala de espera hace respiración 4-6 durante tres minutos. Sigue nerviosa, pero ya no siente que se le va a salir el pecho."],
+tip:"Respira por la nariz, suave, sin forzar. Si te mareas, vuelve a respirar normal unos segundos."},
+{id:"diafragma",cat:"respirar",ico:"panza",n:"Respiración diafragmática",s:"La base de todas",
+tag:"Para aprender a respirar con la panza y no con el pecho.",ill:{t:"breath",p:[["Inhala: panza sube",4],["Exhala: panza baja",6]],cy:6},
+why:"Con ansiedad solemos respirar rápido y alto, con el pecho. Eso aumenta las sensaciones de ahogo y mareo. La respiración diafragmática usa el músculo que está debajo de los pulmones: es más lenta y profunda, y baja la activación del cuerpo.",
+steps:["Siéntate o acuéstate cómodo/a. Pon una mano en el pecho y otra en la panza.","Inhala por la nariz (4): la mano de la panza sube; la del pecho casi no se mueve.","Exhala por la boca (6): la panza baja despacio.","Practícala 5 minutos, 2 veces al día."],
+ex:["Jorge","Cada noche, antes de dormir, hace cinco minutos de respiración diafragmática acostado. Después de dos semanas, cuando aparece la ansiedad en el colectivo, le sale casi sola."],
+tip:"Si te cuesta, ponte un libro sobre la panza acostado/a y míralo subir y bajar."},
+{id:"cuadrada",cat:"respirar",ico:"cuadro",n:"Respiración cuadrada",s:"Para concentrarte",
+tag:"Para bajar la tensión y enfocar la mente.",ill:{t:"breath",p:[["Inhala",4],["Retén",4],["Exhala",4],["Retén",4]],cy:5},
+why:"Contar en cuatro tiempos iguales ocupa la atención y ordena el ritmo. Es útil cuando necesitas calmarte y a la vez seguir concentrado/a, por ejemplo antes de un examen o de hablar en público.",
+steps:["Inhala contando hasta 4.","Retén el aire contando hasta 4.","Exhala contando hasta 4.","Retén sin aire contando hasta 4. Repite 4 o 5 ciclos."],
+ex:["Camila","Antes de rendir un parcial oral, mientras espera su turno, imagina que recorre los lados de un cuadrado con cada respiración. Entra con la cabeza más clara."],
+tip:"Puedes seguir con la vista el borde de una ventana o un cuadro mientras cuentas cada lado."},
+{id:"478",cat:"respirar",ico:"luna",n:"Respiración 4-7-8",s:"Para la noche",
+tag:"Ideal antes de dormir o cuando los pensamientos no paran.",ill:{t:"breath",p:[["Inhala",4],["Retén",7],["Exhala",8]],cy:4},
+why:"La exhalación larga y la pausa con aire profundizan la respuesta de calma del cuerpo. Por eso suele ayudar a conciliar el sueño y a cortar el ciclo de pensamientos de la noche.",
+steps:["Inhala por la nariz contando hasta 4.","Retén el aire contando hasta 7.","Exhala lento por la boca contando hasta 8.","Repite 4 ciclos."],
+ex:["Raúl","Se despierta a las 3 de la mañana pensando en el trabajo. En lugar de mirar el celular, hace cuatro ciclos de 4-7-8 y lleva la atención al peso de su cuerpo en la cama."],
+tip:"Si retener 7 tiempos te incomoda o te marea, acórtalo: lo importante es que la exhalación sea larga."},
+{id:"suspiro",cat:"respirar",ico:"suspiro",n:"Suspiro fisiológico",s:"Calma rápida",
+tag:"Para un momento de tensión, cuando necesitas bajar rápido.",ill:{t:"breath",p:[["Inhala",2],["Un poco más",1],["Exhala largo",6]],cy:3},
+why:"Es el suspiro que el cuerpo hace solo después de llorar o antes de dormir. Dos inhalaciones seguidas abren los pulmones y una exhalación larga descarga la tensión. Con uno a tres suspiros ya se nota el efecto.",
+steps:["Inhala por la nariz.","Sin soltar el aire, inhala un poco más.","Exhala largo y lento por la boca.","Repite 1 a 3 veces."],
+ex:["Lucía","Le avisan que tiene que presentar el informe en cinco minutos. Hace tres suspiros fisiológicos en el baño y después sigue con respiración 4-6 mientras camina a la sala."],
+tip:"Puedes combinarlos: primero un suspiro fisiológico y después unos minutos de 4-6."},
+{id:"54321",cat:"presente",ico:"cinco",n:"5-4-3-2-1",s:"Volver al aquí y ahora",
+tag:"Para cuando la mente se va a lo que pasó o a lo que podría pasar.",ill:{t:"count"},
+why:"La ansiedad nos lleva al futuro («¿y si…?») y la tristeza o la culpa, al pasado. Los sentidos solo funcionan en el presente: usarlos a propósito trae la atención al aquí y ahora, y la alarma del cuerpo baja.",
+steps:["Nombra 5 cosas que ves.","4 cosas que puedes tocar.","3 sonidos que escuchas.","2 olores que sientes.","1 sabor que notas."],
+ex:["Florencia","En el supermercado empieza a sentir que se le cierra el pecho. Se detiene y nombra en voz baja: «el cartel rojo, la góndola, las manzanas…». Apoya la mano en el carrito frío. A los pocos minutos puede seguir."],
+tip:"Hazlo despacio. También puedes apoyar los pies en el piso y notar el peso del cuerpo en la silla."},
+{id:"refoco",cat:"presente",ico:"diana",n:"Refocalizar la atención",s:"Salir del círculo",
+tag:"Para cuando te quedas dando vueltas a la misma bronca o preocupación.",ill:{t:"letters",l:[["⦿","Al cuerpo"],["⦿","Al entorno"],["⦿","A una tarea"]]},
+why:"Dirigir la atención es una de las cinco formas de regular según James Gross. No es negar lo que pasa: es sacar a la mente del círculo que alimenta la emoción para que pueda bajar, y volver al tema después con más claridad.",
+steps:["Al cuerpo: siente los pies en el piso, afloja la mandíbula y los hombros.","Al entorno: nombra lo que ves y escuchas a tu alrededor.","A una tarea: lava los platos, ordena, riega las plantas, sal a caminar."],
+ex:["Hernán","Después de una discusión con su jefe repite la escena en su cabeza una y otra vez. Sale a regar las plantas del balcón concentrándose en el agua y en las hojas. Al rato puede pensar qué quiere decirle mañana."],
+tip:"Elige tareas que pidan algo de atención y usen las manos: funcionan mejor que el celular."},
+{id:"sentidos",cat:"presente",ico:"flor",n:"Autoconsuelo con los sentidos",s:"Vista, oído, olfato, gusto, tacto",
+tag:"Para atravesar un momento de malestar cuidándote.",ill:{t:"letters",l:[["◉","Vista"],["♪","Oído"],["✿","Olfato"],["●","Gusto"],["✋","Tacto"]]},
+why:"Es una habilidad de tolerancia al malestar de DBT. Darle al cuerpo estímulos agradables y suaves le envía una señal de seguridad. No resuelve el problema, pero te ayuda a no empeorarlo mientras pasa lo más intenso.",
+steps:["Vista: mira algo que te guste, una foto, el cielo, una planta.","Oído: escucha una canción tranquila o sonidos de la naturaleza.","Olfato: una crema, un café, una vela, ropa limpia.","Gusto: saborea despacio un mate, un té o algo rico.","Tacto: una manta, una ducha tibia, acariciar a tu mascota."],
+ex:["Marta","Arma con su terapeuta una «caja de calma»: una foto de sus nietos, una crema de lavanda, un caramelo de miel y una lista de canciones. La abre en las noches difíciles."],
+tip:"Prepara tu caja de calma ahora, en un momento tranquilo: en crisis es difícil pensar qué te hace bien."},
+{id:"cotidiano",cat:"presente",ico:"mate",n:"Atención plena cotidiana",s:"Mindfulness en lo de todos los días",
+tag:"Para entrenar la atención sin necesidad de un momento especial.",ill:{t:"icon"},
+why:"Mindfulness es prestar atención, a propósito, al momento presente y sin juzgar. Es la base de todas las demás habilidades: si te das cuenta antes de lo que sientes, puedes elegir mejor qué hacer. Cualquier actividad puede ser práctica.",
+steps:["Elige una actividad: tomar un mate, lavar los platos, ducharte, caminar.","Hazla con toda tu atención: qué ves, qué escuchas, qué sientes en el cuerpo.","Cuando la mente se vaya (se va a ir), nótalo sin enojarte.","Vuelve con amabilidad a la actividad. Cada vuelta es la práctica."],
+ex:["Gustavo","Todas las mañanas toma el primer mate en silencio, sin celular, sintiendo el calor del mate en las manos y el sabor. Dice que son los cinco minutos que ordenan su día."],
+tip:"Un minuto todos los días vale más que una hora una vez al mes."},
+{id:"escaneo",cat:"presente",ico:"escaneo",n:"Escaneo corporal",s:"Recorrer el cuerpo con atención",
+tag:"Para registrar dónde se aloja la tensión y soltarla.",ill:{t:"icon"},
+why:"Las emociones se sienten en el cuerpo antes de que les pongamos nombre. Recorrer el cuerpo con atención te ayuda a detectar señales tempranas (hombros, mandíbula, estómago) y a aflojar la tensión acumulada.",
+steps:["Acuéstate o siéntate cómodo/a y cierra los ojos si quieres.","Lleva la atención a los pies: ¿qué sientes? Solo observa.","Sube despacio: piernas, panza, pecho, manos, hombros, cuello, cara.","Donde notes tensión, respira hacia ahí y deja que afloje un poco."],
+ex:["Paula","Al hacer el escaneo descubre que siempre tiene los hombros subidos y la mandíbula apretada. Ahora, varias veces al día, se pregunta «¿cómo están mis hombros?» y los suelta."],
+tip:"Si te quedas dormido/a, no pasa nada: el cuerpo también te está diciendo algo."},
+{id:"nombrar",cat:"pensar",ico:"nombre",n:"Ponerle nombre",s:"El chequeo emocional",
+tag:"Para pasar de «estoy mal» a saber qué sientes.",ill:{t:"scale"},
+why:"Lo que se nombra se puede regular. No es lo mismo estar «mal» que decepcionado/a, frustrado/a o preocupado/a: cada emoción pide algo distinto. Ponerle una palabra precisa a lo que sientes ya baja su intensidad.",
+steps:["Frena y pregúntate: «¿qué estoy sintiendo ahora?».","Busca la palabra más precisa (frustrado/a, nostálgico/a, inseguro/a…).","Puntúa la intensidad del 0 al 10.","Nota en qué parte del cuerpo la sientes."],
+ex:["Ezequiel","En vez de «estoy re mal», hace el chequeo: «Estoy frustrado, en un 6 de 10, y lo siento en los hombros y la mandíbula». Se da cuenta de que no está triste, sino cansado de que no lo escuchen."],
+tip:"Pregúntate también «¿qué sentí primero?»: a veces sobre el miedo aparece enojo, o vergüenza sobre la tristeza."},
+{id:"reevaluar",cat:"pensar",ico:"lente",n:"Mirar desde otro lugar",s:"Preguntas para reevaluar",
+tag:"Para cuando tu primera lectura de lo que pasó te hace sufrir de más.",ill:{t:"compare",a:["«Me quiere dejar mal.»","Vergüenza 8/10"],b:["«Corrige así a todos; puedo mejorar.»","Vergüenza 4/10"]},
+why:"Entre lo que pasa y lo que sientes está lo que piensas: ahí tienes un margen para elegir. Según los estudios de James Gross, reevaluar (cambiar el significado) ayuda más que esconder lo que sientes, que deja la emoción intacta por dentro y aleja de los demás.",
+steps:["¿Hay otra forma de ver lo que pasó?","¿Qué le diría a un amigo/a que estuviera en mi lugar?","¿Qué importancia va a tener esto dentro de un mes o un año?","¿Estoy confundiendo un pensamiento con un hecho?","¿Qué puedo aprender de esta situación?"],
+ex:["Romina","Su jefa le corrigió un informe delante de todos. Primera lectura: «me quiere dejar mal» (vergüenza 8/10). Se pregunta qué le diría a una amiga y piensa: «corrige así a todos; puedo mejorar». La vergüenza baja a 4."],
+tip:"No se trata de pensar «en positivo», sino de buscar una mirada más completa y justa contigo."},
+{id:"hechos",cat:"pensar",ico:"lupa",n:"Verificar los hechos",s:"Hechos o interpretaciones",
+tag:"Para revisar si tu emoción se ajusta a lo que realmente pasó.",ill:{t:"compare",a:["Hecho","No me respondió en todo el día."],b:["Interpretación","«Seguro se enojó conmigo.»"]},
+why:"Muchas veces no reaccionamos a lo que pasó, sino a lo que interpretamos. Separar hechos de interpretaciones (una habilidad de DBT) ayuda a ver si la emoción tiene el tamaño de la situación o si la estamos agrandando.",
+steps:["¿Qué pasó exactamente? Descríbelo como lo filmaría una cámara.","¿Qué estoy interpretando o suponiendo?","¿Hay otras explicaciones posibles?","¿Mi emoción y su intensidad se ajustan a los hechos?"],
+ex:["Nicolás","Le escribe a una amiga y no responde en todo el día. Piensa «se enojó conmigo, siempre arruino todo». Hecho: no respondió. Otras explicaciones: está trabajando, se quedó sin batería. A la noche ella le contesta que tuvo un día complicado."],
+tip:"Si después de verificar la emoción sí se ajusta a los hechos, es una señal para actuar sobre la situación."},
+{id:"opuesta",cat:"pensar",ico:"opuesta",n:"Acción opuesta",s:"Hacer lo contrario del impulso",
+tag:"Para cuando la emoción no se ajusta a los hechos o no te conviene.",ill:{t:"rows",r:[["Miedo","Evitar","Acercarme de a poco"],["Tristeza","Aislarme","Activarme, buscar a alguien"],["Enojo","Atacar","Alejarme con amabilidad"],["Vergüenza","Esconderme","Mostrarme, mirar a los ojos"]]},
+why:"Cada emoción trae un impulso de acción. Cuando seguimos el impulso, la emoción se refuerza. Hacer lo opuesto, con calma y por completo (también en la postura y el tono de voz), ayuda a que la emoción cambie.",
+steps:["Identifica la emoción y el impulso que trae.","Pregúntate: ¿esta emoción se ajusta a los hechos? ¿Seguir el impulso me ayuda?","Si no, elige la acción opuesta.","Hazla por completo, con el cuerpo, la postura y la voz."],
+ex:["Agustina","Tiene ganas de quedarse todo el sábado en la cama, triste. Hace lo opuesto: se ducha, se viste y sale a caminar con una amiga. No se le pasa del todo, pero vuelve con más energía."],
+tip:"No es fingir ni negar lo que sientes: es elegir una conducta que no alimente el malestar."},
+{id:"tip",cat:"cuerpo",ico:"gota",n:"TIPP",s:"Bajar rápido la activación",
+tag:"Para cuando la emoción está tan alta que no puedes pensar.",ill:{t:"letters",l:[["T","Temperatura"],["I","Ejercicio intenso"],["P","Respiración pausada"],["P","Relajación muscular"]]},
+why:"Cuando la activación es extrema, las herramientas que piden pensar no llegan. TIPP actúa directo sobre el cuerpo y cambia su química en minutos. Es una habilidad de tolerancia al malestar de DBT.",
+steps:["T · Temperatura: agua fría en la cara durante unos 30 segundos.","I · Ejercicio intenso: movimiento enérgico unos minutos (saltar, correr, subir escaleras).","P · Respiración pausada: exhala más lento de lo que inhalas.","P · Relajación muscular apareada: tensa y afloja grupos musculares mientras exhalas despacio."],
+ex:["Tomás","Recibe una noticia que lo desborda y siente que va a explotar. Se lava la cara con agua bien fría, sube y baja la escalera del edificio dos veces y después hace unos minutos de 4-6. Recién ahí llama a su hermana."],
+tip:"El agua fría y el ejercicio intenso pueden no ser adecuados si tienes problemas cardíacos u otra condición de salud: consúltalo antes con tu médico/a."},
+{id:"relajacion",cat:"cuerpo",ico:"mano",n:"Relajación muscular",s:"Tensar y soltar",
+tag:"Para la tensión acumulada en el cuerpo.",ill:{t:"compare",a:["Tensa","5 segundos"],b:["Suelta","10 a 15 segundos"]},
+why:"Con ansiedad o estrés los músculos se tensan sin que nos demos cuenta. Al tensar a propósito un grupo de músculos y soltarlo de golpe, el cuerpo aprende a notar la diferencia entre tensión y relajación, y la tensión general baja.",
+steps:["Tensa un grupo de músculos (manos, brazos, hombros, cara, piernas) unos 5 segundos.","Suéltalo de golpe y nota el contraste durante 10 a 15 segundos.","Pasa al siguiente grupo.","Termina con unas respiraciones lentas."],
+ex:["Silvia","Trabaja muchas horas en la computadora. Al terminar la jornada aprieta los puños, sube los hombros hasta las orejas y los suelta, cinco veces. Siente cómo baja la tensión del cuello."],
+tip:"No tenses hasta que duela: con un 70 % de fuerza alcanza. Evita las zonas lesionadas."},
+{id:"mover",cat:"cuerpo",ico:"hoja",n:"Mover el cuerpo",s:"Descargar la activación",
+tag:"Para cuando la emoción se siente como energía acumulada.",ill:{t:"icon"},
+why:"Las emociones preparan al cuerpo para actuar. Caminar, correr o estirarte usa esa energía de una forma que no daña, y la intensidad baja. Además, el ejercicio regular reduce la ansiedad de base.",
+steps:["Sal a caminar a paso rápido 10 minutos.","O sube y baja escaleras, baila una canción, estírate.","Nota cómo cambia la intensidad antes y después (0 a 10)."],
+ex:["Federico","Cuando se enoja después de hablar con su ex, en lugar de mandarle mensajes sale a correr al parque. Vuelve más tranquilo y decide qué responder."],
+tip:"Moverte no es escapar: es darle al cuerpo una salida mientras la mente se ordena."},
+{id:"expresar",cat:"cuidar",ico:"pluma",n:"Expresar lo que vivo",s:"Hablarlo o escribirlo para darle sentido",
+tag:"Para no quedarte con lo que sientes guardado y encontrarle un sentido a lo que te pasa.",ill:{t:"letters",l:[["1","Lo que pasó"],["2","Lo que sentí"],["3","Lo que significa"],["4","Lo que elijo"]]},
+why:"Esconder lo que sientes puede servir en un momento puntual, pero cuando se vuelve la única forma de manejarlo, la emoción queda intacta por dentro y nos aleja de los demás. Cuando algo nos afecta, la mente da vueltas sobre fragmentos sueltos; al ponerlo en palabras, hablándolo con alguien de confianza o escribiéndolo, esos fragmentos se ordenan en una historia: aparecen las causas, lo que sentimos y lo que podemos hacer. Las investigaciones de James Pennebaker sobre escritura expresiva muestran que escribir sobre lo que nos afecta, unos minutos durante algunos días, ayuda a procesar las emociones y a sentirnos mejor. Por eso esta caja tiene un registro y un cuaderno: narrar lo que vives le da sentido.",
+steps:["Hablarlo: elige a alguien de confianza o llévalo a tu sesión. Cuenta qué pasó, qué sentiste y qué necesitas.","Escribirlo: busca un momento tranquilo y date unos 15 minutos. Escribe sin corregir ni cuidar la forma.","En ambos casos, pregúntate: ¿qué significa esto para mí? ¿qué me muestra de lo que me importa?","Cierra con lo que eliges hacer ahora, o con una frase amable para ti.","Si te sirve, vuelve a escribir algunos días seguidos sobre el mismo tema."],
+ex:["Carolina","Venía aguantando sola la enfermedad de su mamá. Una noche le escribe a su amiga: «Estoy agotada y con miedo», y hablan una hora. Esa semana, además, escribe un rato cada noche en su cuaderno. La tercera noche anota: «Me duele porque tengo miedo de perderla». No cambia la situación, pero se siente menos sola y con la cabeza más ordenada."],
+tip:"Al principio, escribir sobre algo doloroso puede movilizarte más. Es esperable y suele pasar en pocos días. Si te desborda, frena y llévalo a la sesión.",
+links:[["registro","Ir a Mi registro"],["cuaderno","Ir a Mi cuaderno"]]},
+{id:"validar",cat:"cuidar",ico:"corazon",n:"Validación",s:"Lo que siento tiene sentido",
+tag:"Para cuando te juzgas por lo que sientes.",ill:{t:"icon"},
+why:"Validar es reconocer que lo que sientes tiene sentido, aunque no te guste o quieras cambiarlo. Cuando nos criticamos por sentir («no debería estar así»), aparece una segunda emoción que suma malestar. Tratarte con amabilidad evita que esa segunda capa crezca.",
+steps:["Nota la emoción sin juzgarla: «estoy triste».","Dite una frase de validación: «tiene sentido que me sienta así, con lo que pasó».","Pregúntate: ¿qué le diría a alguien que quiero si estuviera en mi lugar?"],
+ex:["Matías","Se enoja consigo mismo por estar nervioso antes de un examen. Se dice: «Tiene sentido que esté nervioso, me importa aprobar. Hice lo que pude». Los nervios siguen, pero el enojo se va."],
+tip:"Validar no es aprobar todo lo que hiciste: es aceptar lo que sientes como punto de partida."},
+{id:"aceptacion",cat:"cuidar",ico:"manos",n:"Aceptación radical",s:"Dejar de pelear con la realidad",
+tag:"Para lo que no se puede cambiar, al menos por ahora.",ill:{t:"icon"},
+why:"El dolor es parte de la vida; el sufrimiento crece cuando peleamos contra lo que ya pasó o no depende de nosotros. Aceptar por completo no es aprobar ni resignarse: es reconocer «esto es lo que está pasando» para poder atravesarlo y elegir qué hacer.",
+steps:["Nota cuándo estás peleando con la realidad: «no puede ser», «no es justo».","Recuerda: esto es lo que está pasando, aunque no me guste.","Acepta con el cuerpo: suelta las manos, afloja la cara, respira.","Pregúntate: ¿qué sí depende de mí ahora?"],
+ex:["Elena","No consiguió la beca que esperaba. Durante días repitió «no es justo». Practica decirse «esto es lo que pasó; me duele» y empieza a buscar otras opciones para el año próximo."],
+tip:"La aceptación es una práctica que se repite muchas veces, no una decisión de una sola vez."},
+{id:"situacion",cat:"cuidar",ico:"cartel",n:"Elegir y cambiar la situación",s:"Regular antes de que empiece",
+tag:"Para anticiparte a tus disparadores.",ill:{t:"icon"},
+why:"Según el modelo de James Gross, se puede regular antes de que la emoción crezca: eligiendo a qué situaciones acercarte o de cuáles alejarte, o cambiando algo de lo que pasa (pedir algo, poner un límite, cambiar el lugar o el momento). Conocer tus disparadores te permite prepararte.",
+steps:["Identifica tus disparadores: personas, lugares, horarios, pensamientos.","Elige: ¿me conviene acercarme o alejarme de esta situación?","Modifica: ¿puedo pedir algo, poner un límite o cambiar el momento?","Recuerda: no se trata de evitar todo, sino de elegir cómo enfrentarlo."],
+ex:["Julián","Sabe que discutir con su papá a la noche, cansado, siempre termina mal. Le propone hablar del tema el domingo a la mañana tomando un café. La charla es mucho más tranquila."],
+tip:"Evitar todo lo que incomoda achica la vida. Usa esta herramienta para elegir, no para escapar."},
+{id:"cuidarte",cat:"cuidar",ico:"cama",n:"Cuidado del cuerpo (PLEASE)",s:"Dormir, comer, moverte, descansar",
+tag:"La base que te hace menos vulnerable a las emociones intensas.",ill:{t:"letters",l:[["☾","Dormir"],["◐","Comer"],["↻","Moverte"],["♡","Vínculos"]]},
+why:"Con hambre, sueño, dolor o cansancio, cualquier emoción se siente más fuerte y dura más. Cuidar lo básico no resuelve los problemas, pero te deja mejor parado/a para enfrentarlos. En DBT esta habilidad se recuerda con la palabra inglesa PLEASE: atender las enfermedades físicas, comer de forma equilibrada, evitar sustancias que alteran el ánimo, dormir bien y hacer ejercicio.",
+steps:["PL · Atiende tu salud física: consulta al médico/a y sigue los tratamientos indicados.","E · Come de forma equilibrada y a horario, sin saltear comidas.","A · Evita el alcohol y otras sustancias que alteran el ánimo; modera la cafeína.","S · Duerme horarios parecidos y lo suficiente; pantallas lejos antes de dormir.","E · Muévete un poco todos los días.","Y suma cada día algo que te guste y te conecte con otros/as."],
+ex:["Pilar","Nota en su registro que sus peores días coinciden con las noches en que se duerme a las 3 con el celular. Empieza a dejarlo cargando fuera de la habitación."],
+tip:"Pregúntate al final del día: ¿qué hice hoy para cuidarme? Una sola cosa ya cuenta."},
+{id:"vozamable",cat:"cuidar",ico:"vozamable",n:"La voz interior amable",s:"Hablarme como a un amigo/a",
+tag:"Para cuando te criticas con dureza o te tratas peor que a cualquier otra persona.",ill:{t:"compare",a:["Voz crítica","«Soy un desastre, no sirvo.»"],b:["Voz amable","«Me equivoqué; le pasa a cualquiera.»"]},
+why:"Todos/as tenemos una voz interior que comenta lo que hacemos. Muchas veces es mucho más dura con nosotros/as de lo que seríamos con alguien que queremos. Esa crítica no ayuda a mejorar: activa el sistema de amenaza del cuerpo, aumenta la vergüenza y el malestar. La investigadora Kristin Neff describe la autocompasión con tres partes: tratarte con amabilidad, recordar que equivocarse y sufrir es parte de ser humano, y reconocer lo que sientes sin exagerarlo ni negarlo. Hablarte con comprensión calma y, además, da más fuerzas para cambiar.",
+steps:["Nota cómo te estás hablando: escucha las palabras y el tono.","Pregúntate: ¿le hablaría así a un amigo/a que quiero y que está pasando por lo mismo?","Reescribe la frase como se la dirías a ese amigo/a, con comprensión.","Recuérdate que no eres el/la único/a: a cualquiera le puede pasar.","Si te ayuda, apoya una mano en el pecho y respira despacio mientras te lo dices."],
+ex:["Mariana","Se olvida de una reunión importante y piensa: «Soy una inútil, no sirvo para nada». Se pregunta qué le diría a su mejor amiga y se dice: «Fue una semana con mil cosas. Me olvidé y me molesta, tiene sentido. Le escribo para disculparme y empiezo a anotar todo en la agenda»."],
+tip:"Ser amable contigo no es justificarlo todo ni bajar la exigencia: es acompañarte para poder hacerlo mejor la próxima vez."},
+{id:"accion",cat:"pensar",ico:"accion",n:"De la queja a la acción",s:"Pequeños planes, manos y mente ocupadas",
+tag:"Para cuando te quedas en la queja o sientes que no puedes hacer nada.",ill:{t:"letters",l:[["1","Noto la queja"],["2","¿Qué depende de mí?"],["3","Un plan pequeño"],["4","Manos a la obra"]]},
+why:"La queja tiene sentido: muestra lo que nos duele o lo que no está bien. Pero cuando nos quedamos ahí, o nos ubicamos como víctimas («no puedo hacer nada», «siempre me pasa a mí»), el malestar crece y sentimos que perdimos el control. Pasar a la acción, aunque sea con un paso chico, devuelve el timón. La activación conductual muestra que hacer actividades con sentido mejora el ánimo, aun cuando no hay ganas: muchas veces la motivación aparece después de empezar. Tener las manos y la mente ocupadas en algo valioso, además, corta la rumiación.",
+steps:["Nota la queja y reconócela: «esto me molesta, y tiene sentido».","Pregúntate: ¿qué parte de esto sí depende de mí?","Elige un paso pequeño, concreto y posible para hoy (10 a 15 minutos alcanzan).","Hazlo aunque no tengas ganas: no esperes a sentirte bien para empezar.","Después, nota cómo te sientes del 0 al 10 y reconoce lo que hiciste."],
+ex:["Lorena","Todos los días se queja de que la casa es un caos y nadie ayuda. En lugar de seguir dándole vueltas, esa tarde ordena sólo un cajón y, a la noche, les propone a sus hijos que el sábado cada uno ordene su cuarto. No resuelve todo, pero se siente con más control y menos enojada."],
+tip:"Si la mente sigue enganchada en la queja, ocupa las manos: cocinar, ordenar, arreglar algo, regar las plantas, salir a caminar. Ver también la herramienta 12, Refocalizar la atención."},
+{id:"naturaleza",cat:"presente",ico:"arbol",n:"Naturaleza y contacto afectivo",s:"Tierra, plantas, animales y abrazos",
+tag:"Para bajar la tensión, sentirte acompañado/a y parte de algo más grande.",ill:{t:"letters",l:[["1","Pisar la tierra"],["2","Mirar el paisaje"],["3","Cuidar una planta"],["4","Una mascota"],["5","Un abrazo"]]},
+why:"La naturaleza tiene un ritmo más lento que el nuestro y nos invita a bajar la velocidad. Distintos estudios muestran que pasar tiempo al aire libre, incluso unos minutos, o simplemente mirar árboles desde una ventana, ayuda a bajar la tensión del cuerpo y a que la atención descanse. El contacto físico afectivo también calma: acariciar a una mascota, un abrazo largo o tomarse de la mano con alguien significativo le dicen al cuerpo que está seguro y acompañado, bajan la activación y nos conectan con el afecto. Además, la naturaleza nos recuerda que somos parte de algo más grande.",
+steps:["Sal al aire libre: un patio, un balcón, una plaza, la costa del río.","Si puedes, pisa la tierra, el pasto o la arena descalzo/a. Nota la textura, la temperatura, el apoyo de tus pies.","Mira un paisaje, el cielo o una planta con atención, como si fuera la primera vez: colores, formas, movimiento.","Acaricia a tu mascota despacio, notando su calor, su pelo y su respiración.","Busca el contacto físico afectivo con alguien significativo: un abrazo de unos segundos, tomarse de la mano, una caricia. Quédate ahí, sin apuro.","Cuida algo vivo: regar, trasplantar, armar una pequeña huerta."],
+ex:["Silvina","Sale de trabajar con la cabeza llena. Antes de volver a casa, para quince minutos en la costanera, se saca las zapatillas y camina sobre el pasto mirando el río. Llega a casa más liviana, y a la noche se queda un rato acariciando a su perro. Cuando llega su pareja, se dan un abrazo largo antes de ponerse con la cena."],
+tip:"Si no puedes salir, también ayuda abrir la ventana y mirar el cielo, tener plantas cerca o mirar una imagen de un paisaje, como la de la sección C. El contacto físico sólo ayuda cuando es deseado y cuidado por ambas personas."},
+{id:"mentesabia",cat:"pensar",ico:"mente",n:"Mente sabia",s:"Integrar lo que siento y lo que sé",
+tag:"Para decidir qué hacer cuando la emoción empuja hacia un lado y la razón hacia otro.",ill:{t:"venn"},
+why:"En DBT se describen tres estados de la mente. La mente emocional se guía sólo por lo que siento: es intensa y reactiva. La mente racional se guía sólo por la lógica y los datos: es fría y deja afuera lo que me pasa. La mente sabia integra las dos, y suma la intuición: es esa parte tuya que sabe qué es lo mejor para ti a largo plazo, incluso en medio de una emoción fuerte. Todos/as tenemos mente sabia; a veces sólo hace falta hacer silencio para escucharla.",
+steps:["Frena y respira lento unas veces. Lleva la atención al centro de tu cuerpo, debajo del pecho.","Pregúntate: ¿qué me dice mi emoción? Y luego: ¿qué me dicen los hechos?","Pregúntale a tu mente sabia: «¿qué es lo más sabio ahora, pensando en lo que me importa?».","Espera la respuesta sin forzarla. Suele venir con una sensación de calma o de certeza tranquila.","Actúa desde ahí, aunque no sea lo más cómodo."],
+ex:["Joaquín","Después de una reunión muy mala, su mente emocional le dice «renuncio mañana». La racional responde «aguanta, es la plata». Respira, se pregunta qué sería lo más sabio y siente: «Estoy agotado. No renuncio hoy, pero esta semana hablo con mi jefe y empiezo a buscar otras opciones»."],
+tip:"La mente sabia no es dejar de sentir: es escuchar la emoción sin dejar que maneje sola el timón."},
+{id:"accepts",cat:"presente",ico:"brujula",n:"Distracción (ACCEPTS)",s:"Atravesar el pico sin empeorar",
+tag:"Para una crisis en la que no puedes resolver nada en este momento.",ill:{t:"list",l:[["A","Actividades"],["C","Contribuir"],["C","Comparaciones"],["E","Emociones distintas"],["P","Poner a un lado"],["T","Pensamientos"],["S","Sensaciones"]]},
+why:"Hay momentos en que la emoción es tan intensa que pensar en el problema sólo lo agranda, y no hay nada que se pueda resolver ya. Distraerse a propósito y por un rato es una habilidad de tolerancia al malestar de DBT: permite atravesar el pico sin hacer algo que empeore la situación. No es escapar para siempre, sino esperar a estar en mejores condiciones para ocuparte. En DBT se recuerda con la palabra inglesa ACCEPTS.",
+steps:["A · Actividades: haz algo que te ocupe (ordenar, cocinar, caminar, un juego, una serie).","C · Contribuir: ayuda a alguien, haz un favor, manda un mensaje lindo.","C · Comparaciones: recuerda momentos difíciles que ya atravesaste y cómo saliste.","E · Emociones distintas: busca algo que te despierte otra emoción (una comedia, música alegre, fotos lindas).","P · Poner a un lado: imagina que guardas el problema en una caja hasta mañana.","T · Pensamientos: ocupa la mente (contar hacia atrás, armar un rompecabezas, leer).","S · Sensaciones: un estímulo intenso pero agradable (un aroma fuerte, un sabor intenso, música a buen volumen, una ducha)."],
+ex:["Sol","A la noche recibe un mensaje que la angustia y no puede hacer nada hasta el día siguiente. Imagina que guarda el tema en un cajón, le escribe a su abuela para preguntarle cómo está y mira un capítulo de una comedia. Al otro día, más tranquila, decide cómo responder."],
+tip:"Distraerte sirve para el momento más intenso. Si se vuelve la única forma de manejar lo que sientes, puede convertirse en evitación: después, vuelve al tema con calma."},
+{id:"problemas",cat:"pensar",ico:"llave",n:"Resolución de problemas",s:"Del problema al plan, paso a paso",
+tag:"Para cuando la emoción viene de un problema real que sí se puede cambiar.",ill:{t:"letters",l:[["1","Definir"],["2","Ideas"],["3","Pros y contras"],["4","Plan"],["5","Revisar"]]},
+why:"Si al verificar los hechos ves que tu emoción se ajusta a la situación y que el problema tiene solución, lo más útil es ocuparte de él. Muchas veces nos paralizamos porque el problema parece enorme o difuso. Ordenarlo en pasos lo vuelve manejable y devuelve la sensación de control.",
+steps:["Define el problema en concreto: ¿qué pasa, desde cuándo, con quién? Una sola cosa por vez.","Haz una lluvia de ideas: escribe todas las soluciones posibles, sin juzgarlas todavía.","Mira pros y contras de las dos o tres que más te convencen.","Elige una y arma un plan: qué, cuándo, cómo, a quién le pido ayuda.","Ponlo en práctica y revisa cómo salió. Si no funcionó, ajusta o prueba otra."],
+ex:["Martina","Vive angustiada porque no le alcanza el tiempo para estudiar. Define el problema: «entre el trabajo y la facultad, llego a la noche sin energía». Anota ideas, compara y elige estudiar una hora antes de ir a trabajar tres días por semana. Al mes ajusta el plan, pero ya no se siente desbordada."],
+tip:"Si el problema no tiene solución, al menos por ahora, ve a la herramienta 25, Aceptación radical."},
+{id:"ducha",cat:"cuerpo",ico:"ducha",n:"Ducha tibia",s:"El agua que afloja",
+tag:"Para soltar la tensión acumulada y prepararte para descansar.",ill:{t:"icon"},
+why:"El agua tibia relaja los músculos, mejora la circulación y le da al cuerpo una señal de descanso. Además, es un momento de cuidado en el que puedes practicar atención plena: el sonido, la temperatura, el agua sobre la piel. A diferencia del agua fría de TIPP, que sirve para cortar un pico muy alto, el agua tibia acompaña la bajada y ayuda a cerrar el día.",
+steps:["Regálate unos minutos sin apuro, sin celular cerca.","Nota la temperatura del agua y cómo recorre tu cuerpo, de la cabeza a los pies.","Afloja a propósito los hombros, la mandíbula y la frente.","Si te ayuda, imagina que el agua se lleva la tensión del día.","Al salir, abrígate y date unos minutos tranquilos antes de seguir."],
+ex:["Gabriel","Vuelve de trabajar tenso y de mal humor. En lugar de tirarse con el celular, se da una ducha tibia de diez minutos prestando atención al agua en los hombros. Sale más aflojado y puede cenar charlando con su familia."],
+tip:"Una ducha tibia una o dos horas antes de acostarte también ayuda a dormir mejor."},
+{id:"musica",cat:"cuidar",ico:"nota",n:"Escuchar música que me gusta",s:"Una banda sonora para el momento",
+tag:"Para acompañar lo que sientes, calmarte o cambiar de ánimo.",ill:{t:"letters",l:[["♪","Para calmarme"],["♫","Para acompañarme"],["♬","Para activarme"]]},
+why:"La música llega directo a las emociones: cambia la respiración, el ritmo del corazón y el ánimo en pocos minutos. Puede calmarnos cuando estamos acelerados/as, acompañarnos cuando estamos tristes y darnos energía cuando estamos sin ganas. Lo que más ayuda es la música que a ti te gusta y que tiene un significado para ti. Elegirla a propósito, según lo que necesitas, la convierte en una herramienta.",
+steps:["Pregúntate qué necesitas ahora: ¿calmarte, sentirte acompañado/a o activarte?","Elige la música según eso: lenta y suave para calmarte, la que te acompaña para atravesar lo que sientes, con ritmo para moverte.","Escúchala con atención, sin hacer otra cosa: la melodía, los instrumentos, la letra.","Si te dan ganas, canta, tararea o muévete con ella.","Arma con tiempo tus listas: «para calmarme», «para días grises», «para arrancar»."],
+ex:["Julieta","Tiene tres listas en el celular. Después de una discusión pone la de calma, con auriculares, y la escucha acostada diez minutos. Los domingos a la mañana, cuando le cuesta arrancar, pone la de «para arrancar» y ordena la casa bailando."],
+tip:"Cuando estás triste, una canción que te acompaña puede ayudar a sentirte comprendido/a; si te deja peor, cambia de a poco a una con un poco más de luz.",
+links:[["music","Encender la música de esta página"]]},
+{id:"crear",cat:"presente",ico:"paleta",n:"Crear con las manos",s:"El arte sana: dibujar, pintar, hobbies",
+tag:"Para expresar lo que sientes sin palabras y descansar la mente haciendo algo que disfrutas.",ill:{t:"letters",l:[["✎","Dibujar"],["◍","Pintar"],["✂","Manualidades"],["♥","Mi hobby"]]},
+why:"El arte sana. Cuando estamos absorbidos/as en algo que nos gusta, el tiempo pasa sin darnos cuenta y la mente deja de dar vueltas: es lo que se llama estado de flujo. Crear con las manos, dibujar, pintar, tejer, cocinar, arreglar algo o hacer un hobby, ocupa la atención en el presente, baja la tensión y nos da una sensación de logro. Además, el arte permite expresar lo que sentimos cuando las palabras no alcanzan. No hace falta hacerlo bien: importa el proceso, no el resultado. Crear también nos recuerda que podemos transformar lo que nos pasa en algo nuevo.",
+steps:["Elige algo que te guste o que siempre quisiste probar: dibujar, pintar mandalas, tejer, modelar, carpintería, jardinería, cocinar, tocar un instrumento.","Prepara un espacio y los materiales, aunque sean simples: una hoja y lápices alcanzan.","Date un tiempo sin celular, de 15 a 30 minutos.","Si quieres expresar una emoción, pregúntate: ¿qué color, qué forma o qué textura tendría lo que siento? Y dibújalo.","No lo juzgues: no es para mostrar, es para ti."],
+ex:["Ramiro","En las semanas de mucho estrés vuelve a su viejo hobby, armar maquetas de barcos. Media hora a la noche, con música de fondo, le basta para desconectarse del trabajo. A veces, cuando está angustiado, agarra una hoja y dibuja con colores lo que siente, aunque no sea nada en particular."],
+tip:"Si piensas «no soy creativo/a» o «me sale mal», recuerda que aquí no hay nota: el objetivo es disfrutar y estar presente."},
+{id:"grounding",cat:"presente",ico:"ancla",n:"Vivir el presente (grounding)",s:"Echar el ancla en el aquí y ahora",
+tag:"Para cuando la angustia, la ansiedad o un recuerdo te llevan lejos y sientes que pierdes pie.",ill:{t:"letters",l:[["1","Pies en el piso"],["2","Mi cuerpo"],["3","Dónde estoy"],["4","Frase ancla"]]},
+why:"El grounding, o anclaje, es un conjunto de técnicas para volver al presente cuando la mente se va al pasado, al futuro o a la angustia, como un barco que echa el ancla en medio de la tormenta. El momento presente es el único lugar donde podemos actuar: lo que pasó ya pasó, y lo que tememos todavía no ocurrió. Mientras el 5-4-3-2-1 usa los sentidos, el grounding se apoya sobre todo en el cuerpo y en ubicarte en el tiempo y el lugar. Es muy útil ante la ansiedad intensa, el pánico, los recuerdos dolorosos o la sensación de estar «desconectado/a».",
+steps:["Apoya bien los dos pies en el piso. Siente el peso de tu cuerpo en la silla o en el suelo.","Presiona suavemente las manos entre sí, o sostén un objeto y describe su forma, su peso y su temperatura.","Ubícate en voz baja: «Me llamo…, estoy en…, hoy es… y son las…».","Respira lento y nombra lo que pasa: «Esto es angustia. Es un recuerdo. No está pasando ahora».","Dite una frase ancla: «Estoy acá. Estoy a salvo. Doy un paso a la vez»."],
+ex:["Valeria","En el colectivo, un olor le trae de golpe un recuerdo doloroso y empieza a agitarse. Apoya los pies con fuerza, aprieta la piedrita lisa que lleva en el bolsillo y se dice: «Me llamo Valeria, estoy en el 122, es martes, son las seis. Es un recuerdo, no está pasando ahora». A los pocos minutos puede volver a mirar por la ventana."],
+tip:"Elige un objeto ancla (una piedra, un anillo, una pulsera) y practica con él en momentos tranquilos: así, en una crisis, tocarlo te ayuda a volver. La tarjeta de calma «Estoy acá. Estoy a salvo» de Entre Nosotros también sirve como frase ancla."},
+{id:"trascendente",cat:"cuidar",ico:"vela",n:"Silencio, meditación y oración",s:"Un espacio trascendente",
+tag:"Para encontrar calma profunda, sentido y esperanza, más allá de lo que sientes hoy.",ill:{t:"letters",l:[["◯","Silencio"],["◡","Meditación"],["✦","Oración"],["∞","Lo trascendente"]]},
+why:"Vivimos con mucho ruido y velocidad, y muchas veces no nos damos tiempo para escucharnos. El silencio y la meditación calman el cuerpo, ordenan la mente y nos ayudan a observar lo que sentimos sin quedar atrapados/as. Para quienes tienen fe, la oración es además un espacio de encuentro: poner en manos de Dios lo que nos preocupa, agradecer y sentirnos sostenidos/as. Abrirnos a lo trascendente, a algo más grande que nosotros/as, da sentido y esperanza aun en los momentos difíciles. En ese silencio podemos volver a lo esencial.",
+steps:["Busca un lugar y un momento de silencio, aunque sean 5 a 10 minutos. Siéntate cómodo/a y apaga el celular.","Medita: lleva la atención a la respiración. Cuando la mente se vaya, y se va a ir, vuelve con amabilidad.","Si tienes fe, reza con tus palabras: agradece, pide, pon en manos de Dios lo que te pesa. También puedes repetir una oración breve al ritmo de la respiración.","Ábrete a lo trascendente: deja que aparezca lo que te da sentido, aquello que te sostiene más allá de este momento.","Antes de terminar, nota cómo estás ahora y llévate esa calma a tu día."],
+ex:["Inés","Cada mañana, antes de que se levante su familia, se sienta diez minutos junto a la ventana. Respira en silencio, reza una oración breve y deja en manos de Dios lo que le preocupa del día. Dice que es el momento en que se encuentra consigo misma y con Dios, y que el día empieza de otra manera."],
+tip:"Si no eres creyente, tu espacio trascendente puede ser la naturaleza, el arte o los valores que te sostienen. Hay más en la guía Silencio, pausa y calma de Entre Nosotros. Para volver a tu nombre y a tu ser, mira la herramienta 39."},
+{id:"minombre",cat:"cuidar",ico:"firma",n:"Mi nombre, mi ser",s:"Escribirlo, decirlo, escucharlo con cariño",
+tag:"Para cuando la emoción o la crítica te hacen olvidar quién eres.",ill:{t:"letters",l:[["✎","Escribirlo"],["◠","Decirlo"],["◎","Escucharlo"],["♡","De niño/a"]]},
+why:"Nuestro nombre es una de las primeras palabras que nos recibieron en el mundo. Lleva nuestra historia, nuestra familia y nuestra identidad. Cuando alguien nos llama con cariño por nuestro nombre, nos sentimos vistos/as y reconocidos/as. En los momentos difíciles, cuando la emoción, el error o la crítica nos hacen sentir que no valemos, volver al propio nombre nos reconecta con lo esencial: soy alguien valioso/a por lo que soy, no por lo que hago ni por lo que siento hoy. Como dice una de las tarjetas de calma: mi dignidad es mi esencia.",
+steps:["Escríbelo despacio, con tu mejor letra. Puedes repetirlo, adornarlo o dibujar a su alrededor.","Dilo en voz alta, despacio y con cariño, como lo diría alguien que te quiere.","Escúchalo: grábalo con tu voz y escúchalo, o recuerda voces queridas que te nombraban.","Recuerda cómo te llamaban de niño/a: ¿quién te decía así?, ¿en qué momentos?, ¿qué sentías?","Imagina a una persona de afecto, cerca o que ya no está, diciendo tu nombre con amor. Nota qué pasa en tu cuerpo.","Cierra diciéndote: «Soy (tu nombre). Valgo por lo que soy»."],
+ex:["Andrés","Después de un error en el trabajo se repite «soy un inútil». A la noche escribe su nombre en el cuaderno y recuerda que su abuela lo llamaba «Andresito» cuando lo esperaba con la merienda. Imagina su voz diciéndolo y se dice: «Andrés, te equivocaste, pero no eres un inútil». Se le aflojan los hombros."],
+tip:"Si tu nombre te trae recuerdos dolorosos, elige el nombre o el apodo que sientas tuyo, y si lo necesitas, llévalo a la sesión."},
+{id:"manos",cat:"cuidar",ico:"manoab",n:"Mis manos, mis afectos",s:"Gratitud y mi red de apoyo",
+tag:"Para recordar todo lo que has dado y recibido, y a quiénes puedes recurrir.",ill:{t:"letters",l:[["1","Lo que hicieron"],["2","Lo que acariciaron"],["3","Quién las tomó"],["4","Mi red de apoyo"]]},net:true,
+why:"Mirar nuestras manos desde la gratitud nos recuerda una historia: todo lo que escribieron, construyeron, cocinaron y acariciaron; las veces que sostuvieron a alguien y las veces que fueron tomadas con cariño. La gratitud lleva la atención hacia lo que nos sostiene. Y los vínculos son uno de los factores que más protegen la salud emocional: saber que contamos con alguien hace que todo se pueda atravesar mejor. En los momentos difíciles solemos olvidar a quién recurrir; por eso conviene identificar tu red de apoyo antes, aunque sea una sola persona.",
+steps:["Mira tus manos con calma, como si fuera la primera vez: sus líneas, sus marcas, su historia.","Recuerda con gratitud lo que hicieron: lo que escribieron, construyeron, cocinaron, sembraron, acariciaron.","Recuerda las manos que tomaron las tuyas con cariño: ¿quiénes fueron?, ¿quiénes son hoy?","Identifica tu red de apoyo: escribe abajo los nombres de las personas con quienes puedes contar, aunque sea una.","Elige a una y acércate hoy: un mensaje, una llamada, un encuentro."],
+ex:["Rosa","En una noche de soledad se queda mirando sus manos. Recuerda las tortas que hizo para los cumpleaños de sus hijos, las veces que tomó la mano de su madre en el hospital, y la mano de su amiga Marta en el velorio de su marido. Anota tres nombres: Marta, su hija y la vecina. A la mañana siguiente, la llama a Marta para tomar unos mates."],
+tip:"Tu red de apoyo puede incluir familia, amistades, tu comunidad o parroquia, compañeros/as, tu terapeuta. Si sientes que no tienes a nadie, es algo importante para trabajar juntos/as en sesión."}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const svgI=k=>`<svg viewBox="0 0 48 48" aria-hidden="true">${I[k]}</svg>`;
+let favs=[];try{favs=JSON.parse(localStorage.getItem("en-reg-favs")||"[]")}catch(e){}
+const saveF=()=>{try{localStorage.setItem("en-reg-favs",JSON.stringify(favs))}catch(e){}};
+let filter="todas",list=T,cur=0;
+const chips=document.getElementById("chips"),grid=document.getElementById("grid");
+function renderChips(){
+  const items=[["todas","Todas",null],...Object.entries(CATS).map(([k,v])=>[k,v.n,v.c]),["mias","Mis herramientas","#E3B866"]];
+  chips.innerHTML=items.map(([k,n,c])=>`<button class="chip" type="button" data-f="${k}" aria-pressed="${filter===k}">${c?`<i style="background:${c}"></i>`:""}${n}</button>`).join("");
+}
+function renderGrid(){
+  list=filter==="todas"?T:filter==="mias"?T.filter(t=>favs.includes(t.id)):T.filter(t=>t.cat===filter);
+  grid.innerHTML=list.map((t,i)=>`<button class="tool" type="button" data-i="${i}" style="--c:${CATS[t.cat].c}"><span class="num" aria-label="Herramienta ${T.indexOf(t)+1}">${T.indexOf(t)+1}</span>${favs.includes(t.id)?'<span class="fav" aria-label="Es de las mías">♥</span>':""}<div class="ico">${svgI(t.ico)}</div><b>${esc(t.n)}</b><span>${esc(t.s)}</span></button>`).join("");
+  document.getElementById("ttl").textContent=filter==="todas"?"Todas las herramientas":filter==="mias"?"Mis herramientas":CATS[filter].n;
+  document.getElementById("cnt").textContent=list.length+(list.length===1?" herramienta":" herramientas");
+  document.getElementById("empty").hidden=!(filter==="mias"&&!list.length);
+}
+chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;filter=b.dataset.f;renderChips();renderGrid()});
+document.getElementById("introduccion").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;filter=b.dataset.go;renderChips();renderGrid();document.querySelector(".bar").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
+grid.addEventListener("click",e=>{const b=e.target.closest(".tool");if(b)open(+b.dataset.i)});
+/* ilustraciones */
+const C="#F2EBDB",G="#E3B866";
+function ill(t){
+  const k=t.ill,M=innerWidth<600,w=M?400:640,h=200;
+  const base=`<svg class="ill" viewBox="0 0 ${w} ${h}" role="img" aria-label="Ilustración de ${esc(t.n)}">`;
+  if(k.t==="breath")return `<div class="breath" id="br"><div class="orb"><div class="ring"></div><div class="ball" id="ball"></div><div class="lbl" id="bl">Listo/a<small>cuando quieras</small></div></div><p class="cyc" id="bc">${k.p.map(p=>esc(p[0])+" "+p[1]).join(" · ")}</p><button class="btn" type="button" id="bgo">Practicar ahora</button></div>`;
+  if(k.t==="letters"){const n=k.l.length,cw=Math.min(130,(w-40)/n-14),x0=(w-(n*cw+(n-1)*14))/2;
+    return base+k.l.map((l,i)=>{const x=x0+i*(cw+14);return `<g><rect x="${x}" y="22" width="${cw}" height="150" rx="18" fill="rgba(255,255,255,.12)"/><circle cx="${x+cw/2}" cy="80" r="34" fill="${i%2?C:G}"/><text x="${x+cw/2}" y="93" text-anchor="middle" font-family="Gloock,serif" font-size="36" fill="#1D2F33">${esc(l[0])}</text><text x="${x+cw/2}" y="140" text-anchor="middle" font-size="${cw<70?12:cw<100?13:15}" font-weight="600" fill="${C}">${wrap(l[1],x+cw/2,cw<100?11:cw<120?12:16)}</text></g>`}).join("")+"</svg>"}
+  if(k.t==="count"){const L=[["5","ves"],["4","tocas"],["3","escuchas"],["2","hueles"],["1","saboreas"]],st=(w-80)/4;
+    return base+L.map((l,i)=>{const r=Math.min(52,st/2-4)-i*5,x=40+i*st;return `<circle cx="${x}" cy="90" r="${r}" fill="${i%2?C:G}" opacity="${1-i*.08}"/><text x="${x}" y="${90+r*.32}" text-anchor="middle" font-family="Gloock,serif" font-size="${r*.95}" fill="#1D2F33">${l[0]}</text><text x="${x}" y="178" text-anchor="middle" font-size="15" font-weight="600" fill="${C}">${l[1]}</text>`}).join("")+"</svg>"}
+  if(k.t==="semaforo"){const L=[["#6FA56B","Verde","Hablo y resuelvo"],["#E3B866","Amarillo","Freno"],["#D2553A","Rojo","Me retiro"]];
+    return base+`<rect x="80" y="12" width="84" height="178" rx="24" fill="#163842"/>`+L.map((l,i)=>`<circle cx="122" cy="${44+i*56}" r="22" fill="${l[0]}"/><line x1="152" y1="${44+i*56}" x2="230" y2="${44+i*56}" stroke="rgba(242,235,219,.4)" stroke-dasharray="4 5"/><text x="244" y="${40+i*56}" font-size="18" font-weight="700" fill="${C}">${l[1]}</text><text x="244" y="${60+i*56}" font-size="15" fill="${C}" opacity=".85">${l[2]}</text>`).join("")+"</svg>"}
+  if(k.t==="scale"){const W=["Molesto/a","Irritado/a","Enojado/a","Furioso/a"];
+    return base+`<defs><linearGradient id="sg"><stop offset="0" stop-color="${C}"/><stop offset="1" stop-color="#D2553A"/></linearGradient></defs><rect x="30" y="96" width="${w-60}" height="14" rx="7" fill="url(#sg)"/>`+W.map((t,i)=>`<circle cx="${60+i*(w-120)/3}" cy="103" r="${12+i*5}" fill="${G}" opacity="${.6+i*.13}"/><text x="${60+i*(w-120)/3}" y="${i%2?150:68}" text-anchor="middle" font-size="16" font-weight="600" fill="${C}">${t}</text>`).join("")+`<text x="30" y="${M?190:156}" font-size="14" fill="${C}" opacity=".8">Poca intensidad</text><text x="${w-30}" y="${M?190:156}" text-anchor="end" font-size="14" fill="${C}" opacity=".8">Mucha intensidad</text></svg>`}
+  if(k.t==="compare"){const bw=M?172:250,gap=M?16:40,x1=(w-2*bw-gap)/2,x2=x1+bw+gap,n=M?17:24;
+    const box=(x,d,f)=>`<rect x="${x}" y="24" width="${bw}" height="150" rx="18" fill="${f}"/><text x="${x+bw/2}" y="70" text-anchor="middle" font-size="17" font-weight="700" fill="#1D2F33">${wrap(d[0],x+bw/2,n)}</text><text x="${x+bw/2}" y="138" text-anchor="middle" font-size="15" fill="#1D2F33">${wrap(d[1],x+bw/2,n+2)}</text>`;
+    return base+box(x1,k.a,"rgba(242,235,219,.8)")+`<path d="M${x2-gap+3} 99h${gap-10}M${x2-12} 92l6 7-6 7" stroke="${G}" stroke-width="3" fill="none"/>`+box(x2,k.b,G)+"</svg>"}
+  if(k.t==="venn"){const cx=w/2;return base+`<circle cx="${cx-70}" cy="100" r="88" fill="#D9906F" opacity=".75"/><circle cx="${cx+70}" cy="100" r="88" fill="#2E6A78" opacity=".75" style="mix-blend-mode:multiply"/><text x="${cx-112}" y="96" text-anchor="middle" font-size="16" font-weight="700" fill="${C}">Mente</text><text x="${cx-112}" y="116" text-anchor="middle" font-size="16" font-weight="700" fill="${C}">emocional</text><text x="${cx+112}" y="96" text-anchor="middle" font-size="16" font-weight="700" fill="${C}">Mente</text><text x="${cx+112}" y="116" text-anchor="middle" font-size="16" font-weight="700" fill="${C}">racional</text><text x="${cx}" y="96" text-anchor="middle" font-size="16" font-weight="700" fill="${G}">Mente</text><text x="${cx}" y="116" text-anchor="middle" font-size="16" font-weight="700" fill="${G}">sabia</text></svg>`}
+  if(k.t==="list"){const n=k.l.length,rows=Math.ceil(n/2),cw=(w-40)/2,rh=Math.min(46,190/rows);return base+k.l.map((l,i)=>{const c=i<rows?0:1,r=i<rows?i:i-rows,x=20+c*cw,y=8+r*rh;return `<rect x="${x}" y="${y}" width="${cw-10}" height="${rh-6}" rx="12" fill="rgba(255,255,255,.12)"/><circle cx="${x+22}" cy="${y+(rh-6)/2}" r="14" fill="${i%2?C:G}"/><text x="${x+22}" y="${y+(rh-6)/2+6}" text-anchor="middle" font-family="Gloock,serif" font-size="17" fill="#1D2F33">${esc(l[0])}</text><text x="${x+44}" y="${y+(rh-6)/2+5}" font-size="${M?13:15}" font-weight="600" fill="${C}">${esc(l[1])}</text>`}).join("")+"</svg>"}
+  if(k.t==="rows"){return base+k.r.map((r,i)=>{const y=8+i*48;return M?`<rect x="10" y="${y}" width="380" height="42" rx="12" fill="rgba(255,255,255,${i%2?.1:.16})"/><text x="24" y="${y+18}" font-size="14" font-weight="700" fill="${G}">${esc(r[0])} <tspan font-weight="400" fill="${C}" opacity=".8">· ${esc(r[1])}</tspan></text><text x="24" y="${y+35}" font-size="14" font-weight="600" fill="${C}">→ ${esc(r[2])}</text>`:`<rect x="30" y="${y}" width="580" height="40" rx="12" fill="rgba(255,255,255,${i%2?.1:.16})"/><text x="46" y="${y+26}" font-size="16" font-weight="700" fill="${G}">${esc(r[0])}</text><text x="170" y="${y+26}" font-size="16" fill="${C}" opacity=".8">${esc(r[1])}</text><text x="292" y="${y+26}" font-size="16" fill="${C}">→</text><text x="318" y="${y+26}" font-size="16" font-weight="600" fill="${C}">${esc(r[2])}</text>`}).join("")+"</svg>"}
+  const cx=w/2;return base+`<circle cx="${cx}" cy="104" r="92" fill="rgba(255,255,255,.08)"/><circle cx="${cx}" cy="104" r="68" fill="rgba(255,255,255,.12)"/><circle cx="${cx-106}" cy="60" r="6" fill="${G}"/><circle cx="${cx+120}" cy="150" r="9" fill="${G}" opacity=".8"/><circle cx="${cx+132}" cy="56" r="4" fill="${C}"/><circle cx="${cx-130}" cy="150" r="4" fill="${C}"/><g transform="translate(${cx-42} 62) scale(1.75)" stroke="${C}" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[t.ico]}</g></svg>`;
+}
+function wrap(s,x,n){n=n||24;const words=String(s).split(" ");const lines=[];let l="";for(const w of words){if((l+" "+w).trim().length>n&&l){lines.push(l.trim());l=w}else l+=" "+w}lines.push(l.trim());return lines.map((t,i)=>`<tspan x="${x}" dy="${i?20:0}">${esc(t)}</tspan>`).join("")}
+/* respiración guiada */
+let timer=null;
+function stopBreath(){clearTimeout(timer);timer=null}
+function startBreath(t){
+  const ball=document.getElementById("ball"),bl=document.getElementById("bl"),bc=document.getElementById("bc"),go=document.getElementById("bgo");
+  if(timer){stopBreath();ball.style.transition="transform .6s";ball.style.transform="scale(.45)";bl.innerHTML="Pausa<small>cuando quieras</small>";go.textContent="Practicar ahora";return}
+  const P=t.ill.p,total=t.ill.cy;let cyc=0,ph=0,scale=.45;go.textContent="Detener";
+  const red=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const step=()=>{
+    if(ph>=P.length){ph=0;cyc++}
+    if(cyc>=total){bl.innerHTML="Muy bien<small>nota cómo estás</small>";bc.textContent="Terminaste "+total+" ciclos";go.textContent="Repetir";timer=null;ball.style.transition="transform 1s";ball.style.transform="scale(.45)";return}
+    const [lab,sec]=P[ph],l=lab.toLowerCase();
+    if(l.startsWith("inhala")||l.startsWith("un poco"))scale=l.startsWith("un poco")?1:(P[ph+1]&&P[ph+1][0].toLowerCase().startsWith("un poco")?.85:1);
+    else if(l.startsWith("exhala"))scale=.45;
+    ball.style.transition=red?"none":`transform ${sec}s ease-in-out`;ball.style.transform=`scale(${scale})`;
+    let left=sec;const tick=()=>{bl.innerHTML=`${esc(lab)}<small>${left}</small>`;if(left-->1)timer=setTimeout(tick,1000);else timer=setTimeout(()=>{ph++;step()},1000)};
+    bc.textContent=`Ciclo ${cyc+1} de ${total}`;tick();
+  };step();
+}
+/* ficha */
+const dlg=document.getElementById("dlg");
+function open(i){
+  stopBreath();cur=(i+list.length)%list.length;const t=list[cur],c=CATS[t.cat];
+  dlg.style.setProperty("--c",c.c);
+  document.getElementById("dc").textContent="Herramienta "+(T.indexOf(t)+1)+" de "+T.length+" · "+c.n;
+  document.getElementById("dt").textContent=t.n;
+  document.getElementById("dg").textContent=t.tag;
+  document.getElementById("dill").innerHTML=ill(t);
+  document.getElementById("db").innerHTML=`<h3>¿Para qué sirve?</h3><p>${esc(t.why)}</p><h3>Cómo se hace</h3><ol class="steps">${t.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol><h3>Un ejemplo</h3><div class="ex"><p><span class="who">${esc(t.ex[0])}.</span> ${esc(t.ex[1])}</p></div><div class="tip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><span>${esc(t.tip)}</span></div>${t.net?`<h3>Mi red de apoyo</h3><div class="net">${[0,1,2,3].map(n=>`<input data-net="${n}" placeholder="${n===0?"Al menos una persona…":"Otra persona (opcional)"}" aria-label="Persona ${n+1} de mi red de apoyo" value="${esc((LS.get("en-reg-red",[])[n])||"")}">`).join("")}</div><p class="note">Se guarda sólo en este dispositivo.</p>`:""}${t.links?`<div class="row-btns">${t.links.map(l=>`<button class="btn" type="button" data-goto="${l[0]}">${esc(l[1])}</button>`).join("")}</div>`:""}`;
+  const f=document.getElementById("fav");f.textContent=favs.includes(t.id)?"♥ Es de las mías":"♡ Es de las mías";f.setAttribute("aria-pressed",favs.includes(t.id));
+  const go=document.getElementById("bgo");if(go)go.addEventListener("click",()=>startBreath(t));
+  document.getElementById("prev").hidden=document.getElementById("next").hidden=list.length<2;
+  if(!dlg.open)dlg.showModal();
+  dlg.scrollTop=0;document.getElementById("db").scrollIntoView({block:"nearest"});dlg.querySelector(".dh").scrollIntoView({block:"start"});
+  try{history.replaceState(null,"","#"+t.id)}catch(e){}
+}
+document.getElementById("close").addEventListener("click",()=>dlg.close());
+document.getElementById("db").addEventListener("input",e=>{const n=e.target.dataset.net;if(n==null)return;const r=LS.get("en-reg-red",[]);r[+n]=e.target.value;LS.set("en-reg-red",r)});
+document.getElementById("db").addEventListener("click",e=>{const b=e.target.closest("[data-goto]");if(!b)return;if(b.dataset.goto==="music"){document.getElementById("m-btn").click();return}dlg.close();const t=document.getElementById(b.dataset.goto);if(t)t.scrollIntoView()});
+document.getElementById("next").addEventListener("click",()=>open(cur+1));
+document.getElementById("prev").addEventListener("click",()=>open(cur-1));
+document.getElementById("fav").addEventListener("click",()=>{const id=list[cur].id;favs=favs.includes(id)?favs.filter(x=>x!==id):[...favs,id];saveF();const f=document.getElementById("fav");f.textContent=favs.includes(id)?"♥ Es de las mías":"♡ Es de las mías";if(filter!=="mias")renderGrid()});
+dlg.addEventListener("close",()=>{stopBreath();if(filter==="mias")renderGrid();try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}});
+dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener("keydown",e=>{if(e.key==="ArrowRight")open(cur+1);if(e.key==="ArrowLeft")open(cur-1)});
+renderChips();renderGrid();
+/* ===== almacenamiento ===== */
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+const $=id=>document.getElementById(id);
+/* ===== mapa del sitio ===== */
+{const menu=$("menu");
+$("m-cats").innerHTML=Object.entries(CATS).map(([k,v])=>`<button type="button" data-f="${k}"><i style="background:${v.c}"></i>${v.n}</button>`).join("");
+$("menu-btn").addEventListener("click",()=>menu.showModal());
+$("menu-x").addEventListener("click",()=>menu.close());
+menu.addEventListener("click",e=>{if(e.target===menu){menu.close();return}
+  const f=e.target.closest("[data-f]");if(f){filter=f.dataset.f;renderChips();renderGrid();menu.close();document.getElementById("herramientas").scrollIntoView();return}
+  const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();menu.close();const t=document.querySelector(a.getAttribute("href"));if(t)t.scrollIntoView()}});
+}
+
+const copyTxt=(txt,btn)=>{const old=btn.textContent;const done=ok=>{btn.textContent=ok?"¡Copiado!":"No se pudo copiar";setTimeout(()=>btn.textContent=old,1800)};try{navigator.clipboard.writeText(txt).then(()=>done(true),()=>done(false))}catch(e){done(false)}};
+const pad=n=>String(n).padStart(2,"0");
+const dkey=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const fmtD=k=>{const [y,m,d]=k.split("-").map(Number);const t=new Date(y,m-1,d).toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long"});return t.charAt(0).toUpperCase()+t.slice(1)};
+const pillsHTML=(arr,sel)=>arr.map(a=>`<button type="button" class="pill" data-v="${esc(a)}" aria-pressed="${sel.includes(a)}">${esc(a)}</button>`).join("");
+
+/* ===== registro ===== */
+const EMO=["Alegría","Tristeza","Miedo","Enojo","Vergüenza / culpa","Calma / afecto"];
+const BODY=["Corazón acelerado","Nudo en la garganta","Presión en el pecho","Tensión en hombros o mandíbula","Calor en la cara","Estómago revuelto","Ganas de llorar","Cansancio"];
+const WORDS=["contento/a","entusiasmado/a","orgulloso/a","agradecido/a","aliviado/a","desanimado/a","decepcionado/a","nostálgico/a","solo/a","abatido/a","preocupado/a","nervioso/a","inseguro/a","asustado/a","angustiado/a","molesto/a","frustrado/a","irritado/a","indignado/a","resentido/a","avergonzado/a","expuesto/a","culpable","arrepentido/a","humillado/a","tranquilo/a","seguro/a","cariñoso/a","conectado/a","en paz"];
+let rEmo=[],rBody=[],log=LS.get("en-reg-log",[]);
+$("r-tool").innerHTML=`<option value="">Ninguna</option>`+T.map((t,i)=>`<option value="${esc(t.n)}">${i+1}. ${esc(t.n)}</option>`).join("");
+const drawPills=()=>{$("r-emo").innerHTML=pillsHTML(EMO,rEmo)};
+$("r-emo").addEventListener("click",e=>{const b=e.target.closest(".pill");if(!b)return;const v=b.dataset.v;rEmo=rEmo.includes(v)?rEmo.filter(x=>x!==v):[...rEmo,v];drawPills()});
+["r-i1","r-i2"].forEach(id=>$(id).addEventListener("input",()=>$(id+"v").textContent=$(id).value));
+function weekSummary(){
+  const since=Date.now()-7*864e5,w=log.filter(r=>r.t>=since);
+  if(!w.length)return {w,txt:"Todavía no hay registros esta semana."};
+  const cnt={};w.forEach(r=>r.emo.forEach(e=>cnt[e]=(cnt[e]||0)+1));
+  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
+  const avg=a=>(a.reduce((s,x)=>s+x,0)/a.length).toFixed(1);
+  const tl={};w.filter(r=>r.tool).forEach(r=>(tl[r.tool]=tl[r.tool]||[]).push(r.i1-r.i2));
+  const best=Object.entries(tl).map(([k,v])=>[k,+avg(v)]).sort((a,b)=>b[1]-a[1])[0];
+  return {w,top:top?top[0]:"—",a1:avg(w.map(r=>r.i1)),a2:avg(w.map(r=>r.i2)),best};
+}
+function drawLog(){
+  const S=weekSummary();
+  $("r-sum").innerHTML=!S.w.length?`<p class="note" style="margin:0 0 6px">${S.txt}</p>`:`<div class="stats"><div class="stat"><b>${S.w.length}</b><span>registros en 7 días</span></div><div class="stat"><b>${esc(S.top)}</b><span>emoción más frecuente</span></div><div class="stat"><b>${S.a1} → ${S.a2}</b><span>intensidad promedio antes → después</span></div><div class="stat"><b>${S.best?esc(S.best[0]):"—"}</b><span>${S.best?"la herramienta que más te ayudó (−"+S.best[1]+")":"anota qué herramienta usas"}</span></div></div>`;
+  $("r-log").innerHTML=log.length?log.slice(0,5).map(r=>`<li><div><b>${esc(r.emo.join(", ")||"Sin emoción")}${r.word?" · "+esc(r.word):""}</b> ${r.i1} → ${r.i2}<small>${esc(new Date(r.t).toLocaleDateString("es-AR",{weekday:"short",day:"numeric",month:"short"}))}${r.sit?" · "+esc(r.sit):""}${r.tool?" · "+esc(r.tool):""}</small></div><button type="button" data-del="${r.t}" aria-label="Borrar registro">×</button></li>`).join(""):`<li><div><small>Tus registros van a aparecer aquí.</small></div></li>`;
+  $("r-wa").href="https://wa.me/5493416601847?text="+encodeURIComponent(sumText());
+}
+function sumText(){
+  const S=weekSummary();if(!S.w.length)return "Hola Eric, te comparto mi registro emocional: todavía no tengo registros esta semana.";
+  return "Mi registro emocional · últimos 7 días\n"+`Registros: ${S.w.length} · Emoción más frecuente: ${S.top} · Intensidad promedio: ${S.a1} → ${S.a2}`+(S.best?` · Lo que más me ayudó: ${S.best[0]}`:"")+"\n\n"+S.w.map(r=>`• ${new Date(r.t).toLocaleDateString("es-AR",{weekday:"short",day:"numeric"})}: ${r.emo.join(", ")}${r.word?" ("+r.word+")":""} ${r.i1}→${r.i2}${r.sit?" | Pasó: "+r.sit:""}${r.th?" | Pensé: "+r.th:""}${r.body&&r.body.length?" | Cuerpo: "+r.body.join(", "):""}${r.tool?" | Usé: "+r.tool:""}${r.learn?" | Me llevo: "+r.learn:""}`).join("\n");
+}
+$("regf").addEventListener("submit",e=>{e.preventDefault();
+  if(!rEmo.length){$("r-msg").textContent="Elige al menos una emoción.";return}
+  log.unshift({t:Date.now(),emo:rEmo,word:"",sit:$("r-sit").value.trim(),th:$("r-th").value.trim(),body:[],i1:+$("r-i1").value,i2:+$("r-i2").value,tool:$("r-tool").value,learn:""});
+  const ok=LS.set("en-reg-log",log);rEmo=[];rBody=[];e.target.reset();$("r-i1v").textContent=7;$("r-i2v").textContent=4;drawPills();drawLog();
+  $("r-msg").textContent=ok?"Guardado. Bien hecho por frenar a mirarte.":"Se guardó por ahora, pero este navegador no permite conservarlo: copia el resumen antes de cerrar.";
+});
+$("r-log").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;log=log.filter(r=>r.t!==+b.dataset.del);LS.set("en-reg-log",log);drawLog()});
+$("r-copy").addEventListener("click",e=>copyTxt(sumText(),e.currentTarget));
+drawPills();drawLog();
+
+/* ===== cuaderno ===== */
+const Q=["¿Qué emoción me acompañó más hoy? ¿Qué me quiso decir?","¿Qué situación me movilizó hoy y cómo respondí?","¿Qué hice hoy para cuidarme?","Si mi día fuera un clima, ¿cuál sería? ¿Por qué?","¿Qué me hubiera gustado decir y no dije?","¿Qué le diría a un amigo/a que hubiera tenido mi día?","¿En qué parte del cuerpo sentí hoy mis emociones?","¿Qué pequeño momento de hoy quiero recordar?","¿Qué me preocupa y qué parte de eso depende de mí?","¿Con quién me sentí cerca hoy? ¿Con quién lejos?","¿Qué aprendí hoy sobre mí?","¿Qué necesito para mañana?","¿Cómo está mi batería social hoy? ¿Qué me recarga?","¿Qué pensamiento se repitió hoy? ¿Hay otra forma de mirarlo?","¿De qué me siento orgulloso/a hoy, aunque sea algo pequeño?","¿Qué estoy intentando controlar que no depende de mí?"];
+const MOOD=["En paz","Contento/a","Cansado/a","Triste","Ansioso/a","Enojado/a","Agradecido/a","Confundido/a"];
+let nb=LS.get("en-reg-diario",{}),nDay=new Date();nDay.setHours(12,0,0,0);
+const doy=d=>Math.floor((d-new Date(d.getFullYear(),0,0))/864e5);
+const today=dkey(new Date());
+function nbLoad(){
+  const k=dkey(nDay),e=nb[k]||{};
+  $("n-date").textContent=k===today?"Hoy, "+fmtD(k).toLowerCase():fmtD(k);
+  $("n-next").disabled=k>=today;
+  const qi=e.q!=null?e.q:doy(nDay)%Q.length;$("n-q").textContent=Q[qi];$("n-q").dataset.i=qi;
+  $("n-txt").value=e.txt||"";["n-g1","n-g2","n-g3"].forEach((id,i)=>$(id).value=(e.g||[])[i]||"");
+  $("n-mood").innerHTML=pillsHTML(MOOD,e.mood?[e.mood]:[]);
+  $("n-saved").textContent="";
+  const n=Object.values(nb).filter(x=>x.txt||x.mood).length;$("n-count").textContent=n?`Llevas ${n} ${n===1?"día escrito":"días escritos"}.`:"";
+}
+let nT=null;
+function nbSave(){
+  const k=dkey(nDay),mood=$("n-mood").querySelector('[aria-pressed=true]');
+  nb[k]={q:+$("n-q").dataset.i,txt:$("n-txt").value,g:["n-g1","n-g2","n-g3"].map(id=>$(id).value),mood:mood?mood.dataset.v:""};
+  const ok=LS.set("en-reg-diario",nb);$("n-saved").textContent=ok?" · guardado":" · no se pudo guardar en este navegador";
+}
+const nbLater=()=>{clearTimeout(nT);nT=setTimeout(nbSave,500)};
+["n-txt","n-g1","n-g2","n-g3"].forEach(id=>$(id).addEventListener("input",nbLater));
+$("n-mood").addEventListener("click",e=>{const b=e.target.closest(".pill");if(!b)return;const on=b.getAttribute("aria-pressed")==="true";$("n-mood").querySelectorAll(".pill").forEach(p=>p.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed",String(!on));nbSave()});
+$("n-other").addEventListener("click",()=>{const i=(+$("n-q").dataset.i+1)%Q.length;$("n-q").textContent=Q[i];$("n-q").dataset.i=i;nbSave()});
+$("n-prev").addEventListener("click",()=>{nbSave();nDay.setDate(nDay.getDate()-1);nbLoad()});
+$("n-next").addEventListener("click",()=>{nbSave();nDay.setDate(nDay.getDate()+1);nbLoad()});
+$("n-copy").addEventListener("click",e=>{const k=dkey(nDay),x=nb[k]||{};const g=(x.g||[]).filter(Boolean);copyTxt(`${fmtD(k)}\n${x.mood?"Me siento: "+x.mood+"\n":""}${$("n-q").textContent}\n\n${x.txt||""}${g.length?"\n\nHoy agradezco: "+g.join(" · "):""}`,e.currentTarget)});
+nbLoad();
+
+/* ===== ABC ===== */
+const abcTxt=()=>["A · Qué pasó: ","B · Qué pensé: ","C · Qué sentí e hice: ","D · Otra forma de verlo: ","E · Cómo me siento ahora: "].map((l,i)=>l+$("a-"+"abcde"[i]).value).join("\n");
+$("a-copy").addEventListener("click",e=>copyTxt("Mi ABC\n"+abcTxt(),e.currentTarget));
+$("a-nb").addEventListener("click",e=>{if(typeof unfold==="function")unfold("cuaderno");nDay=new Date();nDay.setHours(12,0,0,0);nbLoad();const t=$("n-txt");t.value=(t.value?t.value+"\n\n":"")+"Mi ABC\n"+abcTxt();nbSave();e.currentTarget.textContent="¡Listo! Está en tu cuaderno de hoy"});
+
+/* ===== distorsiones ===== */
+const DIST=[["Todo o nada","«Si no me sale perfecto, es un fracaso.»","¿Hay puntos intermedios entre perfecto y fracaso?"],["Sobregeneralización","«Siempre me pasa lo mismo. Nunca me sale nada.»","¿Siempre? ¿Nunca? ¿Recuerdo alguna excepción?"],["Filtro mental","Entre diez comentarios buenos, me quedo sólo con el malo.","¿Qué estoy dejando afuera de la foto?"],["Descalificar lo positivo","«Me felicitaron por compromiso, no cuenta.»","¿Y si lo que salió bien también fuera real?"],["Leer la mente y adivinar el futuro","«Seguro piensa que soy aburrido/a.» «Me va a ir mal.»","¿Lo sé o lo supongo? ¿Puedo preguntarlo?"],["Catastrofizar","«Si me equivoco en la reunión, es el fin.»","¿Qué es lo más probable que pase? ¿Podría afrontarlo?"],["Razonamiento emocional","«Me siento un/a inútil, entonces lo soy.»","Sentirlo, ¿lo convierte en un hecho?"],["Los «debería»","«Debería poder con todo. No tendría que sentirme así.»","¿Qué pasa si lo cambio por «me gustaría»?"],["Etiquetar","«Soy un desastre.» «Es un egoísta.»","¿Estoy juzgando a una persona entera por una conducta?"],["Personalizar y culpar","«Está de mal humor por algo que hice yo.»","¿Qué otras causas puede tener? ¿Qué parte depende de mí?"]];
+$("dist").innerHTML=DIST.map(d=>`<div><b>${d[0]}</b><i>${d[1]}</i><span>${d[2]}</span></div>`).join("");
+
+$("app-copy").addEventListener("click",e=>copyTxt("https://entrenos-gwfs.vercel.app",e.currentTarget));
+/* ===== C.A.P.O. ===== */
+const CAPO=[["C","Cantidad","#B35A33",["¿Cuánto trabajo, tareas y roles estoy asumiendo?","¿Todo es importante? ¿Todo es necesario? ¿Todo es urgente?","¿Todo es mi responsabilidad?","¿Qué puedo dejar o postergar?"]],["A","Actitud","#9C7A3C",["¿Cómo puedo «pararme» diferente ante la realidad?","¿Puedo pensar un poco más en positivo?","¿Puedo ir creativamente más allá de la queja?","¿Puedo tolerar los límites o errores?"]],["P","Palabra","#2E6A78",["¿En quién puedo confiar?","¿En qué espacios puedo expresar mi mundo interior?","¿Dónde no temo la crítica o el juicio?","¿Qué vínculos me hacen sentir aceptado/a sin condiciones?"]],["O","Oxígeno","#6B7F4E",["¿Qué actividades significan para mí recreación?","¿Cuándo puedo correrme del «tengo que»?","¿Cómo recobro fuerzas y esperanzas?","Por ejemplo: deporte, arte, amistades, aire libre."]]];
+$("capo").innerHTML=CAPO.map(c=>`<article style="--c:${c[2]}"><span class="lt">${c[0]}</span><h4>${c[1]}</h4><ul>${c[3].map(q=>`<li>${q}</li>`).join("")}</ul></article>`).join("");
+let my=LS.get("en-reg-capo",{});
+const drawMy=()=>{$("mycapo").innerHTML=CAPO.map(c=>{const v=my[c[0]]||{};return `<div class="ca" style="--c:${c[2]}"><b><i>${c[0]}</i>${c[1]}</b><div class="rate" role="group" aria-label="Cómo estoy en ${c[1]}">${[1,2,3,4,5].map(n=>`<button type="button" data-a="${c[0]}" data-n="${n}" aria-pressed="${v.r===n}">${n}</button>`).join("")}</div><input data-ch="${c[0]}" value="${esc(v.ch||"")}" placeholder="Un cambio pequeño que puedo hacer" aria-label="Cambio pequeño en ${c[1]}"></div>`}).join("")};
+drawMy();
+$("mycapo").addEventListener("click",e=>{const b=e.target.closest("[data-n]");if(!b)return;const k=b.dataset.a;my[k]=Object.assign({},my[k],{r:+b.dataset.n});LS.set("en-reg-capo",my);b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)))});
+$("mycapo").addEventListener("input",e=>{const k=e.target.dataset.ch;if(!k)return;my[k]=Object.assign({},my[k],{ch:e.target.value});LS.set("en-reg-capo",my)});
+$("capo-copy").addEventListener("click",e=>copyTxt("Mi C.A.P.O.\n"+CAPO.map(c=>{const v=my[c[0]]||{};return `${c[1]}: ${v.r?v.r+"/5":"—"}${v.ch?" · Cambio: "+v.ch:""}`}).join("\n"),e.currentTarget));
+$("go-mias").addEventListener("click",()=>{filter="mias";renderChips();renderGrid();document.getElementById("herramientas").scrollIntoView()});
+/* ===== etapas del cambio ===== */
+{const ST=[["Precontemplación","«No tengo un problema.»","Todavía no veo la necesidad de cambiar, o no creo que pueda.","Informarme y escuchar a otros, sin presión.","#C9B79C"],["Contemplación","«Quizás debería…, pero…»","Veo pros y contras; estoy en duda.","Hacer la balanza: qué gano y qué pierdo si cambio.","#E3B866"],["Preparación","«Voy a empezar.»","Decido y armo un plan concreto.","Fijar una fecha, armar un plan y contarlo.","#D9906F"],["Acción","«Lo estoy haciendo.»","Pongo en práctica el cambio.","Dar pasos pequeños, registrar avances y pedir apoyo.","#B35A33"],["Mantenimiento","«Lo sostengo.»","Consolido el cambio en el tiempo.","Anticipar situaciones de riesgo y cuidar lo logrado.","#2E6A78"]];
+const g=$("steps"),W=112,H=56,x0=40,yb=360;
+g.innerHTML=ST.map((st,i)=>{const x=x0+i*W,h=H*(i+1),y=yb-h,dk=i>2;return `<g class="st" tabindex="0" role="button" data-i="${i}" aria-label="Etapa ${i+1}: ${st[0]}"><rect x="${x}" y="${y}" width="${W}" height="${h}" fill="${st[4]}" rx="6"/><text x="${x+W/2}" y="${y+26}" text-anchor="middle" font-family="Gloock,serif" font-size="24" fill="${dk?"#fff":"#1D2F33"}">${i+1}</text><text class="stn" x="${x+W/2}" y="${y+46}" text-anchor="middle" font-size="${st[0].length>12?11.5:13}" font-weight="700" fill="${dk?"#fff":"#1D2F33"}">${st[0]}</text></g>`}).join("")+`<path d="M${x0-20} ${yb}H${x0+5*W+20}" stroke="currentColor" stroke-width="3"/>`;
+$("st-leg").innerHTML=ST.map((st,i)=>`<button type="button" data-i="${i}">${i+1}. ${st[0]}</button>`).join("");
+$("st-leg").addEventListener("click",e=>{const b=e.target.closest("button");if(b)pick(+b.dataset.i)});
+const pick=i=>{const st=ST[i];g.querySelectorAll(".st").forEach((n,k)=>n.classList.toggle("on",k===i));$("st-leg").querySelectorAll("button").forEach((b,k)=>b.setAttribute("aria-pressed",String(k===i)));
+  $("walker").setAttribute("transform",`translate(${x0+i*W+W/2} ${yb-H*(i+1)})`);
+  $("stage").innerHTML=`<p class="kick2">Escalón ${i+1} de 5</p><h3>${st[0]}</h3><p class="sq">${st[1]}</p><p>${st[2]}</p><div class="shelp"><b>Qué ayuda:</b> ${st[3]}</div>`+(i===4?`<p class="note">Si en algún momento bajas un escalón, no vuelves a cero: es parte del camino, y cada vuelta enseña algo.</p>`:"");
+  try{localStorage.setItem("en-reg-etapa",String(i))}catch(e){}};
+g.addEventListener("click",e=>{const n=e.target.closest(".st");if(n)pick(+n.dataset.i)});
+g.addEventListener("keydown",e=>{const n=e.target.closest(".st");if(n&&(e.key==="Enter"||e.key===" ")){e.preventDefault();pick(+n.dataset.i)}});
+let ini=1;try{const v=localStorage.getItem("en-reg-etapa");if(v!==null)ini=+v}catch(e){}
+pick(ini);}
+/* ===== batería ===== */
+const batT=v=>v>=80?["#6FA56B","Batería llena: es un buen momento para encuentros y conversaciones."]:v>=50?["#9DB46A","Bien: puedes compartir, pero registra cuándo empieza a bajar."]:v>=30?["#E3B866","A mitad: elige los encuentros que más te importan y reserva un rato para ti."]:["#D2553A","Batería baja: date permiso para recargar. Avisa sin culpa y cuídate hoy."];
+const drawBat=()=>{const v=+$("b-lvl").value,[c,t]=batT(v);$("b-fill").style.width=v+"%";$("b-fill").style.background=c;$("b-txt").textContent=v+" % · "+t};
+$("b-lvl").addEventListener("input",drawBat);drawBat();
+
+/* ===== libros ===== */
+const BOOKS=[["Permiso para sentir","Marc Brackett","Cómo reconocer, nombrar y regular las emociones, desde el Centro de Inteligencia Emocional de Yale.","#B35A33"],["Agilidad emocional","Susan David","Por qué es mejor abrirse a las emociones difíciles que pelearlas, y cómo actuar según tus valores.","#2E6A78"],["Atlas del corazón","Brené Brown","Un mapa de 87 emociones y experiencias para ponerle nombre preciso a lo que sentimos.","#9C7A3C"],["La vida secreta del cerebro","Lisa Feldman Barrett","Cómo se construyen las emociones: una mirada actual desde la neurociencia.","#1F4955"],["Manual práctico de terapia dialéctico conductual","M. McKay, J. Wood y J. Brantley","Ejercicios de DBT para la tolerancia al malestar, la regulación emocional y los vínculos.","#A2683A"],["Sentirse bien","David D. Burns","El clásico de la terapia cognitiva: distorsiones cognitivas y cómo cambiar los pensamientos que nos hacen sufrir.","#6B7F4E"],["El poder de los introvertidos","Susan Cain","Sobre la batería social y el valor de los temperamentos más reservados en un mundo que no para de hablar.","#2E6A78"],["El don de la sensibilidad","Elaine N. Aron","Para las personas altamente sensibles: cómo entender y cuidar una forma intensa de sentir.","#B35A33"]];
+$("books").innerHTML=BOOKS.map(b=>`<div class="book" style="--c:${b[3]}"><div class="spine"><i></i></div><div><b>${b[0]}</b><em>${b[1]}</em><span>${b[2]}</span></div></div>`).join("");
+
+/* ===== música: se genera una vez como audio y se reproduce en un <audio> (suena aunque el iPhone esté en silencio) ===== */
+const hz=m=>440*Math.pow(2,(m-69)/12);
+const CH=[[45,52,57,60],[41,48,53,57],[48,55,60,64],[43,50,55,59]];
+const MEL=[[57,60,64,52],[57,60,53,65],[60,64,55,67],[55,59,62,50]];
+const SR=22050,LOOP=64,TAIL=6;
+let player=null,musOn=false,blobURL=null,rendering=null;window.__mus=()=>blobURL;
+function wavURL(buf){const n=buf.length,d=new DataView(new ArrayBuffer(44+n*2)),w=(o,s)=>{for(let i=0;i<s.length;i++)d.setUint8(o+i,s.charCodeAt(i))};
+  w(0,"RIFF");d.setUint32(4,36+n*2,true);w(8,"WAVE");w(12,"fmt ");d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,SR,true);d.setUint32(28,SR*2,true);d.setUint16(32,2,true);d.setUint16(34,16,true);w(36,"data");d.setUint32(40,n*2,true);
+  for(let i=0;i<n;i++){const v=Math.max(-1,Math.min(1,buf[i]));d.setInt16(44+i*2,v<0?v*32768:v*32767,true)}
+  return URL.createObjectURL(new Blob([d],{type:"audio/wav"}))}
+function silentURL(){const n=SR/10;return wavURL(new Float32Array(n))}
+async function render(){
+  const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+  const ctx=new OC(1,SR*(LOOP+TAIL),SR);
+  const out=ctx.createGain(),rev=ctx.createConvolver(),wet=ctx.createGain(),dry=ctx.createGain();
+  const len=SR*3.5,ib=ctx.createBuffer(1,len,SR),id=ib.getChannelData(0);let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  for(let i=0;i<len;i++)id[i]=(rnd()*2-1)*Math.pow(1-i/len,2.6);
+  rev.buffer=ib;wet.gain.value=.6;dry.gain.value=.55;out.gain.value=.9;out.connect(dry).connect(ctx.destination);out.connect(rev).connect(wet).connect(ctx.destination);
+  /* cuerdas de fondo: grave, oscuro y suave */
+  const pad=(notes,t)=>notes.forEach((n,k)=>{const o=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain();o.type="sawtooth";o.frequency.value=hz(n-12*(k===0?1:0));o.detune.value=(rnd()-.5)*10;f.type="lowpass";f.frequency.value=650;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.018,t+3);g.gain.linearRampToValueAtTime(.014,t+6.5);g.gain.linearRampToValueAtTime(0,t+10);o.connect(f).connect(g).connect(out);o.start(t);o.stop(t+10.2)});
+  /* chelo: dos sierras apenas desafinadas, filtro cálido, vibrato que entra despacio y arco que crece */
+  const cello=(n,t,d)=>{const f0=hz(n),g=ctx.createGain(),lp=ctx.createBiquadFilter(),body=ctx.createBiquadFilter(),lfo=ctx.createOscillator(),lg=ctx.createGain();
+    lp.type="lowpass";lp.frequency.setValueAtTime(700,t);lp.frequency.linearRampToValueAtTime(1300,t+d*.5);lp.frequency.linearRampToValueAtTime(800,t+d);lp.Q.value=.6;
+    body.type="peaking";body.frequency.value=260;body.gain.value=4;body.Q.value=1;
+    lfo.frequency.value=5.1;lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(f0*.0045,t+Math.min(1.2,d*.4));
+    [-4,4].forEach(dt=>{const o=ctx.createOscillator();o.type="sawtooth";o.frequency.value=f0;o.detune.value=dt;lfo.connect(lg).connect(o.frequency);o.connect(lp);o.start(t);o.stop(t+d+1.6)});
+    lp.connect(body).connect(g).connect(out);
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.075,t+.7);g.gain.linearRampToValueAtTime(.09,t+d*.55);g.gain.linearRampToValueAtTime(.06,t+d);g.gain.linearRampToValueAtTime(0,t+d+1.4);
+    lfo.start(t);lfo.stop(t+d+1.6)};
+  const bass=(n,t)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type="sine";o.frequency.value=hz(n-12);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+1.5);g.gain.linearRampToValueAtTime(0,t+8.5);o.connect(g).connect(out);o.start(t);o.stop(t+8.6)};
+  const RH=[[4,4],[3,2,3],[8],[2,2,4],[5,3]];
+  for(let k=0;k<LOOP/8;k++){const t=k*8,c=CH[k%CH.length],m=MEL[k%MEL.length];pad(c.slice(1),t);bass(c[0],t);
+    const r=RH[Math.floor(rnd()*RH.length)];let tt=t+.3;r.forEach((d,i)=>{cello(m[(i+Math.floor(rnd()*2))%m.length],tt,d-.25);tt+=d})}
+  const res=await new Promise((ok,ko)=>{ctx.oncomplete=e=>ok(e.renderedBuffer);const p=ctx.startRendering();if(p&&p.then)p.then(ok,ko)});
+  const all=res.getChannelData(0),L=SR*LOOP,loop=new Float32Array(L);
+  loop.set(all.subarray(0,L));for(let i=0;i<SR*TAIL;i++)loop[i]+=all[L+i];   /* la cola de la reverb se suma al comienzo: el loop no se corta */
+  let pk=0;for(let i=0;i<L;i++)pk=Math.max(pk,Math.abs(loop[i]));if(pk>0)for(let i=0;i<L;i++)loop[i]*=.8/pk;
+  return wavURL(loop);
+}
+function setBtn(state){const b=$("m-btn");b.setAttribute("aria-pressed",String(state==="on"));$("m-lbl").textContent=state==="on"?"Pausar":state==="load"?"Preparando…":"Música";b.setAttribute("aria-label",state==="on"?"Pausar música":"Encender música instrumental")}
+function showPop(){$("m-pop").hidden=false;clearTimeout(window.__mp);window.__mp=setTimeout(()=>$("m-pop").hidden=true,7000)}
+$("m-btn").addEventListener("click",()=>{
+  if(!player){player=new Audio();player.loop=true;player.preload="auto";player.setAttribute("playsinline","");player.volume=$("m-vol").value/100}
+  if(musOn){player.pause();musOn=false;setBtn("off");$("m-pop").hidden=true;return}
+  musOn=true;
+  if(blobURL){player.play().then(()=>{setBtn("on");showPop()},err=>{musOn=false;setBtn("off");musFail()});return}
+  /* desbloquear el reproductor dentro del toque, con un silencio, mientras se prepara la música */
+  player.src=silentURL();const unlock=player.play();if(unlock&&unlock.catch)unlock.catch(()=>{});
+  setBtn("load");
+  rendering=rendering||render();
+  rendering.then(url=>{blobURL=url;if(!musOn){setBtn("off");return}player.src=url;player.loop=true;return player.play().then(()=>{setBtn("on");showPop()})}).catch(()=>{musOn=false;setBtn("off");musFail()});
+});
+function musFail(){$("m-pop").hidden=false;$("m-pop").querySelector("p").innerHTML="<b>No se pudo reproducir la música aquí.</b><br>Puedes escucharla en Spotify con el enlace de abajo.";}
+$("m-x").addEventListener("click",()=>{$("m-pop").hidden=true;clearTimeout(window.__mp)});
+$("m-pop").addEventListener("pointerenter",()=>clearTimeout(window.__mp));
+$("m-vol").addEventListener("input",()=>{if(player)player.volume=$("m-vol").value/100});
+
+
+/* ===== secciones plegables ===== */
+const FOLD=["introduccion","registro","cuaderno","entender","estres","cambio","consultar","lecturas"];
+const unfold=id=>{const b=document.querySelector(`#${id} .fold-btn`);if(b&&b.getAttribute("aria-expanded")==="false")b.click()};
+FOLD.forEach(id=>{const sec=document.getElementById(id);if(!sec)return;const w=sec.querySelector(".w");const anchor=w.querySelector(".sec-lead")||w.querySelector(".i-head");if(!anchor)return;
+  const body=document.createElement("div");body.className="fold-body";body.id="fb-"+id;body.hidden=true;
+  let n=anchor.nextSibling;while(n){const nx=n.nextSibling;body.appendChild(n);n=nx}
+  const btn=document.createElement("button");btn.type="button";btn.className="fold-btn";btn.setAttribute("aria-expanded","false");btn.setAttribute("aria-controls",body.id);btn.innerHTML='<span>Desplegar</span><i aria-hidden="true">▾</i>';
+  btn.addEventListener("click",()=>{const open=btn.getAttribute("aria-expanded")==="true";btn.setAttribute("aria-expanded",String(!open));body.hidden=open;btn.querySelector("span").textContent=open?"Desplegar":"Plegar";if(open)sec.scrollIntoView({block:"start"})});
+  anchor.after(btn);btn.after(body);
+  const h=w.querySelector("h2");if(h){h.style.cursor="pointer";h.addEventListener("click",()=>btn.click())}});
+document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a){const id=a.getAttribute("href").slice(1);if(FOLD.includes(id))unfold(id)}
+  const g=e.target.closest("[data-goto]");if(g&&FOLD.includes(g.dataset.goto))unfold(g.dataset.goto)},true);
+const h=location.hash.slice(1),hi=T.findIndex(t=>t.id===h);if(hi>=0)open(hi);
+}
+</script>
+</body>
+</html>
