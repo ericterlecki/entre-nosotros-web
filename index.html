@@ -262,8 +262,9 @@ section.block + section.block{border-top:1px solid var(--line)}
 .pe-index{list-style:none;margin:24px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .pe-index a{display:inline-block;font-size:.88rem;padding:7px 14px;border-radius:999px;border:1px solid var(--line);text-decoration:none;color:var(--fg)}
 .pe-index a:hover{border-color:var(--accent);color:var(--accent)}
-.ig-nav{display:inline-flex;flex:none;width:40px;height:40px;align-items:center;justify-content:center;border-radius:10px;border:1px solid rgba(242,235,219,.35);color:#F2EBDB;margin-right:8px}.ig-nav svg{width:21px;height:21px}.ig-nav:hover{border-color:#F2EBDB}
+.ig-nav{display:inline-flex;flex:none;width:40px;height:40px;align-items:center;justify-content:center;border-radius:10px;border:1px solid rgba(242,235,219,.35);color:#F2EBDB;margin-right:8px}.ig-nav svg{width:21px;height:21px}.wa-nav{color:#fff;background:#25D366;border-color:#25D366}.ig-nav:hover{border-color:#F2EBDB}
 .igi{width:30px;height:30px;border-radius:8px;flex:none;display:inline-grid;place-items:center;color:#fff;background:linear-gradient(135deg,#F2A65A,#C13584 55%,#5851DB)}.igi svg{width:18px;height:18px}.igi.big{width:36px;height:36px}
+@media (max-width:480px){.nav .cta-mini{display:none}.ig-nav:not(.wa-nav){display:none}}
 .re-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;margin:26px 0 8px;padding:20px 22px;border-radius:20px;background:var(--petrol);color:#F2EBDB;text-decoration:none;box-shadow:0 18px 40px -26px rgba(22,56,66,.7)}
 .re-card:hover{transform:translateY(-2px)}
 .re-ico{width:58px;height:58px;border-radius:16px}
@@ -642,6 +643,7 @@ footer .wrap{padding-bottom:calc(22px + 64px)}
       <ul class="s-results" id="s-res" role="listbox" hidden></ul>
     </form>
     <a class="ig-nav" href="https://www.instagram.com/entrenosotros.psicoterapia/" target="_blank" rel="noopener" aria-label="Instagram de Entre Nosotros" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.3" fill="currentColor"/></svg></a>
+    <a class="ig-nav wa-nav" href="https://wa.me/5493416601847?text=Hola%20Eric%2C%20te%20escribo%20desde%20Entre%20Nosotros." target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.9 5-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.9a8.1 8.1 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.1 8.1 0 1 1 12 20.1zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg></a>
     <a class="cta-mini" href="https://wa.me/5493416601847?text=Hola%20Eric%2C%20quisiera%20consultar%20por%20un%20turno." target="_blank" rel="noopener">Pedir turno</a>
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>
