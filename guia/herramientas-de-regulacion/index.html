@@ -497,6 +497,7 @@ dialog::backdrop{background:rgba(11,28,33,.6);backdrop-filter:blur(2px)}
 .esp-ic.wa{background:#25D366}.esp-ic.ig{background:linear-gradient(135deg,#F2A65A,#C13584 55%,#5851DB)}
 .esp-ul b{display:block;font-size:.95rem}.esp-ul small{display:block;font-size:.8rem;opacity:.75;line-height:1.35}
 .nb-backup{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}.nb-backup b{display:block}.nb-backup>span{font-size:.9rem;color:var(--muted)}.nb-imp{display:block;margin-top:10px;font-size:.88rem;color:var(--muted)}.vh{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.nb-imp .lnk{cursor:pointer}
+.yiruma{margin-top:16px;background:rgba(255,255,255,.07);border:1px solid rgba(242,235,219,.18);border-radius:18px;padding:14px}.yiruma p{margin:0 0 10px;font-size:.95rem}.yiruma b{color:var(--gold)}.yiruma iframe{border-radius:12px;display:block}.yiruma .note-y{margin:10px 0 0;font-size:.85rem;opacity:.8}
 </style>
 </head>
 <body>
@@ -677,7 +678,10 @@ dialog::backdrop{background:rgba(11,28,33,.6);backdrop-filter:blur(2px)}
       <p class="kick">Un momento de calma</p>
       <h2 class="lh" id="calma-t"><span class="sl" aria-hidden="true">C</span><span>Detente aquí un minuto</span></h2>
       <p class="card-txt">Respiro despacio. Siento mi cuerpo. Dejo estar mis emociones: vienen y pasan. Doy un paso a la vez. Estoy acá. Estoy en paz.</p>
-      <p class="small2">Mira el sol subir y bajar con tu respiración: inhala cuando se agranda, exhala cuando se achica. Si quieres, enciende la música con el botón de abajo.</p>
+      <p class="small2">Mira el sol subir y bajar con tu respiración: inhala cuando se agranda, exhala cuando se achica.</p>
+      <div class="yiruma"><p>Para acompañar la pausa, si quieres, con música de <b>Yiruma</b>.</p>
+      <iframe title="Música de Yiruma en Spotify" src="https://open.spotify.com/embed/artist/0fauHpmSHwodVYIjTqOGHz?utm_source=generator&amp;theme=0" width="100%" height="152" frameborder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+      <p class="note-y">¿Prefieres un chelo suave? Toca el botón «Música» de abajo.</p></div>
       <a class="en-mark dark" href="/#calma"><svg aria-hidden="true"><use href="#en-logo"/></svg><span>Tarjetas de calma en <b>Entre Nosotros</b></span></a>
     </div>
   </div>
@@ -963,7 +967,7 @@ dialog::backdrop{background:rgba(11,28,33,.6);backdrop-filter:blur(2px)}
 <div class="music">
   <div class="mus-pop" id="m-pop" hidden>
     <button type="button" class="mus-x" id="m-x" aria-label="Cerrar">×</button>
-    <p><b>Música para acompañarte</b><br>Chelo y cuerdas suaves, para leer con calma.</p>
+    <p><b>Música para acompañarte</b><br>Chelo y cuerdas suaves, para leer con calma. También puedes escuchar a Yiruma en la sección C.</p>
     <label class="lb" for="m-vol">Volumen</label><span class="note" style="display:block;margin:-4px 0 6px">En iPhone, usa los botones de volumen del teléfono.</span><input type="range" id="m-vol" min="0" max="100" value="55">
     <p class="note">¿Prefieres a Yiruma? <a href="https://open.spotify.com/artist/0fauHpmSHwodVYIjTqOGHz" rel="noopener" target="_blank">Escúchalo en Spotify</a>.</p>
   </div>
