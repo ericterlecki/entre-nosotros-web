@@ -210,7 +210,7 @@ dialog.menu[open]{display:flex;animation:slide .25s ease-out}
 .m-sub i{width:9px;height:9px;border-radius:50%}
 .m-foot{padding:14px 20px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px;font-size:.9rem;color:var(--muted)}
 .m-foot a{font-weight:600}
-.top-r .back{color:var(--cream);font-size:.9rem;opacity:.9}
+.top-r .back{color:var(--cream);font-size:.9rem;opacity:.9;white-space:nowrap}.brand{white-space:nowrap}
 @media(max-width:400px){.top-r .back{font-size:.82rem}}
 @media(prefers-reduced-motion:reduce){dialog.menu[open]{animation:none}}
 /* frase */
@@ -453,7 +453,7 @@ dialog::backdrop{background:rgba(11,28,33,.6);backdrop-filter:blur(2px)}
 <body>
 <header class="top"><div class="w">
   <a class="brand" href="/"><svg viewBox="-200 -200 400 400" aria-hidden="true"><rect x="-200" y="-200" width="400" height="400" rx="88" fill="#163842"/><g transform="scale(1.12)"><path fill="#F2EBDB" d="M-12-135.94A136 136 0 1 0-12 135.94L-12 122.2A128.3 128.3 0 0 1-12-122.2Z"/><path fill="#D9906F" d="M12-135.94A136 136 0 1 1 12 135.94L12 122.2A128.3 128.3 0 0 0 12-122.2Z"/><circle r="26" fill="#E3B866"/></g></svg>Entre Nosotros</a>
-  <div class="top-r"><a class="back" href="/#psicoeducacion">Ver todos los recursos</a><button class="burger" type="button" id="menu-btn" aria-label="Abrir el mapa del sitio" aria-haspopup="dialog"><span></span><span></span><span></span></button></div>
+  <div class="top-r"><a class="back" href="/#psicoeducacion">Más recursos</a><button class="burger" type="button" id="menu-btn" aria-label="Abrir el mapa del sitio" aria-haspopup="dialog"><span></span><span></span><span></span></button></div>
 </div></header>
 <dialog class="menu" id="menu" aria-label="Mapa del sitio">
   <div class="m-head"><b>Mapa del sitio</b><button type="button" class="m-x" id="menu-x" aria-label="Cerrar">×</button></div>
