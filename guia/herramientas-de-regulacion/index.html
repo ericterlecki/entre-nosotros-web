@@ -490,7 +490,7 @@ dialog::backdrop{background:rgba(11,28,33,.6);backdrop-filter:blur(2px)}
     <li><a href="#herramientas"><b class="nl">B</b>Herramientas<small>40 fichas numeradas, con pasos y ejemplos</small></a>
       <div class="m-sub" id="m-cats"></div></li>
     <li><a href="#calma"><b class="nl">C</b>Un momento de calma<small>Imagen para respirar</small></a></li>
-    <li><a href="#registro"><b class="nl">D</b>Mi registro<small>Registro breve y acceso a la app</small></a></li>
+    <li><a href="#registro"><b class="nl">D</b>Mi registro<small>El registro de herramientas, en la app</small></a></li>
     <li><a href="#cuaderno"><b class="nl">E</b>Mi cuaderno diario<small>Una pregunta por día para escribir</small></a></li>
     <li><a href="#entender"><b class="nl">F</b>Para entender más<small>ABC · distorsiones · flexibilidad · batería social · diferencias</small></a></li>
     <li><a href="#estres"><b class="nl">G</b>Gestión del estrés<small>El C.A.P.O.: Cantidad, Actitud, Palabra, Oxígeno</small></a></li>
@@ -665,29 +665,10 @@ dialog::backdrop{background:rgba(11,28,33,.6);backdrop-filter:blur(2px)}
   <div class="w">
     <p class="kick2">Autorregistro</p>
     <h2 class="sec-h lh" id="reg-t"><span class="sl" aria-hidden="true">D</span><span>Mi registro</span></h2>
-    <p class="sec-lead">Un registro breve para anotar, después de una situación intensa, qué sentiste y qué te ayudó. Para el registro diario y semanal completo, usa la app de Entre Nosotros.</p>
-    <div class="reg">
-      <form id="regf" class="panel" autocomplete="off">
-        <div class="fld"><span class="lb">¿Qué sentí?</span><div class="pills" id="r-emo" role="group" aria-label="Emoción"></div></div>
-        <div class="fld"><label class="lb" for="r-sit">¿Qué pasó?</label><input id="r-sit" placeholder="En pocas palabras"></div>
-        <div class="fld"><label class="lb" for="r-th">¿Qué pensé?</label><input id="r-th" placeholder="Ej.: «nunca me escuchan»"></div>
-        <div class="fld"><label class="lb" for="r-i1">¿Cuánto lo sentí? Intensidad: <b id="r-i1v">7</b>/10</label><input type="range" id="r-i1" min="0" max="10" value="7"></div>
-        <div class="fld"><label class="lb" for="r-tool">¿Qué herramienta usé?</label><select id="r-tool"></select></div>
-        <div class="fld"><label class="lb" for="r-i2">Después de usarla, intensidad: <b id="r-i2v">4</b>/10</label><input type="range" id="r-i2" min="0" max="10" value="4"></div>
-        <button class="btn p" type="submit">Guardar</button>
-        <p class="note" id="r-msg" role="status"></p>
-      </form>
-      <div class="panel sum">
-        <h3>Mi semana</h3>
-        <div id="r-sum"></div>
-        <ul class="log" id="r-log"></ul>
-        <div class="row-btns"><button class="btn" type="button" id="r-copy">Copiar</button><a class="btn wa" id="r-wa" href="https://wa.me/5493416601847" rel="noopener" target="_blank">Enviar por WhatsApp</a></div>
-        <p class="note">Se guarda sólo en este dispositivo.</p>
-      </div>
-    </div>
-    <div class="appcta panel">
-      <div><b>¿Quieres un registro más completo?</b><span>La app de Entre Nosotros tiene registro diario y semanal, con resumen para llevar a la sesión, y se instala en el celular.</span></div>
-      <div class="row-btns"><a class="btn p" href="https://entrenos-gwfs.vercel.app" rel="noopener" target="_blank">Abrir la app</a><a class="btn" href="#app">Cómo instalarla</a></div>
+    <p class="sec-lead">El registro de las herramientas está en la app de Entre Nosotros: anotas qué pasó, cuánto lo sentiste, qué herramienta usaste (con los mismos números de esta página) y cómo quedaste después. La app guarda tu historial y te permite enviármelo por WhatsApp antes de la sesión.</p>
+    <div class="panel appcta">
+      <div><b>Registrar en la app</b><span>Abre directamente la sección Herramientas de la app. Si todavía no la instalaste, mira cómo hacerlo en la sección K.</span></div>
+      <div class="row-btns"><a class="btn p" href="https://entrenos-gwfs.vercel.app/#herramientas" target="_blank" rel="noopener">Abrir el registro</a><a class="btn" href="#app">Cómo instalarla</a></div>
     </div>
   </div>
 </section>
@@ -1425,45 +1406,6 @@ const dkey=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 const fmtD=k=>{const [y,m,d]=k.split("-").map(Number);const t=new Date(y,m-1,d).toLocaleDateString("es-AR",{weekday:"long",day:"numeric",month:"long"});return t.charAt(0).toUpperCase()+t.slice(1)};
 const pillsHTML=(arr,sel)=>arr.map(a=>`<button type="button" class="pill" data-v="${esc(a)}" aria-pressed="${sel.includes(a)}">${esc(a)}</button>`).join("");
 
-/* ===== registro ===== */
-const EMO=["Alegría","Tristeza","Miedo","Enojo","Vergüenza / culpa","Calma / afecto"];
-const BODY=["Corazón acelerado","Nudo en la garganta","Presión en el pecho","Tensión en hombros o mandíbula","Calor en la cara","Estómago revuelto","Ganas de llorar","Cansancio"];
-const WORDS=["contento/a","entusiasmado/a","orgulloso/a","agradecido/a","aliviado/a","desanimado/a","decepcionado/a","nostálgico/a","solo/a","abatido/a","preocupado/a","nervioso/a","inseguro/a","asustado/a","angustiado/a","molesto/a","frustrado/a","irritado/a","indignado/a","resentido/a","avergonzado/a","expuesto/a","culpable","arrepentido/a","humillado/a","tranquilo/a","seguro/a","cariñoso/a","conectado/a","en paz"];
-let rEmo=[],rBody=[],log=LS.get("en-reg-log",[]);
-$("r-tool").innerHTML=`<option value="">Ninguna</option>`+T.map((t,i)=>`<option value="${esc(t.n)}">${i+1}. ${esc(t.n)}</option>`).join("");
-const drawPills=()=>{$("r-emo").innerHTML=pillsHTML(EMO,rEmo)};
-$("r-emo").addEventListener("click",e=>{const b=e.target.closest(".pill");if(!b)return;const v=b.dataset.v;rEmo=rEmo.includes(v)?rEmo.filter(x=>x!==v):[...rEmo,v];drawPills()});
-["r-i1","r-i2"].forEach(id=>$(id).addEventListener("input",()=>$(id+"v").textContent=$(id).value));
-function weekSummary(){
-  const since=Date.now()-7*864e5,w=log.filter(r=>r.t>=since);
-  if(!w.length)return {w,txt:"Todavía no hay registros esta semana."};
-  const cnt={};w.forEach(r=>r.emo.forEach(e=>cnt[e]=(cnt[e]||0)+1));
-  const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0];
-  const avg=a=>(a.reduce((s,x)=>s+x,0)/a.length).toFixed(1);
-  const tl={};w.filter(r=>r.tool).forEach(r=>(tl[r.tool]=tl[r.tool]||[]).push(r.i1-r.i2));
-  const best=Object.entries(tl).map(([k,v])=>[k,+avg(v)]).sort((a,b)=>b[1]-a[1])[0];
-  return {w,top:top?top[0]:"—",a1:avg(w.map(r=>r.i1)),a2:avg(w.map(r=>r.i2)),best};
-}
-function drawLog(){
-  const S=weekSummary();
-  $("r-sum").innerHTML=!S.w.length?`<p class="note" style="margin:0 0 6px">${S.txt}</p>`:`<div class="stats"><div class="stat"><b>${S.w.length}</b><span>registros en 7 días</span></div><div class="stat"><b>${esc(S.top)}</b><span>emoción más frecuente</span></div><div class="stat"><b>${S.a1} → ${S.a2}</b><span>intensidad promedio antes → después</span></div><div class="stat"><b>${S.best?esc(S.best[0]):"—"}</b><span>${S.best?"la herramienta que más te ayudó (−"+S.best[1]+")":"anota qué herramienta usas"}</span></div></div>`;
-  $("r-log").innerHTML=log.length?log.slice(0,5).map(r=>`<li><div><b>${esc(r.emo.join(", ")||"Sin emoción")}${r.word?" · "+esc(r.word):""}</b> ${r.i1} → ${r.i2}<small>${esc(new Date(r.t).toLocaleDateString("es-AR",{weekday:"short",day:"numeric",month:"short"}))}${r.sit?" · "+esc(r.sit):""}${r.tool?" · "+esc(r.tool):""}</small></div><button type="button" data-del="${r.t}" aria-label="Borrar registro">×</button></li>`).join(""):`<li><div><small>Tus registros van a aparecer aquí.</small></div></li>`;
-  $("r-wa").href="https://wa.me/5493416601847?text="+encodeURIComponent(sumText());
-}
-function sumText(){
-  const S=weekSummary();if(!S.w.length)return "Hola Eric, te comparto mi registro emocional: todavía no tengo registros esta semana.";
-  return "Mi registro emocional · últimos 7 días\n"+`Registros: ${S.w.length} · Emoción más frecuente: ${S.top} · Intensidad promedio: ${S.a1} → ${S.a2}`+(S.best?` · Lo que más me ayudó: ${S.best[0]}`:"")+"\n\n"+S.w.map(r=>`• ${new Date(r.t).toLocaleDateString("es-AR",{weekday:"short",day:"numeric"})}: ${r.emo.join(", ")}${r.word?" ("+r.word+")":""} ${r.i1}→${r.i2}${r.sit?" | Pasó: "+r.sit:""}${r.th?" | Pensé: "+r.th:""}${r.body&&r.body.length?" | Cuerpo: "+r.body.join(", "):""}${r.tool?" | Usé: "+r.tool:""}${r.learn?" | Me llevo: "+r.learn:""}`).join("\n");
-}
-$("regf").addEventListener("submit",e=>{e.preventDefault();
-  if(!rEmo.length){$("r-msg").textContent="Elige al menos una emoción.";return}
-  log.unshift({t:Date.now(),emo:rEmo,word:"",sit:$("r-sit").value.trim(),th:$("r-th").value.trim(),body:[],i1:+$("r-i1").value,i2:+$("r-i2").value,tool:$("r-tool").value,learn:""});
-  const ok=LS.set("en-reg-log",log);rEmo=[];rBody=[];e.target.reset();$("r-i1v").textContent=7;$("r-i2v").textContent=4;drawPills();drawLog();
-  $("r-msg").textContent=ok?"Guardado. Bien hecho por frenar a mirarte.":"Se guardó por ahora, pero este navegador no permite conservarlo: copia el resumen antes de cerrar.";
-});
-$("r-log").addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;log=log.filter(r=>r.t!==+b.dataset.del);LS.set("en-reg-log",log);drawLog()});
-$("r-copy").addEventListener("click",e=>copyTxt(sumText(),e.currentTarget));
-drawPills();drawLog();
-
 /* ===== cuaderno ===== */
 const Q=["¿Qué emoción me acompañó más hoy? ¿Qué me quiso decir?","¿Qué situación me movilizó hoy y cómo respondí?","¿Qué hice hoy para cuidarme?","Si mi día fuera un clima, ¿cuál sería? ¿Por qué?","¿Qué me hubiera gustado decir y no dije?","¿Qué le diría a un amigo/a que hubiera tenido mi día?","¿En qué parte del cuerpo sentí hoy mis emociones?","¿Qué pequeño momento de hoy quiero recordar?","¿Qué me preocupa y qué parte de eso depende de mí?","¿Con quién me sentí cerca hoy? ¿Con quién lejos?","¿Qué aprendí hoy sobre mí?","¿Qué necesito para mañana?","¿Cómo está mi batería social hoy? ¿Qué me recarga?","¿Qué pensamiento se repitió hoy? ¿Hay otra forma de mirarlo?","¿De qué me siento orgulloso/a hoy, aunque sea algo pequeño?","¿Qué estoy intentando controlar que no depende de mí?"];
 const MOOD=["En paz","Contento/a","Cansado/a","Triste","Ansioso/a","Enojado/a","Agradecido/a","Confundido/a"];
@@ -1597,7 +1539,7 @@ $("m-vol").addEventListener("input",()=>{if(player)player.volume=$("m-vol").valu
 
 
 /* ===== secciones plegables ===== */
-const FOLD=["introduccion","registro","cuaderno","entender","estres","cambio","consultar","lecturas"];
+const FOLD=["introduccion","cuaderno","entender","estres","cambio","consultar","lecturas"];
 const unfold=id=>{const b=document.querySelector(`#${id} .fold-btn`);if(b&&b.getAttribute("aria-expanded")==="false")b.click()};
 FOLD.forEach(id=>{const sec=document.getElementById(id);if(!sec)return;const w=sec.querySelector(".w");const anchor=w.querySelector(".sec-lead")||w.querySelector(".i-head");if(!anchor)return;
   const body=document.createElement("div");body.className="fold-body";body.id="fb-"+id;body.hidden=true;
