@@ -188,6 +188,21 @@ footer a{color:var(--cream)}
 .how.tint h3{color:var(--c)}
 :root[data-theme=dark] .tint>* b,:root[data-theme=dark] .how.tint h3{filter:brightness(1.6)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tint>* b,:root:not([data-theme=light]) .how.tint h3{filter:brightness(1.6)}}
+/* marca Entre Nosotros */
+.en-mark{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-size:.92rem;padding:6px 14px 6px 6px;border-radius:999px;border:1px solid var(--line);background:var(--card);margin-top:14px;transition:transform .2s}
+.en-mark:hover{transform:translateY(-2px)}
+.en-mark svg{width:34px;height:34px;border-radius:9px;flex:none}
+.en-mark b{color:var(--accent)}
+.en-mark.dark{background:rgba(255,255,255,.08);border-color:rgba(242,235,219,.3);color:var(--cream)}
+.en-mark.dark b{color:var(--gold)}
+.en-mark.big{margin:0 0 6px;font-size:1rem}.en-mark.big svg{width:42px;height:42px}
+.en-row{margin:24px 0 0;text-align:center}
+.m-head{gap:10px;justify-content:flex-start}.m-head .m-x{margin-left:auto}
+.m-logo svg{width:36px;height:36px;display:block;border-radius:9px;outline:1px solid rgba(242,235,219,.35)}
+.df-l{display:flex;align-items:center;gap:10px}
+.d-logo svg{width:40px;height:40px;display:block;border-radius:10px}
+.en-mark:focus-visible,.m-logo:focus-visible,.d-logo:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+footer .w{align-items:center}
 /* menú */
 .top-r{display:flex;align-items:center;gap:14px}
 .burger{width:46px;height:46px;border-radius:12px;border:1px solid rgba(242,235,219,.35);background:none;cursor:pointer;display:grid;place-content:center;gap:5px;padding:0}
@@ -451,12 +466,13 @@ dialog::backdrop{background:rgba(11,28,33,.6);backdrop-filter:blur(2px)}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="en-logo" viewBox="-200 -200 400 400"><rect x="-200" y="-200" width="400" height="400" rx="88" fill="#1F4955"/><g transform="scale(1.12)"><path fill="#F2EBDB" d="M-12-135.94A136 136 0 1 0-12 135.94L-12 122.2A128.3 128.3 0 0 1-12-122.2Z"/><path fill="#D9906F" d="M12-135.94A136 136 0 1 1 12 135.94L12 122.2A128.3 128.3 0 0 0 12-122.2Z"/><circle r="26" fill="#E3B866"/></g></symbol></svg>
 <header class="top"><div class="w">
   <a class="brand" href="/"><svg viewBox="-200 -200 400 400" aria-hidden="true"><rect x="-200" y="-200" width="400" height="400" rx="88" fill="#163842"/><g transform="scale(1.12)"><path fill="#F2EBDB" d="M-12-135.94A136 136 0 1 0-12 135.94L-12 122.2A128.3 128.3 0 0 1-12-122.2Z"/><path fill="#D9906F" d="M12-135.94A136 136 0 1 1 12 135.94L12 122.2A128.3 128.3 0 0 0 12-122.2Z"/><circle r="26" fill="#E3B866"/></g></svg>Entre Nosotros</a>
   <div class="top-r"><a class="back" href="/#psicoeducacion">Más recursos</a><button class="burger" type="button" id="menu-btn" aria-label="Abrir el mapa del sitio" aria-haspopup="dialog"><span></span><span></span><span></span></button></div>
 </div></header>
 <dialog class="menu" id="menu" aria-label="Mapa del sitio">
-  <div class="m-head"><b>Mapa del sitio</b><button type="button" class="m-x" id="menu-x" aria-label="Cerrar">×</button></div>
+  <div class="m-head"><a class="m-logo" href="/" aria-label="Ir a Entre Nosotros"><svg aria-hidden="true"><use href="#en-logo"/></svg></a><b>Mapa del sitio</b><button type="button" class="m-x" id="menu-x" aria-label="Cerrar">×</button></div>
   <nav><ol class="m-list">
     <li><a href="#introduccion"><b class="nl">A</b>Antes de empezar<small>Qué es regular una emoción · cómo nace · por dónde empiezo</small></a></li>
     <li><a href="#herramientas"><b class="nl">B</b>Herramientas<small>40 fichas numeradas, con pasos y ejemplos</small></a>
@@ -480,6 +496,7 @@ dialog::backdrop{background:rgba(11,28,33,.6);backdrop-filter:blur(2px)}
     <h1>Herramientas para regular tus emociones</h1>
     <p>Regular una emoción no es dejar de sentir: es poder influir en cuánto sientes y qué haces con eso. Toca cada herramienta para ver para qué sirve, cómo se hace y un ejemplo.</p>
     <p class="quote">Ahora, ahora… ¿cómo estás?</p>
+    <a class="en-mark dark" href="/"><svg aria-hidden="true"><use href="#en-logo"/></svg><span>Un recurso de <b>Entre Nosotros</b></span></a>
   </div>
   <svg class="wave" viewBox="0 0 520 300" role="img" aria-label="La ola emocional: la intensidad sube, llega a un pico y baja si la dejas pasar">
     <defs><linearGradient id="wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9906F" stop-opacity=".55"/><stop offset="1" stop-color="#D9906F" stop-opacity="0"/></linearGradient></defs>
@@ -592,6 +609,7 @@ dialog::backdrop{background:rgba(11,28,33,.6);backdrop-filter:blur(2px)}
   <div class="grid" id="grid"></div>
   <p class="empty" id="empty" hidden>Todavía no marcaste herramientas como tuyas. Abre una ficha y toca «Es de las mías».</p>
 
+  <div class="en-row"><a class="en-mark " href="/"><svg aria-hidden="true"><use href="#en-logo"/></svg><span>Más guías, registros y psicoeducación en <b>Entre Nosotros</b></span></a></div>
   <div class="how tint">
     <div><h3>Practica en calma</h3><p>Una herramienta se aprende cuando estás tranquilo/a. Así va a estar disponible cuando la emoción suba.</p></div>
     <div><h3>Arma tu combinación</h3><p>Ninguna sirve siempre. Elige dos o tres que te resulten y márcalas como tuyas para tenerlas a mano.</p></div>
@@ -626,6 +644,7 @@ dialog::backdrop{background:rgba(11,28,33,.6);backdrop-filter:blur(2px)}
       <h2 class="lh" id="calma-t"><span class="sl" aria-hidden="true">C</span><span>Detente aquí un minuto</span></h2>
       <p class="card-txt">Respiro despacio. Siento mi cuerpo. Dejo estar mis emociones: vienen y pasan. Doy un paso a la vez. Estoy acá. Estoy en paz.</p>
       <p class="small2">Mira el sol subir y bajar con tu respiración: inhala cuando se agranda, exhala cuando se achica. Si quieres, enciende la música con el botón de abajo.</p>
+      <a class="en-mark dark" href="/#calma"><svg aria-hidden="true"><use href="#en-logo"/></svg><span>Tarjetas de calma en <b>Entre Nosotros</b></span></a>
     </div>
   </div>
 </section>
@@ -960,6 +979,7 @@ dialog::backdrop{background:rgba(11,28,33,.6);backdrop-filter:blur(2px)}
 </section>
 
 <footer><div class="w">
+  <a class="en-mark dark big" href="/"><svg aria-hidden="true"><use href="#en-logo"/></svg><span><b>Entre Nosotros</b> · Ir al sitio</span></a>
   <span><a href="/">Entre Nosotros</a> · Lic. Eric Terlecki · Psicólogo · Mat. N.º 4331</span>
   <span>WhatsApp 341 660-1847 · ericterlecki@gmail.com · @entrenosotros.psicoterapia</span>
   <span>Contenido informativo: no reemplaza una consulta profesional.</span>
@@ -975,7 +995,7 @@ dialog::backdrop{background:rgba(11,28,33,.6);backdrop-filter:blur(2px)}
   </div>
   <div class="db" id="db"></div>
   <div class="df">
-    <button class="btn" type="button" id="fav">Es de las mías</button>
+    <div class="df-l"><a class="d-logo" href="/" aria-label="Ir a Entre Nosotros"><svg aria-hidden="true"><use href="#en-logo"/></svg></a><button class="btn" type="button" id="fav">Es de las mías</button></div>
     <div class="nav"><button class="btn" type="button" id="prev" aria-label="Herramienta anterior">←</button><button class="btn p" type="button" id="next">Siguiente →</button></div>
   </div>
 </dialog>
