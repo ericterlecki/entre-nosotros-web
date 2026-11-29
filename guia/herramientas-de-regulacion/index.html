@@ -496,6 +496,7 @@ dialog::backdrop{background:rgba(11,28,33,.6);backdrop-filter:blur(2px)}
 .esp-ic{width:36px;height:36px;border-radius:9px;flex:none;display:grid;place-items:center;color:#fff}.esp-ic svg{width:21px;height:21px}
 .esp-ic.wa{background:#25D366}.esp-ic.ig{background:linear-gradient(135deg,#F2A65A,#C13584 55%,#5851DB)}
 .esp-ul b{display:block;font-size:.95rem}.esp-ul small{display:block;font-size:.8rem;opacity:.75;line-height:1.35}
+.nb-backup{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}.nb-backup b{display:block}.nb-backup>span{font-size:.9rem;color:var(--muted)}.nb-imp{display:block;margin-top:10px;font-size:.88rem;color:var(--muted)}.vh{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}.nb-imp .lnk{cursor:pointer}
 </style>
 </head>
 <body>
@@ -712,6 +713,9 @@ dialog::backdrop{background:rgba(11,28,33,.6);backdrop-filter:blur(2px)}
       <span class="lb" style="margin-top:12px">Hoy agradezco…</span>
       <div class="grat"><input id="n-g1" aria-label="Agradezco 1" placeholder="1."><input id="n-g2" aria-label="Agradezco 2" placeholder="2."><input id="n-g3" aria-label="Agradezco 3" placeholder="3."></div>
       <div class="row-btns"><button class="btn" type="button" id="n-copy">Copiar este día</button><span class="note">Se guarda solo, en este dispositivo. Es tuyo: compártelo sólo si quieres.</span></div>
+      <div class="nb-backup"><b>Guardar una copia de todo</b><span>Lo que escribes queda sólo en este celular: si borras el navegador o cambias de teléfono, se pierde. Cada tanto, guarda una copia.</span>
+      <div class="row-btns"><button class="btn" type="button" id="n-dl">Descargar mi cuaderno</button><button class="btn" type="button" id="n-copyall">Copiar todo</button></div>
+      <p class="nb-imp">¿Cambiaste de celular o borraste el navegador? <label class="lnk" for="n-imp">Recuperar desde una copia (.json)</label><input type="file" id="n-imp" accept=".json,application/json" class="vh"></p></div>
       <p class="note" id="n-count"></p>
     </div>
   </div>
@@ -1462,6 +1466,16 @@ $("n-next").addEventListener("click",()=>{nbSave();nDay.setDate(nDay.getDate()+1
 $("n-copy").addEventListener("click",e=>{const k=dkey(nDay),x=nb[k]||{};const g=(x.g||[]).filter(Boolean);copyTxt(`${fmtD(k)}\n${x.mood?"Me siento: "+x.mood+"\n":""}${$("n-q").textContent}\n\n${x.txt||""}${g.length?"\n\nHoy agradezco: "+g.join(" · "):""}`,e.currentTarget)});
 nbLoad();
 
+/* respaldo del cuaderno */
+const allText=()=>Object.keys(nb).sort().filter(k=>nb[k]&&(nb[k].txt||nb[k].mood||(nb[k].g||[]).some(Boolean))).map(k=>{const x=nb[k],g=(x.g||[]).filter(Boolean);return `${fmtD(k)}\n${x.mood?"Me siento: "+x.mood+"\n":""}${Q[x.q!=null?x.q:0]}\n\n${x.txt||""}${g.length?"\n\nHoy agradezco: "+g.join(" · "):""}`}).join("\n\n— — —\n\n");
+$("n-copyall").addEventListener("click",e=>{const t=allText();copyTxt(t||"Todavía no escribiste nada en el cuaderno.",e.currentTarget)});
+$("n-dl").addEventListener("click",()=>{try{const stamp=dkey(new Date());
+  const txt=new Blob(["Mi cuaderno diario · Entre Nosotros\n\n"+allText()],{type:"text/plain;charset=utf-8"});
+  const js=new Blob([JSON.stringify({tipo:"cuaderno-entre-nosotros",fecha:stamp,datos:nb})],{type:"application/json"});
+  [[txt,`mi-cuaderno-${stamp}.txt`],[js,`mi-cuaderno-${stamp}.json`]].forEach(([b,n])=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)});
+}catch(e){}});
+$("n-imp").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);const d=o.datos||o;let n=0;for(const k in d){if(/^\d{4}-\d{2}-\d{2}$/.test(k)&&!nb[k]){nb[k]=d[k];n++}}LS.set("en-reg-diario",nb);nbLoad();$("n-count").textContent=`Recuperé ${n} ${n===1?"día":"días"} desde la copia.`}catch(err){$("n-count").textContent="No pude leer ese archivo. Elige la copia .json que descargaste."}};r.readAsText(f)});
+
 /* ===== ABC ===== */
 const abcTxt=()=>["A · Qué pasó: ","B · Qué pensé: ","C · Qué sentí e hice: ","D · Otra forma de verlo: ","E · Cómo me siento ahora: "].map((l,i)=>l+$("a-"+"abcde"[i]).value).join("\n");
 $("a-copy").addEventListener("click",e=>copyTxt("Mi ABC\n"+abcTxt(),e.currentTarget));
@@ -1575,7 +1589,8 @@ FOLD.forEach(id=>{const sec=document.getElementById(id);if(!sec)return;const w=s
   const h=w.querySelector("h2");if(h){h.style.cursor="pointer";h.addEventListener("click",()=>btn.click())}});
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#"]');if(a){const id=a.getAttribute("href").slice(1);if(FOLD.includes(id))unfold(id)}
   const g=e.target.closest("[data-goto]");if(g&&FOLD.includes(g.dataset.goto))unfold(g.dataset.goto)},true);
-const h=location.hash.slice(1),hi=T.findIndex(t=>t.id===h);if(hi>=0)open(hi);
+const h=location.hash.slice(1),hi=T.findIndex(t=>t.id===h);if(hi>=0)open(hi);else if(FOLD.includes(h)){unfold(h);setTimeout(()=>{const t=document.getElementById(h);if(t)t.scrollIntoView()},60)}
+window.addEventListener("hashchange",()=>{const k=location.hash.slice(1);if(FOLD.includes(k))unfold(k)});
 }
 </script>
 </body>
