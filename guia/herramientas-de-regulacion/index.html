@@ -31,7 +31,7 @@ h1,h2,h3{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.08;text-
 .top{background:var(--petrol);color:var(--cream)}
 .top .w{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
 .brand{display:flex;align-items:center;gap:10px;font-family:Gloock,serif;font-size:1.25rem;color:var(--cream);text-decoration:none}
-.brand svg{width:34px;height:34px}
+.brand svg{width:34px;height:34px;flex:none}
 .top small{opacity:.8;font-size:.88rem}
 .hero{background:var(--petrol);color:var(--cream);padding-bottom:28px}
 .hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center;padding-block:18px 8px}
@@ -203,6 +203,16 @@ footer a{color:var(--cream)}
 .d-logo svg{width:40px;height:40px;display:block;border-radius:10px}
 .en-mark:focus-visible,.m-logo:focus-visible,.d-logo:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 footer .w{align-items:center}
+/* buscador */
+.srch{padding-top:12px}
+.srch-in{display:flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:0 6px 0 14px;min-height:46px}
+.srch-in:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 20%,transparent)}
+.srch-in svg{width:20px;height:20px;flex:none;stroke:var(--accent);fill:none;stroke-width:2.4;stroke-linecap:round}
+.srch-in input{border:0;background:none;min-height:42px;padding:0 6px;outline:none}.srch-in input:focus-visible{outline:none}
+.lupa{width:46px;height:46px;border-radius:12px;border:1px solid rgba(242,235,219,.35);background:none;cursor:pointer;display:grid;place-items:center;padding:0}
+.lupa svg{width:22px;height:22px;stroke:var(--cream);fill:none;stroke-width:2.4;stroke-linecap:round}
+.lupa:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.top-r{gap:10px}
 /* menú */
 .top-r{display:flex;align-items:center;gap:14px}
 .burger{width:46px;height:46px;border-radius:12px;border:1px solid rgba(242,235,219,.35);background:none;cursor:pointer;display:grid;place-content:center;gap:5px;padding:0}
@@ -226,7 +236,7 @@ dialog.menu[open]{display:flex;animation:slide .25s ease-out}
 .m-foot{padding:14px 20px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:4px;font-size:.9rem;color:var(--muted)}
 .m-foot a{font-weight:600}
 .top-r .back{color:var(--cream);font-size:.9rem;opacity:.9;white-space:nowrap}.brand{white-space:nowrap}
-@media(max-width:400px){.top-r .back{font-size:.82rem}}
+@media(max-width:440px){.top-r .back{display:none}}
 @media(prefers-reduced-motion:reduce){dialog.menu[open]{animation:none}}
 /* frase */
 .quoteband{background:var(--bg);border-bottom:1px solid var(--line)}
@@ -469,7 +479,7 @@ dialog::backdrop{background:rgba(11,28,33,.6);backdrop-filter:blur(2px)}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="en-logo" viewBox="-200 -200 400 400"><rect x="-200" y="-200" width="400" height="400" rx="88" fill="#1F4955"/><g transform="scale(1.12)"><path fill="#F2EBDB" d="M-12-135.94A136 136 0 1 0-12 135.94L-12 122.2A128.3 128.3 0 0 1-12-122.2Z"/><path fill="#D9906F" d="M12-135.94A136 136 0 1 1 12 135.94L12 122.2A128.3 128.3 0 0 0 12-122.2Z"/><circle r="26" fill="#E3B866"/></g></symbol></svg>
 <header class="top"><div class="w">
   <a class="brand" href="/"><svg viewBox="-200 -200 400 400" aria-hidden="true"><rect x="-200" y="-200" width="400" height="400" rx="88" fill="#163842"/><g transform="scale(1.12)"><path fill="#F2EBDB" d="M-12-135.94A136 136 0 1 0-12 135.94L-12 122.2A128.3 128.3 0 0 1-12-122.2Z"/><path fill="#D9906F" d="M12-135.94A136 136 0 1 1 12 135.94L12 122.2A128.3 128.3 0 0 0 12-122.2Z"/><circle r="26" fill="#E3B866"/></g></svg>Entre Nosotros</a>
-  <div class="top-r"><a class="back" href="/#psicoeducacion">Más recursos</a><button class="burger" type="button" id="menu-btn" aria-label="Abrir el mapa del sitio" aria-haspopup="dialog"><span></span><span></span><span></span></button></div>
+  <div class="top-r"><a class="back" href="/#psicoeducacion">Más recursos</a><button class="lupa" type="button" id="lupa-btn" aria-label="Buscar herramientas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button><button class="burger" type="button" id="menu-btn" aria-label="Abrir el mapa del sitio" aria-haspopup="dialog"><span></span><span></span><span></span></button></div>
 </div></header>
 <dialog class="menu" id="menu" aria-label="Mapa del sitio">
   <div class="m-head"><a class="m-logo" href="/" aria-label="Ir a Entre Nosotros"><svg aria-hidden="true"><use href="#en-logo"/></svg></a><b>Mapa del sitio</b><button type="button" class="m-x" id="menu-x" aria-label="Cerrar">×</button></div>
@@ -604,7 +614,7 @@ dialog::backdrop{background:rgba(11,28,33,.6);backdrop-filter:blur(2px)}
 
 
 
-<main id="herramientas"><div class="bar"><div class="w"><div class="chips" id="chips" role="toolbar" aria-label="¿Qué necesitas ahora?"></div></div></div><div class="w">
+<main id="herramientas"><div class="bar"><div class="w"><div class="srch"><label class="srch-in"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input type="search" id="q" placeholder="Buscar una herramienta: respirar, enojo, dormir…" aria-label="Buscar herramientas" autocomplete="off"></label></div><div class="chips" id="chips" role="toolbar" aria-label="¿Qué necesitas ahora?"></div></div></div><div class="w">
   <div class="intro"><h2 class="lh"><span class="sl" aria-hidden="true">B</span><span id="ttl">Todas las herramientas</span></h2><p id="cnt"></p></div>
   <div class="grid" id="grid"></div>
   <p class="empty" id="empty" hidden>Todavía no marcaste herramientas como tuyas. Abre una ficha y toca «Es de las mías».</p>
@@ -1309,11 +1319,19 @@ function renderChips(){
 }
 function renderGrid(){
   list=filter==="todas"?T:filter==="mias"?T.filter(t=>favs.includes(t.id)):T.filter(t=>t.cat===filter);
+  const qq=norm(document.getElementById("q").value.trim());
+  if(qq)list=list.filter(t=>norm([t.n,t.s,t.tag,t.why,t.steps.join(" "),CATS[t.cat].n].join(" ")).includes(qq));
   grid.innerHTML=list.map((t,i)=>`<button class="tool" type="button" data-i="${i}" style="--c:${CATS[t.cat].c}"><span class="num" aria-label="Herramienta ${T.indexOf(t)+1}">${T.indexOf(t)+1}</span>${favs.includes(t.id)?'<span class="fav" aria-label="Es de las mías">♥</span>':""}<div class="ico">${svgI(t.ico)}</div><b>${esc(t.n)}</b><span>${esc(t.s)}</span></button>`).join("");
   document.getElementById("ttl").textContent=filter==="todas"?"Todas las herramientas":filter==="mias"?"Mis herramientas":CATS[filter].n;
   document.getElementById("cnt").textContent=list.length+(list.length===1?" herramienta":" herramientas");
-  document.getElementById("empty").hidden=!(filter==="mias"&&!list.length);
+  const em=document.getElementById("empty");
+  if(qq&&!list.length){em.hidden=false;em.textContent="No encontré herramientas con esa palabra. Prueba con otra, o mira todas las categorías.";}
+  else{em.textContent="Todavía no marcaste herramientas como tuyas. Abre una ficha y toca «Es de las mías».";em.hidden=!(filter==="mias"&&!list.length);}
+  if(qq)document.getElementById("ttl").textContent="Resultados de la búsqueda";
 }
+const norm=x=>x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+document.getElementById("q").addEventListener("input",()=>renderGrid());
+document.getElementById("lupa-btn").addEventListener("click",()=>{document.getElementById("herramientas").scrollIntoView();setTimeout(()=>document.getElementById("q").focus(),300)});
 chips.addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;filter=b.dataset.f;renderChips();renderGrid()});
 document.getElementById("introduccion").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;filter=b.dataset.go;renderChips();renderGrid();document.querySelector(".bar").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
 grid.addEventListener("click",e=>{const b=e.target.closest(".tool");if(b)open(+b.dataset.i)});
@@ -1515,7 +1533,7 @@ const drawBat=()=>{const v=+$("b-lvl").value,[c,t]=batT(v);$("b-fill").style.wid
 $("b-lvl").addEventListener("input",drawBat);drawBat();
 
 /* ===== libros ===== */
-const BOOKS=[["Permiso para sentir","Marc Brackett","Cómo reconocer, nombrar y regular las emociones, desde el Centro de Inteligencia Emocional de Yale.","#B35A33"],["Agilidad emocional","Susan David","Por qué es mejor abrirse a las emociones difíciles que pelearlas, y cómo actuar según tus valores.","#2E6A78"],["Atlas del corazón","Brené Brown","Un mapa de 87 emociones y experiencias para ponerle nombre preciso a lo que sentimos.","#9C7A3C"],["La vida secreta del cerebro","Lisa Feldman Barrett","Cómo se construyen las emociones: una mirada actual desde la neurociencia.","#1F4955"],["Manual práctico de terapia dialéctico conductual","M. McKay, J. Wood y J. Brantley","Ejercicios de DBT para la tolerancia al malestar, la regulación emocional y los vínculos.","#A2683A"],["Sentirse bien","David D. Burns","El clásico de la terapia cognitiva: distorsiones cognitivas y cómo cambiar los pensamientos que nos hacen sufrir.","#6B7F4E"],["El poder de los introvertidos","Susan Cain","Sobre la batería social y el valor de los temperamentos más reservados en un mundo que no para de hablar.","#2E6A78"],["El don de la sensibilidad","Elaine N. Aron","Para las personas altamente sensibles: cómo entender y cuidar una forma intensa de sentir.","#B35A33"]];
+const BOOKS=[["Sin miedo","Rafael Santandreu","Un método práctico, desde la terapia cognitiva, para superar la ansiedad, los ataques de pánico y otros miedos.","#9C7A3C"],["Permiso para sentir","Marc Brackett","Cómo reconocer, nombrar y regular las emociones, desde el Centro de Inteligencia Emocional de Yale.","#B35A33"],["Agilidad emocional","Susan David","Por qué es mejor abrirse a las emociones difíciles que pelearlas, y cómo actuar según tus valores.","#2E6A78"],["Atlas del corazón","Brené Brown","Un mapa de 87 emociones y experiencias para ponerle nombre preciso a lo que sentimos.","#9C7A3C"],["La vida secreta del cerebro","Lisa Feldman Barrett","Cómo se construyen las emociones: una mirada actual desde la neurociencia.","#1F4955"],["Manual práctico de terapia dialéctico conductual","M. McKay, J. Wood y J. Brantley","Ejercicios de DBT para la tolerancia al malestar, la regulación emocional y los vínculos.","#A2683A"],["Sentirse bien","David D. Burns","El clásico de la terapia cognitiva: distorsiones cognitivas y cómo cambiar los pensamientos que nos hacen sufrir.","#6B7F4E"],["El poder de los introvertidos","Susan Cain","Sobre la batería social y el valor de los temperamentos más reservados en un mundo que no para de hablar.","#2E6A78"],["El don de la sensibilidad","Elaine N. Aron","Para las personas altamente sensibles: cómo entender y cuidar una forma intensa de sentir.","#B35A33"]];
 $("books").innerHTML=BOOKS.map(b=>`<div class="book" style="--c:${b[3]}"><div class="spine"><i></i></div><div><b>${b[0]}</b><em>${b[1]}</em><span>${b[2]}</span></div></div>`).join("");
 
 /* ===== música: se genera una vez como audio y se reproduce en un <audio> (suena aunque el iPhone esté en silencio) ===== */
